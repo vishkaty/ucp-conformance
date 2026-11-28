@@ -95,6 +95,13 @@ def gates(server, require_server=False):
         # roles themselves are gated by `register` (field, enum, lock consistency both
         # ways, empty review queue, agent-side one-lane rule, area map as register data).
         ("roles-selftest", _py(ROOT / "conformance" / "requirements" / "tools" / "assign_roles.py", "--selftest"), None, ()),
+        # decision 23 says a clock is re-READ, never re-DATED. The normative_basis review
+        # queues are the exemption registers that rule polices, and reread_basis_queue.py is
+        # what performs the read: it asks the machine its own question (classify() and
+        # check_row(), imported rather than restated, after a first version restated them and
+        # reported seven false findings against the SIG table rows) and stamps the result so
+        # `review_by` rests on recorded evidence instead of an edit.
+        ("basis-reread-selftest", _py(ROOT / "conformance" / "requirements" / "tools" / "reread_basis_queue.py", "--selftest"), None, ()),
         ("register-complete", _py(SELF / "verify_register_completeness.py"),     None, ()),
         # D2-09 (A15): every 2026-04-08 row is accounted exactly once in 2026-08-25
         # (carried/renamed/reworded/dead/merged/downgraded); carried quotes byte-fresh or

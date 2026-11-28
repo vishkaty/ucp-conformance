@@ -142,8 +142,7 @@ def run_version(ver, apply=False):
     if apply:
         qf = os.path.join(REQ, ver, "normative_basis_review_queue.json")
         if queue:
-            json.dump(queue_doc(qf, ver, queue), open(qf, "w"), indent=1)
-            open(qf, "a").write("\n")
+            write_queue(qf, queue_doc(qf, ver, queue))
         elif os.path.exists(qf):
             os.remove(qf)
     return stats, queue
@@ -168,6 +167,23 @@ def _lock_pin(ver):
         return None
 
 
+def write_queue(path, doc):
+    """Write a queue file back in the form it already has, creating it when absent.
+
+    A fixed `ensure_ascii` churns whichever files disagree with it: of the four queues, one
+    carries its em dashes as real UTF-8 and three carry them escaped, so a plain
+    `json.dump(..., indent=1)` reformatted that one on every regeneration, over punctuation,
+    in a 500-line artifact that also has a bundle copy to re-sync. dump_like already solved
+    this for the register files themselves; the queue writer simply did not use it.
+    """
+    if os.path.exists(path):
+        dump_like(path, doc)
+    else:                                                    # nothing to match yet
+        with open(path, "w") as fh:
+            json.dump(doc, fh, indent=1)
+            fh.write("\n")
+
+
 def queue_doc(path, ver, queue):
     """The queue file's document. B6 (W1 review V4): the queue is an EXEMPTION register, so it
     carries the standard expiry clock; regenerating it must CARRY THE CLOCK FORWARD rather than
@@ -189,7 +205,27 @@ def queue_doc(path, ver, queue):
            (datetime.date.today() + datetime.timedelta(days=QUEUE_HORIZON_DAYS)).isoformat(),
            "clock_tier": old.get("clock_tier") or QUEUE_CLOCK_TIER,
            "converts_when": old.get("converts_when") or "D2-11b",
-           "queue": queue}
+           # A brand-new queue is born stamped: this derivation just read every row's quote
+           # at the pin and classified it, which is exactly what a re-read does, so recording
+           # it is truthful and the clock gate has its evidence from the start. An EXISTING
+           # record is preserved, never refreshed — a regeneration is not a re-review, and if
+           # it queues a row the record does not cover, the gate reds and asks for one.
+           "last_reread": old.get("last_reread") or {
+               "date": datetime.date.today().isoformat(),
+               "spec_pin": _lock_pin(ver),
+               "rows_reread": len(queue),
+               "findings": 0,
+               "tool": "conformance/requirements/tools/assign_normative_basis.py (derivation)"}}
+    # Carry forward every key this function does not own. The one it was built for is
+    # `last_reread`, the record a 90-day re-review writes: the whole weight of decision 23
+    # is that a clock is re-READ and not re-DATED, and the only durable difference between
+    # the two is that evidence sitting beside the hands. Rebuilding from a fixed key list
+    # dropped it silently, leaving a file that still looked clocked, so the next regeneration
+    # would have erased the proof the review happened at all.
+    for key, value in old.items():
+        if key not in doc and key != "queue":
+            doc[key] = value
+    doc["queue"] = queue
     return doc
 
 

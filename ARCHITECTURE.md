@@ -7,6 +7,7 @@ last-reviewed: 2026-11-25
 | Path | What it is | Writes |
 |---|---|---|
 | `conformance/requirements/<version>/` | The requirement registers: one row per normative MUST/MUST NOT of a pinned spec version, quoted verbatim at `path#line`. Data, add-only. | humans (reviewed like code) |
+| `conformance/requirements/tools/` | The register's own maintenance tools, run by hand and gated by their selftests: `assign_roles.py` (the `role` seed), `assign_normative_basis.py` (the mechanical `normative_basis` fill and the review queues it derives), `reread_basis_queue.py` (the 90 day re-READ of those queues, which stamps `last_reread` so `review_by` rests on recorded evidence and not an edit), `backport_rows.py`. | `requirements/<version>/*.json`, `normative_basis_review_queue.json` |
 | `conformance/common/` | Version map (`spec_versions.VERSIONS`), shared helpers. The ONE list of supported versions. | humans |
 | `conformance/checks/` | The engine: `MCheck` rows (`merchant_checks*.py`, `area_*.py`), `engine.py` (fetch, kill-by-mutation, served-version scoping), `merchant.py` (the CLI / Action entry point), the 08-25 struct/golden checks. | humans |
 | `conformance/coverage/` | Accounting: `matrix.py` (CHECK / EXEMPT / GAP per version → `public/coverage.json`), `evidence.py` (evidence classes, fail-closed), `coverage_gate.py`, locks and ratchets. | `matrix.py` → `public/coverage.json`, `docs/spec-coverage-matrix.md` |
