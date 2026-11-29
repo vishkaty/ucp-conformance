@@ -107,6 +107,11 @@ def gates(server, require_server=False):
         # carries real em dashes where three carry escapes, and wave1_targets_0825.json
         # carries a real section sign. common/jsonform is the one implementation.
         ("jsonform-selftest", _py(ROOT / "conformance" / "common" / "jsonform.py", "--selftest"), None, ()),
+        # The waiver register is how the coverage denominator is PROVEN complete, so its
+        # 90 day re-read (decision 49) is itself gated. It imports the completeness gate's
+        # own validate_waiver rather than restating it, and it separates what a machine
+        # settles from what a person must read instead of passing prose silently.
+        ("waiver-reread-selftest", _py(ROOT / "conformance" / "coverage" / "reread_completeness_waivers.py", "--selftest"), None, ()),
         ("register-complete", _py(SELF / "verify_register_completeness.py"),     None, ()),
         # D2-09 (A15): every 2026-04-08 row is accounted exactly once in 2026-08-25
         # (carried/renamed/reworded/dead/merged/downgraded); carried quotes byte-fresh or

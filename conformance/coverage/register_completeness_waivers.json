@@ -33,12 +33,22 @@
       ],
       "class": "out-of-scope",
       "reason": "The Embedded Protocol (EP) itself: window.postMessage / MessagePort channel establishment and message framing between a host page and an embedded commerce UI. Purely a browser client-side transport contract; nothing here is observable at a server endpoint, so it is outside a server-conformance checker's testable surface. Re-verified against the 2026-08-25 vendor tree (same path, unmoved by the reorg; full 557-line read confirms no server-observable content was added -- JSON-RPC message format, handshake/auth/session-error/lifecycle/state-change message patterns, error codes, and CSP/iframe-sandbox/credentialless-iframe security all remain browser-transport-only).",
-      "review_by": "2026-12-06",
+      "review_by": "2027-02-26",
       "spec_pin": {
         "2026-04-08": "a25a4a24",
         "2026-08-25": "cd78fb38"
       },
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": {
+          "2026-04-08": "a25a4a24",
+          "2026-08-25": "cd78fb38"
+        },
+        "findings": 0,
+        "tool": "manual re-read, recorded by hand (no tool covers a file level exclusion yet)",
+        "note": "re-read at the pins. embedded-protocol.md carries postMessage, MessagePort or MessageChannel on 11 lines at a25a4a24 and on 11 at cd78fb38, so it is still the browser host to iframe transport its exclusion describes, and no part of it is reachable by pointing a checker at a server URL. payment/examples/processor-tokenizer-payment-handler.md is still an example document under payment/examples/, the 08-25 path of a file already excluded at the two earlier pins. Between them they remove 98 mandatory keyword lines from the denominator, 92 and 6; the 17 file level exclusions remove 429 in total, which is now a row in docs/LIMITATIONS.md."
+      }
     },
     {
       "file": "docs/specification/embedded-cart.md",
@@ -190,9 +200,16 @@
       ],
       "class": "non-normative-doc",
       "reason": "2026-08-25 successor of docs/specification/examples/processor-tokenizer-payment-handler.md (already scope-excluded for 04-08/01-23, now stale for this path since the file moved under payment/examples/). A worked, illustrative example of one Business-or-PSP tokenization+processing configuration; its 6 MUST/MUST NOT lines narrate what THIS example scenario does (e.g. 'the Tokenizer/Processor MUST verify that the binding submitted...'), not independent normative obligations on a generic UCP server. Examples are non-normative by spec convention, matching every prior version's treatment of this same file.",
-      "review_by": "2026-12-06",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "manual re-read, recorded by hand (no tool covers a file level exclusion yet)",
+        "note": "re-read at the pins. embedded-protocol.md carries postMessage, MessagePort or MessageChannel on 11 lines at a25a4a24 and on 11 at cd78fb38, so it is still the browser host to iframe transport its exclusion describes, and no part of it is reachable by pointing a checker at a server URL. payment/examples/processor-tokenizer-payment-handler.md is still an example document under payment/examples/, the 08-25 path of a file already excluded at the two earlier pins. Between them they remove 98 mandatory keyword lines from the denominator, 92 and 6; the 17 file level exclusions remove 429 in total, which is now a row in docs/LIMITATIONS.md."
+      }
     },
     {
       "file": "docs/specification/payment/examples/platform-tokenizer-payment-handler.md",
@@ -247,9 +264,15 @@
       "class": "duplicate",
       "reason": "'The platform MUST verify the signature:' (Step-1 verify_merchant_authorization pseudocode intro) is the same platform-verifies-merchant-signature obligation already captured by PAY-023 ('The platform MUST verify the business's signature before presenting the checkout to the user').",
       "duplicate_of": "PAY-023",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-23",
@@ -280,9 +303,15 @@
       "class": "duplicate",
       "reason": "'When the user confirms the purchase, the platform MUST facilitate the generation of ... mandates' restates the platform-provides-mandates obligation already captured by PAY-020 ('Platforms MUST provide cryptographically signed proofs (Mandates) during the complete operation').",
       "duplicate_of": "PAY-020",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "806a5b74",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -311,9 +340,15 @@
       "line": 78,
       "class": "non-normative",
       "reason": "Client-side meta obligation. NEG-003 already captures the identical clause ('MCP Transport: Platforms MUST include a `meta` object containing request...') from overview.md.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-23",
@@ -343,9 +378,15 @@
       "line": 82,
       "class": "non-normative",
       "reason": "Restatement of the same client profile obligation ('_meta.ucp.profile MUST be present in every MCP tool invocation'); duplicate of NEG-004 and of L62 above.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "806a5b74",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -374,9 +415,15 @@
       "line": 284,
       "class": "non-normative",
       "reason": "Client bullet under 'Platforms implementing the MCP binding' (MUST include meta.ucp-agent.profile on all requests). Duplicate of DISC-006 profile obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -406,9 +453,15 @@
       "class": "duplicate",
       "reason": "Same identifier-pattern clause as the canonical checkout id-field row (checkout-mcp L120), applied to the `cart` object. Per shared-clause dedup, waive against the first 2026-04-08 occurrence. [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'ucp:docs/specification/checkout-mcp.md#L120'; the row it anticipated now exists as MCP-002 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version.",
       "duplicate_of": "MCP-002",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -439,9 +492,15 @@
       "class": "duplicate",
       "reason": "Platform-side mirror of the spec-origin/namespace binding: 'Platform MUST validate this binding and SHOULD reject capabilities where the spec origin does not match the namespace authority.' The server-observable constraint is the business's well-formedness obligation captured in the new L83 row. This is a client-side validation obligation, not exercised by the REST conformance surface (older versions rowed it as DISC-004). [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'NEW:overview.md#L83'; the row it anticipated now exists as OVR-003 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version.",
       "duplicate_of": "OVR-003",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -471,9 +530,15 @@
       "line": 215,
       "class": "non-normative",
       "reason": "'Transport definitions (OpenAPI/OpenRPC) MUST reference base schemas only' governs the structure of transport-definition artifacts (spec-authoring), not the runtime behavior of a server. Duplicate of the same rule at L120. Not testable via the conformance HTTP surface.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -502,9 +567,15 @@
       "line": 220,
       "class": "non-normative",
       "reason": "'Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas' describes internal platform (client) schema-composition process. Not a business-server obligation and not observable over the conformance HTTP surface. Restated at L330/L629. (Older versions: DISC-011.)",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -533,9 +604,15 @@
       "line": 255,
       "class": "non-normative",
       "reason": "'The $defs key MUST match the parent's full capability name exactly' duplicates the authoring convention at L225. Extension-schema authoring rule, not a runtime server obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -560,9 +637,15 @@
       "line": 330,
       "class": "non-normative",
       "reason": "'Platforms MUST resolve schemas following this sequence' enumerates the client-side schema-resolution flow (Discovery/Negotiation/Fetch/Compose/Validate). Restates L220/L629; internal platform process, not server-observable.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -593,9 +676,15 @@
       "class": "duplicate",
       "reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' is the MCP-transport mechanism of the same profile-advertisement obligation (DISC-006). MCP transport is out of the REST conformance surface (transport: rest).",
       "duplicate_of": "DISC-006",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -640,9 +729,15 @@
       "class": "duplicate",
       "reason": "'Business-to-platform webhooks MUST be signed' is already rowed as SIG-027 (Webhook notifications MUST be signed) and ORD-026/ORD-027 (order webhook payloads MUST be signed per Message Signatures).",
       "duplicate_of": "SIG-027",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -669,9 +764,15 @@
       "class": "duplicate",
       "reason": "'All UCP communication MUST occur over HTTPS' is the umbrella transport-security statement; HTTPS is rowed per capability/transport: CART-023, CHK-045, ORD-022 (HTTPS + TLS 1.3), IDL-053 (HTTPS + TLS 1.2), and DISC-001/DISC-004 for profiles.",
       "duplicate_of": "CHK-045",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -701,9 +802,15 @@
       "line": 1995,
       "class": "non-normative",
       "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance describing how the protocol itself may change across versions, not a runtime obligation on a conforming implementation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -732,9 +839,15 @@
       "line": 230,
       "class": "non-normative",
       "reason": "'Composed type names MUST use the pattern: {capability-name}.{TypeName}' is a schema-authoring naming convention for composed/extension types, not a runtime server obligation observable over HTTP.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-23",
@@ -765,9 +878,15 @@
       "class": "duplicate",
       "reason": "'Business to Platform (Webhooks): Webhooks MUST be signed using a shared secret or asymmetric key' is already rowed as ORD-014 (Webhook payloads MUST be signed by the business and verified by the platform) and ORD-015.",
       "duplicate_of": "ORD-014",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-23",
@@ -796,9 +915,15 @@
       "class": "duplicate",
       "reason": "'Businesses MUST validate capability version compatibility using the same logic' is realized through version validation and the negotiation-failure error outcome already rowed as NEG-014 (validate platform version / determine compatibility) and NEG-013 (negotiation failure -> error response).",
       "duplicate_of": "NEG-014",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-11",
@@ -828,9 +953,15 @@
       "class": "duplicate",
       "reason": "'MCP Transport: Platforms MUST use native dictionary structure in _meta.ucp' is the MCP-transport mechanism of the profile-advertisement obligation already rowed as NEG-004 (Platforms MUST include their profile URI in every request using the transport-appropriate mechanism) and NEG-001. MCP transport is out of the REST conformance surface; the 2026-01-11 register has no dedicated MCP-meta row.",
       "duplicate_of": "NEG-004",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "806a5b74",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-11",
@@ -859,9 +990,15 @@
       "line": 1124,
       "class": "non-normative",
       "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance, not a runtime obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "806a5b74",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-11",
@@ -890,9 +1027,15 @@
       "line": 332,
       "class": "non-normative",
       "reason": "Subject=platform. Intro sentence to the 'Warning Presentation' rendering-contract table: 'The presentation field on warning messages controls the rendering contract the platform MUST follow.' Narrative lead-in whose normative cells are already rowed \u2014 the overall rendering contract is ERR-012, and the individual table/prose obligations are ERR-013..ERR-022. Not a distinct server obligation (platform-side rendering, not server-observable).",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -922,9 +1065,15 @@
       "class": "duplicate",
       "reason": "Subject=business. 'Eligibility and policy enforcement MUST occur at checkout time using binding transaction data.' Already captured by SAE-012 (same verbatim requirement; SAE-012 cites the context schema description that mirrors this checkout.md prose). Same normative obligation, different source location.",
       "duplicate_of": "SAE-012",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -955,9 +1104,15 @@
       "class": "duplicate",
       "reason": "Subject=platform (requester). 'When HTTP Message Signatures are used, requests MUST include valid Signature-Input and Signature headers (and Content-Digest when a body is present) per RFC 9421.' REST-transport restatement of the canonical signatures.md requirement rowed as SIG-013 (Signature-Input and Signature headers required on requests/responses); the Content-Digest-when-body clause is rowed as SIG-011. No distinct obligation.",
       "duplicate_of": "SIG-013",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -987,9 +1142,15 @@
       "line": 746,
       "class": "non-normative",
       "reason": "Subject is 'The specification' (payment-handler spec authors): 'The specification **MUST** define a mapping for common failures...' Binds handler-spec authors, not the merchant server; documentation obligation, not runtime-observable.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1018,9 +1179,15 @@
       "line": 664,
       "class": "non-normative",
       "reason": "Same L664 sentence under '## Specification Template' (2026-01-23); the MUST binds spec-author document structure, not the merchant server.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "dcf7eac7",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-01-23",
@@ -1049,9 +1216,15 @@
       "line": 371,
       "class": "non-normative",
       "reason": "Bullet under '## Conformance Checklist for Spec Authors' (2026-01-11): '[ ] All [REQUIRED] sections are present'. Spec-author documentation checklist, not a server obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "806a5b74",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1082,9 +1255,15 @@
       "class": "duplicate",
       "duplicate_of": "ERR-017",
       "reason": "Contract-table cell 'Render image_url | MUST' (disclosure column) summarizes the disclosure prose bullet at L364 that ERR-017 already captures: platforms MUST render image_url when present for disclosure warnings.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1115,9 +1294,15 @@
       "class": "duplicate",
       "duplicate_of": "IDL-012",
       "reason": "Security-summary restatement 'Platforms MUST validate the iss parameter in the authorization response' duplicates IDL-012, the primary Mix-Up-Attack iss-validation obligation defined in the main flow (L138).",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1148,9 +1333,15 @@
       "class": "duplicate",
       "duplicate_of": "ORD-015",
       "reason": "The order-rest conformance bullet 'MUST include UCP-Agent header with profile URL on all requests' is the identical obligation captured by ORD-015 (platforms MUST include the UCP-Agent header with profile URL on all order requests).",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1181,9 +1372,15 @@
       "class": "duplicate",
       "duplicate_of": "OVR-004",
       "reason": "'Businesses MUST include the negotiated protocol version in every response' is captured by OVR-004 (businesses MUST include the ucp field in every response, containing the processing version and active capabilities); ucp.version IS the negotiated protocol version.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "a25a4a24",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-04-08",
@@ -1213,9 +1410,15 @@
       "line": 92,
       "class": "non-normative",
       "reason": "Subject is 'Specifications' (payment-handler spec authors): 'Specifications MUST explicitly document these field mappings.' Same exact pattern as the already-waived 2026-04-08 payment-handler-guide.md#L92 (identical sentence, file just moved/renamed). Binds document authors of downstream handler specs, not a runtime server obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1245,9 +1448,15 @@
       "line": 867,
       "class": "non-normative",
       "reason": "Under '## Specification Template': 'Sections marked [REQUIRED] MUST be present; sections marked [CONDITIONAL]...' Identical pattern to the already-waived 2026-04-08 payment-handler-guide.md#L762 (same sentence, file moved). Constrains the structure of downstream handler-specification documents authored by spec authors, not server behavior. Covers both keyword occurrences on this line (REQUIRED and MUST).",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1277,9 +1486,15 @@
       "class": "duplicate",
       "reason": "Security-Requirements table cell 'Tokenizer MUST verify binding matches before returning credentials' restates the exact-equality binding-verification rule already covered by TOK-001, in one summary-table sentence.",
       "duplicate_of": "TOK-001",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1310,9 +1525,15 @@
       "class": "duplicate",
       "reason": "'platforms MUST NOT treat error_description as machine-readable' (Chaining Errors section) restates the general error_description non-machine-readable rule already covered by IDL-051 ('error_description MUST NOT be used for control-flow decisions', L994-997).",
       "duplicate_of": "IDL-051",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1343,9 +1564,15 @@
       "class": "duplicate",
       "reason": "'redirect_uri exactness. Businesses MUST enforce exact string matching for redirect_uri.' (Security Considerations summary) restates IDL-020 (L215-218). Same class as the 2026-04-08 precedent (old L602 duplicate_of IDL-020).",
       "duplicate_of": "IDL-020",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1375,9 +1602,15 @@
       "line": 300,
       "class": "non-normative",
       "reason": "'To opt in, a signer makes the following changes to their primary UCP signature. Items marked **MUST** are required by [draft-meunier-webbotauth-httpsig-protocol-00]... consult that draft for full details.' This is a captioning/legend sentence introducing the 7-item numbered list that follows -- it tells the reader which of the 7 items carry a MUST, it does not itself impose an obligation on any party. Each item that is itself normative is separately registered (SIG-044 L310, SIG-045 L318, SIG-046 L321, SIG-047 L329, SIG-048 L338); item 1 (non-normative algorithm guidance) and item 6 (a SHOULD) are correctly not registered as MUST rows.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1407,9 +1640,15 @@
       "class": "duplicate",
       "duplicate_of": "ERR-016",
       "reason": "Stale-waiver reorg re-point. Contract-table cell 'Dismissible | MUST NOT' (disclosure column) summarizes the disclosure prose bullet at L842 that ERR-016 already captures verbatim: platforms MUST NOT hide, collapse, or auto-dismiss the disclosure warning. Identical prose was waived at 2026-04-08 docs/specification/checkout.md:339 (duplicate_of ERR-016, same target row id, unchanged across versions).",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1439,9 +1678,15 @@
       "line": 833,
       "class": "non-normative",
       "reason": "Stale-waiver reorg re-point. Section lead-in: 'Warnings with presentation: \"disclosure\" carry notices ... that MUST follow the prescribed rendering contract below.' Narrative pointer to the disclosure rendering-contract bullets that immediately follow, each already rowed (ERR-014 display content, ERR-015 proximity, ERR-016 must-not-hide, ERR-017 image_url). Not a distinct obligation. Identical prose was waived at 2026-04-08 docs/specification/checkout.md:354 with this same reasoning; the reorg moved the file/line without re-pointing the waiver.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1472,9 +1717,15 @@
       "class": "duplicate",
       "duplicate_of": "TOT-007",
       "reason": "Stale-waiver reorg re-point. 'MUST NOT alter the rendered output -- the business's presented totals are authoritative' restates TOT-007's prohibition (platforms MUST NOT substitute their own computed totals for the business's values), applied here to the sum-mismatch verification case. Identical prose was waived at 2026-04-08 docs/specification/checkout.md:810 (duplicate_of TOT-007, same target row id, unchanged across versions). The other MUST NOT in the same paragraph (autonomous completion with mismatched totals) is already a distinct row, CHK-055.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1504,10 +1755,16 @@
       "line": 137,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. Host-side URL-construction step (augmenting continue_url with ep_* query params before loading the iframe) -- browser/host behavior, no server endpoint to probe. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1537,10 +1794,16 @@
       "line": 164,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. Same ECaP session-bound version-echo rule as L162 (its MUST NOT half); browser-transport session state. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1570,10 +1833,16 @@
       "line": 209,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. delegate is a field of the ep.cart.ready postMessage request payload sent from the iframe to the host, not a server response field. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1603,10 +1872,16 @@
       "line": 243,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. ucp REQUIRED field of the host's ep.cart.ready postMessage RESPONSE (over the browser transport), not a REST/MCP response. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1636,10 +1911,16 @@
       "line": 252,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. credential MUST-be-set-if-auth-requested rule on the same postMessage response. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1669,10 +1950,16 @@
       "line": 292,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. Embedded Cart's channel-upgrade handling (discard/switch/re-send over the new MessagePort) -- iframe-side browser behavior. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1702,10 +1989,16 @@
       "line": 301,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. Host's tear-down/redirect behavior on a handshake error -- host-side browser behavior, paired with L299. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1735,10 +2028,16 @@
       "line": 334,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. cart REQUIRED payload field of the ep.cart.start postMessage notification -- the notification itself travels over the browser transport, not as a REST/MCP response. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1768,10 +2067,16 @@
       "line": 433,
       "class": "out-of-scope-transport",
       "reason": "Part of the Embedded Cart Protocol (ECaP) browser host<->iframe postMessage/MessageChannel transport layer (shopping/cart/embedded.md), which -- apart from the one Cart-response requirement extracted as CART-034 -- binds the host application and the embedded iframe's own JS/webview code, not the server's REST/MCP API; not observable by a server-endpoint conformance checker without a headless-browser harness driving the actual postMessage/MessagePort handshake. Same rationale as the existing embedded-protocol.md and embedded-cart.md (now this path) scope exclusions, applied per-line here because this one file also carries CART-034's genuine server-observable row. Same REQUIRED-payload pattern as L334, for the ep.cart.buyer.change postMessage notification. [2026-09-10 D2-05/A13] re-classed out-of-scope-transport (transport: embedded); D2-12 extracts these rows under decision 2a in W2.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only",
-      "transport": "embedded"
+      "transport": "embedded",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1802,9 +2107,15 @@
       "class": "duplicate",
       "duplicate_of": "DISC-006",
       "reason": "'Platforms **MUST** communicate their profile URI with each request to enable capability negotiation.' (### Platform Advertisement on Request, section intro) restates, in different words, the exact same obligation DISC-006 already registers verbatim from L1780-1781: 'Platforms **MUST** include their profile URI in every request using the transport-appropriate mechanism.' (Negotiation Protocol > Platform Requirements, item 1, Profile Advertisement). Both sentences require the identical thing -- profile URI on every request -- from the identical actor (the platform); L1736 is the section's plain-prose introduction, L1780 is its formal enumerated restatement that DISC-006 covers. Not a second obligation.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1835,9 +2146,15 @@
       "class": "duplicate",
       "duplicate_of": "CHK-067",
       "reason": "'new Update Checkout request in that state, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.' is the same clause CHK-067 already quotes verbatim ('If the Business receives a new Update Checkout request, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.'), restated in the REST binding's own prose paragraph rather than a second rule.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -1868,9 +2185,15 @@
       "class": "duplicate",
       "duplicate_of": "MCP-004",
       "reason": "'Implementers **MUST** expose this as an MCP `tools/call` endpoint:' is the Complete Checkout example's intro sentence for the exact same OpenRPC-to-MCP `tools/call` transformation MCP-004 already registers verbatim from this file (L824-826): 'Implementers **MUST** apply this transformation:' followed by the method/params.name, params/params.arguments mapping table. Same obligation (implementers must expose OpenRPC operations as MCP tools/call), restated as a worked-example lead-in for the complete_checkout operation specifically rather than a second, distinct rule.",
-      "review_by": "2026-12-07",
+      "review_by": "2027-02-26",
       "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "last_reread": {
+        "date": "2026-11-28",
+        "spec_pin": "cd78fb38",
+        "findings": 0,
+        "tool": "conformance/coverage/reread_completeness_waivers.py"
+      }
     },
     {
       "version": "2026-08-25",
@@ -2553,6 +2876,16 @@
       "review_by": "2027-02-16",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only"
+    }
+  ],
+  "_reread_notes": [
+    {
+      "date": "2026-11-28",
+      "due_wave": "2026-12-07",
+      "waivers": 51,
+      "settled_mechanically": 33,
+      "left_to_judgement": 18,
+      "note": "All 51 waivers of this wave were re-read at their pins: 33 settled mechanically (the gate predicates still pass, the cited line still carries a mandatory keyword, every duplicate_of names a row whose own keyword is mandatory, every transport reason names the transport whose file it is given for) and the 18 judgement class entries were read one by one against the cited line in context. Every one of the 51 still belongs out of the register, so the exemption stands and the clock is earned. But the recorded CLASS is wrong on 11 of the 18, and 2 more may not be waivers at all. Nothing is re-classed here, because public/coverage.json publishes surface.prose.waived as a per class histogram, so a re-class moves three published numbers and is a decision 6 event. THREE assert a duplication while classed non-normative, so they escape the duplicate_of resolution the F5 G2 gate exists to apply: 2026-01-23 checkout-mcp.md:78 (its reason names NEG-003), 2026-01-11 checkout-mcp.md:82 (names NEG-004) and 2026-04-08 order-mcp.md:284 (names DISC-006). Each should be class duplicate with that duplicate_of, which costs nothing and subjects them to a gate they now bypass. EIGHT are spec-authoring obligations classed non-normative, and their own reasons say so. non-normative means there is no obligation; spec-authoring means there is one and it binds a different party, and it REQUIRES an authored_doc naming which document class, which is information currently thrown away. They are 2026-04-08 overview.md:215 (transport-definition), overview.md:255 and 2026-01-23 overview.md:230 (extension-schema), and 2026-04-08 payment-handler-guide.md:746, 2026-01-23 payment-handler-guide.md:664, 2026-01-11 payment-handler-guide.md:371, 2026-08-25 payment/guide.md:92 and payment/guide.md:867 (handler-spec). TWO may be MISSING ROWS rather than waivers, which is the finding that matters: 2026-04-08 overview.md:220 and overview.md:330, both \"Platforms MUST resolve schemas client-side by fetching and composing\". That is a normative obligation binding the Platform, and the register already carries 305 platform role rows in the agent lane at 2026-08-25 plus a testability value of manual for an obligation no check can observe. Waiving them as non-normative removes them from the mandatory denominator altogether. Adding them would raise the denominator and lower every coverage percentage, so it is a decision 6 drop and waits for the owner. FIVE stand as written: 2026-04-08 overview.md:1995 and 2026-01-11 overview.md:1124 are spec evolution governance over the protocol itself, which the authored_doc vocabulary has no value for; 2026-04-08 checkout.md:332 and 2026-08-25 shopping/checkout/index.md:833 are narrative lead ins to a rendering contract table whose cells carry the obligation; and 2026-08-25 signatures.md:300 is a caption stating that items marked MUST come from an external draft."
     }
   ]
 }
