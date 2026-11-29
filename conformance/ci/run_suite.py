@@ -102,6 +102,11 @@ def gates(server, require_server=False):
         # reported seven false findings against the SIG table rows) and stamps the result so
         # `review_by` rests on recorded evidence instead of an edit.
         ("basis-reread-selftest", _py(ROOT / "conformance" / "requirements" / "tools" / "reread_basis_queue.py", "--selftest"), None, ()),
+        # Three writers rewrite a whole tracked JSON artifact in place, and a writer with a
+        # fixed ensure_ascii reformats every file that disagrees with it: one basis queue
+        # carries real em dashes where three carry escapes, and wave1_targets_0825.json
+        # carries a real section sign. common/jsonform is the one implementation.
+        ("jsonform-selftest", _py(ROOT / "conformance" / "common" / "jsonform.py", "--selftest"), None, ()),
         ("register-complete", _py(SELF / "verify_register_completeness.py"),     None, ()),
         # D2-09 (A15): every 2026-04-08 row is accounted exactly once in 2026-08-25
         # (carried/renamed/reworded/dead/merged/downgraded); carried quotes byte-fresh or

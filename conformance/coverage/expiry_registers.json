@@ -196,7 +196,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "D1-14: a wave's committed target ids (root clock); check_targets.py also reds on expiry/pin drift at run time."
+   "_note": "D1-14: a wave's committed target ids (root clock); check_targets.py also reds on expiry/pin drift at run time.",
+   "requires_reread_evidence": true
   },
   {
    "name": "wave_targets.wave1b_0825",
@@ -205,7 +206,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "D1-16a: wave 1b committed target ids (root clock)."
+   "_note": "D1-16a: wave 1b committed target ids (root clock).",
+   "requires_reread_evidence": true
   },
   {
    "name": "normative_basis_review_queue.2026_01_11",
@@ -214,7 +216,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired."
+   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired.",
+   "requires_reread_evidence": true
   },
   {
    "name": "normative_basis_review_queue.2026_01_23",
@@ -223,7 +226,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired."
+   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired.",
+   "requires_reread_evidence": true
   },
   {
    "name": "normative_basis_review_queue.2026_04_08",
@@ -232,7 +236,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired."
+   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired.",
+   "requires_reread_evidence": true
   },
   {
    "name": "normative_basis_review_queue.2026_08_25",
@@ -241,7 +246,8 @@
    "scope": "version",
    "clock": "review_by",
    "clock_tier": "pin-only",
-   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired."
+   "_note": "B6 (W1 review V4, D2-11a -> D2-11b): the mandatory rows whose quote carries no mandatory keyword; the `register` gate accepts a null normative_basis ONLY for a row listed here, so the queue is an exemption register and must expire. Root clock (the file IS the entry, D1-10's form) because D2-11b adjudicates the queue as one population. pin-only: the rows are quotes at the version's pinned commit. verify_register.py also reds on expiry/pin drift at run time and stops honouring the queue while it is expired.",
+   "requires_reread_evidence": true
   }
  ]
 }

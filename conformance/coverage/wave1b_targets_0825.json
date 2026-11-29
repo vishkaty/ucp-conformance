@@ -3,8 +3,18 @@
  "wave": "1b",
  "version": "2026-08-25",
  "spec_pin": "cd78fb38",
- "review_by": "2026-12-06",
+ "review_by": "2027-02-26",
  "clock_tier": "pin-only",
+ "last_reread": {
+  "date": "2026-11-28",
+  "spec_pin": "cd78fb38",
+  "ids": 19,
+  "ids_check": 14,
+  "blocked": 5,
+  "findings": 1,
+  "tool": "conformance/coverage/check_targets.py --stamp",
+  "note": "all five `blocked` reasons re-read at the pin. Four hold. enums.INFO is declared in golden-0825 and referenced by no route, so ERR-025 and ERR-026 cannot be graded (the one `type: info` in the tree is a client supplied cart body in cart_test.py). serve_golden.sh and server.py carry no TLS configuration, so the DISC-001 HTTPS clause cannot be probed. CHK-078 reads role platform, which the lane rule does forbid a merchant check on. The fifth is INCONSISTENT with the register: the CHK-079 reason says the row binds the fresh idempotency key duty of the Platform, which the spec supports (the three sentences before it at checkout/index.md L1109-1115 all bind the Platform), while the row reads role business under a group reason about what a Business emits. The block itself stands, since the row is not converted either way. The role is a named instance of the class in docs/LIMITATIONS.md: correcting it moves a published denominator, so it is a decision 6 event and waits for the owner."
+ },
  "ids": [
   "ERR-001",
   "ERR-002",

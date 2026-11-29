@@ -3,8 +3,17 @@
  "wave": 1,
  "version": "2026-08-25",
  "spec_pin": "cd78fb38",
- "review_by": "2026-12-05",
+ "review_by": "2027-02-26",
  "clock_tier": "pin-only",
+ "last_reread": {
+  "date": "2026-11-28",
+  "spec_pin": "cd78fb38",
+  "ids": 27,
+  "ids_check": 27,
+  "blocked": 0,
+  "findings": 0,
+  "tool": "conformance/coverage/check_targets.py --stamp"
+ },
  "ids": [
   "CART-029",
   "CART-031",

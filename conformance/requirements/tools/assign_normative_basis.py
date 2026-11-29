@@ -31,6 +31,7 @@ CONF = os.path.dirname(REQ)
 sys.path.insert(0, CONF)
 from common.keywords import MANDATORY, KW_RE          # noqa: E402
 from common.spec_versions import VERSION_TREE        # noqa: E402
+from common.jsonform import dump_like as _dump_like  # noqa: E402
 
 VENDOR = pathlib.Path(CONF) / ".vendor"
 ADJUDICATIONS = os.path.join(REQ, "normative_basis_adjudications.json")
@@ -83,14 +84,10 @@ def register_files(ver):
 
 
 def dump_like(path, doc):
-    raw = open(path).read()
-    orig = json.loads(raw)
-    for ind in (1, 2, 4):
-        for ea in (True, False):
-            if json.dumps(orig, indent=ind, ensure_ascii=ea) + "\n" == raw:
-                open(path, "w").write(json.dumps(doc, indent=ind, ensure_ascii=ea) + "\n")
-                return
-    open(path, "w").write(json.dumps(doc, indent=2) + "\n")
+    """Write `doc` as `path` is already written. The implementation is shared
+    (common/jsonform) because three writers in this tree needed it and only this one had
+    it; see that module for why a fixed ensure_ascii churns a tracked artifact."""
+    return _dump_like(path, doc)
 
 
 def run_version(ver, apply=False):

@@ -210,9 +210,37 @@ def evaluate(registers, load, pins, today, versions=VERSIONS):
             if tier is None:
                 add("missing-tier", reg, path,
                     f"clock_tier {e.get('clock_tier') or reg.get('clock_tier')!r} is not moving|pin-only")
-            elif (d - today).days > HORIZON_DAYS[tier]:
-                add("horizon-exceeded", reg, path,
-                    f"{tier} horizon is {HORIZON_DAYS[tier]} d, review_by {rb} is {(d - today).days} d out")
+            else:
+                # decision 49: the horizon runs from the recorded re-read when there is one.
+                # Anchored on today it could not tell a review from an edit, because
+                # `review_by = today + 90` satisfies it by construction; anchored on a record
+                # that names its pin and its date, moving `review_by` means claiming a read.
+                anchor, why = today, "today"
+                rr = e.get("last_reread") if isinstance(e, dict) else None
+                demanded = bool(reg.get("requires_reread_evidence"))
+                if isinstance(rr, dict):
+                    rd = _parse_date(rr.get("date"))
+                    if rd is None:
+                        add("missing-reread", reg, path,
+                            f"`last_reread.date` {rr.get('date')!r} is not an ISO date")
+                    else:
+                        anchor, why = rd, f"the re-read of {rd.isoformat()}"
+                    rp = rr.get("spec_pin")
+                    for v in vers:
+                        want = pins.get(v)
+                        have = rp.get(v) if isinstance(rp, dict) else rp
+                        if want and have and str(have)[:8] != str(want)[:8]:
+                            add("reread-pin-drift", reg, path,
+                                f"{v}: `last_reread.spec_pin` {have} != lock {want} — that read "
+                                f"was taken against other text; re-read at this pin")
+                elif demanded:
+                    add("missing-reread", reg, path,
+                        f"no `last_reread` record, so review_by {rb} rests on an edit rather than "
+                        f"a review (decision 49); record the read that licenses it")
+                if (d - anchor).days > HORIZON_DAYS[tier]:
+                    add("horizon-exceeded", reg, path,
+                        f"{tier} horizon is {HORIZON_DAYS[tier]} d, review_by {rb} is "
+                        f"{(d - anchor).days} d past {why}")
             for v in vers:
                 want = pins.get(v)
                 have = pin.get(v) if isinstance(pin, dict) else pin
@@ -607,6 +635,48 @@ def selftest():
          by3.get("k.json rows[3]") == ["horizon-exceeded"], by3)
     case("(h4) pin-only entry at exactly 90 d -> clean", "k.json rows[4]" not in by3, by3)
     case("unknown tier -> missing-tier", by3.get("k.json rows[5]") == ["missing-tier"], by3)
+    # decision 49: the horizon is measured FROM a recorded re-read where one exists, and a
+    # register may DEMAND one. Measuring from today is what let a re-date pass as a re-read:
+    # `review_by = today + 90` always satisfied a horizon anchored on today, so the gate could
+    # not tell a review from an edit. Where a `last_reread` sits beside the hands the horizon
+    # runs from that date instead, so pushing `review_by` out means moving a record that names
+    # the pin it was read at; and a register with `requires_reread_evidence` reds when the
+    # record is absent or was taken at another pin.
+    PIN = "cd78fb38"
+    regs4 = [{"name": "w", "file": "w.json", "entries": "$.rows[*]", "scope": "version",
+              "clock": "review_by", "clock_tier": "pin-only", "requires_reread_evidence": True},
+             {"name": "o", "file": "o.json", "entries": "$.rows[*]", "scope": "version",
+              "clock": "review_by", "clock_tier": "pin-only"}]
+    read_old = {"date": "2026-06-01", "spec_pin": PIN}            # 132 d before `today`
+    read_now = {"date": today.isoformat(), "spec_pin": PIN}
+    docs4 = {"w.json": {"rows": [
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN},                              # 0: no record
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN, "last_reread": read_old},     # 1: stale read
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN, "last_reread": read_now},     # 2: clean
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN,
+         "last_reread": {"date": today.isoformat(), "spec_pin": "deadbeef"}},                               # 3: other pin
+    ]}, "o.json": {"rows": [
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN},                              # 0: no record, ok
+        {"version": "2026-08-25", "review_by": "2026-12-09", "spec_pin": PIN, "last_reread": read_old},      # 1: horizon from read
+    ]}}
+    f4 = evaluate(regs4, docs4.get, pins, today)
+    by4 = {}
+    for x in f4:
+        by4.setdefault(x["entry"], []).append(x["kind"])
+    case("(r1) a register demanding evidence reds an entry with no `last_reread`",
+         by4.get("w.json rows[0]") == ["missing-reread"], by4)
+    case("(r2) a review_by beyond 90 d from the RECORDED read is horizon-exceeded, "
+         "though it is inside 90 d of today",
+         by4.get("w.json rows[1]") == ["horizon-exceeded"], by4)
+    case("(r3) a record taken today at the right pin is clean",
+         "w.json rows[2]" not in by4, by4)
+    case("(r4) a record taken at another pin read other text -> reread-pin-drift",
+         by4.get("w.json rows[3]") == ["reread-pin-drift"], by4)
+    case("(r5) a register that does not demand evidence is unchanged when there is none",
+         "o.json rows[0]" not in by4, by4)
+    case("(r6) but a record it DOES carry still anchors the horizon",
+         by4.get("o.json rows[1]") == ["horizon-exceeded"], by4)
+
     # (i) cliff: 6 of 10 entries expire on one date -> red; (j) staggered -> pass
     cliffed = [{"version": "2026-08-25", "review_by": "2026-11-01", "spec_pin": "cd78fb38", "clock_tier": "pin-only"}] * 6 + \
               [{"version": "2026-08-25", "review_by": f"2026-11-0{i}", "spec_pin": "cd78fb38", "clock_tier": "pin-only"} for i in range(2, 6)]
