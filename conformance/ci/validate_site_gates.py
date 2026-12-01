@@ -248,7 +248,47 @@ def test_claims_tolerates_a_prose_mention_of_a_missing_path():
     return None
 
 
-TESTS = [test_claims_scope_recurses, test_docclaims_reds_on_stale_count,
+def test_voice_lints_the_prose_a_reader_meets_first():
+    """The banned patterns apply to README and the docs narratives, not only public/*.html.
+
+    The `\b99%` ban was added in 2026-07 and the README kept an unregistered
+    "~99% of UCP stores pass" sentence until 2026-12-01, because the gate only
+    ever scanned site pages. A planted banned sentence in a scratch README must
+    red `voice`, and the same run with the prose scan excised must not, so the
+    scan is load-bearing rather than decoration.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        (root / "README.md").write_text(
+            "# scratch\n\nConformance is not reliability: ~99% of stores pass.\n")
+        env = dict(os.environ, SPCK_PROSE_ROOT=str(root))
+        r = subprocess.run([sys.executable, str(GATES), "voice"], cwd=str(ROOT), env=env,
+                           capture_output=True, text=True, timeout=300)
+        out = r.stdout + r.stderr
+        if r.returncode == 0:
+            return ("voice stayed GREEN with a banned '99%' sentence planted in a scratch "
+                    f"README:\n{out[-500:]}")
+        if "README.md" not in out:
+            return f"voice went red but did not name README.md:\n{out[-500:]}"
+
+        # the mutant: no prose files in scope at all, so the same plant must pass
+        src = (ROOT / "conformance" / "ci" / "site_gates.py").read_text()
+        mutant = src.replace('PROSE_DOCS = ("README.md", "docs/TWO-LANE.md", "docs/LIMITATIONS.md")',
+                             "PROSE_DOCS = ()")
+        if mutant == src:
+            return "could not build the prose-scan mutant: PROSE_DOCS changed shape"
+        mpath = root / "site_gates_mutant.py"
+        mpath.write_text(mutant)
+        rm = subprocess.run([sys.executable, str(mpath), "voice"], cwd=str(ROOT), env=env,
+                            capture_output=True, text=True, timeout=300)
+        if rm.returncode != 0 and "README.md" in (rm.stdout + rm.stderr):
+            return ("the scan-less mutant still named README.md, so the plant is being "
+                    "caught by something other than the prose scan")
+        return None
+
+
+TESTS = [test_voice_lints_the_prose_a_reader_meets_first,
+         test_claims_scope_recurses, test_docclaims_reds_on_stale_count,
          test_sync_site_claims_check_reds_on_drift, test_sync_never_rewrites_review_fields,
          test_checkdocs_known_issues_drift, test_manifest_counts_all_checks_and_reds_on_duplicate,
          test_claims_reds_on_a_repro_command_that_cannot_run,

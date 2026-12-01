@@ -525,6 +525,19 @@ def claims(explain=False):
     return 0 if not fails and entries is not None else 1
 
 # ═══ voice ═══════════════════════════════════════════════════════════════════
+# The prose a reader meets before any page: the repository front door and the
+# narratives under docs/. Registers, plans and specs under docs/superpowers/ are
+# working notes rather than copy, and they quote the banned patterns in order to ban
+# them, so they stay out of scope.
+PROSE_DOCS = ("README.md", "docs/TWO-LANE.md", "docs/LIMITATIONS.md")
+
+
+def prose_docs():
+    """The prose files to lint, under SPCK_PROSE_ROOT when a test points it elsewhere."""
+    root = pathlib.Path(os.environ.get("SPCK_PROSE_ROOT", ROOT))
+    return [root / p for p in PROSE_DOCS if (root / p).exists()]
+
+
 def voice():
     rules = json.load(open(WEB / "voice_rules.json"))
     fails = []
@@ -552,6 +565,24 @@ def voice():
         for r in rules["required_per_page"]:
             if not re.search(r["pattern"], full):
                 fails.append(f"{r['id']} {page}: required pattern missing ({r['why'][:60]}…)")
+
+    # The BANNED patterns also apply to the prose a reader meets first, which is not a
+    # page under public/: README.md and the docs/ narratives. Only the banned list, not
+    # the per-page requirements, which are about site pages. This exists because the
+    # banned `\b99%` pattern was added in 2026-07 and the README kept an unregistered
+    # "~99% of UCP stores pass" sentence until 2026-12-01: the rule was right and its
+    # scope was too narrow to catch the copy anyone actually reads first.
+    prose_root = pathlib.Path(os.environ.get("SPCK_PROSE_ROOT", ROOT))
+    for doc in prose_docs():
+        key = str(doc.relative_to(prose_root))
+        for ln, text in enumerate(doc.read_text().splitlines(), start=1):
+            for r in rules["banned"]:
+                cre, unless = re.compile(r["pattern"]), r.get("unless_sentence")
+                for sent in sentences(text):
+                    m = cre.search(sent)
+                    if m and not (unless and re.search(unless, sent)):
+                        fails.append(f"{r['id']} {key}:{ln}: banned {m.group()!r} — "
+                                     f"{sent[:80]}")
 
     for f in fails:
         print(f"  x {f}")

@@ -2,7 +2,7 @@
 
 UCP is two-sided. This project runs **two independent conformance loops** — one for the
 **merchant/business** (the server) and one for the **platform/agent** (the client) — on a
-shared engine, with hard guarantees that **neither can break the other**, both are always
+shared engine, with walls that keep **neither lane able to break the other**, both always
 tested, and requirements + docs are tracked on both sides with equal rigor.
 
 This is the contract. If you change anything, keep it true.
@@ -91,8 +91,11 @@ Messaging rules (set 2026-07-04):
   safely"), not the mechanism ("kill-rate validated").
 - **No visitor-facing "server."** Say *store* / *merchant platform*. The only kept use is the
   real `--server` CLI flag.
-- **The wedge line:** "conformance ≠ reliability — ~99% of stores pass conformance yet real
-  agent checkouts still fail." This is the reason the agent lane exists commercially.
+- **The wedge line:** "conformance is not reliability — a store can pass conformance and
+  still fail a real agent checkout." This is the reason the agent lane exists
+  commercially. The earlier version carried a share-of-stores statistic, which is the
+  unverifiable-statistic class VB-007 bans; the claim stands without it, on the six
+  agent checks that fail live against a conforming store.
 
 Public assets added 2026-07-04: `public/agent.html`, `public/sandbox.html`,
 `public/agent-demo.json` (6 real recorded harness runs powering the demo),
