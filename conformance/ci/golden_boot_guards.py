@@ -58,12 +58,25 @@ STOP_0825 = GOLDEN_0825 / "stop_golden_0825.sh"
 # reference server.
 UV_STUB = """#!/usr/bin/env bash
 case "$1" in
-  sync) exit 0 ;;
+  sync)
+    # Failure injection for the boot-cause cases: a real `uv sync` fails like
+    # this when the lock cannot resolve, and the script used to send it to
+    # /dev/null without reading the status.
+    if [ -n "${UV_STUB_FAIL_SYNC:-}" ]; then
+      echo "error: no solution found when resolving dependencies" >&2
+      exit 1
+    fi
+    exit 0 ;;
   pip)  [ "$2" = "show" ] && { echo "Name: ucp-sdk"; echo "Version: ${STUB_SDK_VERSION}"; exit 0; }; exit 1 ;;
   run)
     shift
     case "$1" in
-      import_csv.py) exit 0 ;;
+      import_csv.py)
+        if [ -n "${UV_STUB_FAIL_IMPORT:-}" ]; then
+          echo "Traceback: products.csv has no column named id" >&2
+          exit 1
+        fi
+        exit 0 ;;
       server.py)
         port=""
         for a in "$@"; do case "$a" in --port=*) port="${a#--port=}" ;; esac; done
@@ -97,7 +110,7 @@ def _free_port():
         return s.getsockname()[1]
 
 
-def _mkroot(tmp, *, pypi_pin, path_dep=False, mutate=None):
+def _mkroot(tmp, *, pypi_pin, path_dep=False, mutate=None, with_uv=True):
     """Build a synthetic ROOT holding a copy of the scripts under test.
 
     mutate: optional callable(text)->text applied to serve_golden.sh to excise a guard,
@@ -132,8 +145,9 @@ def _mkroot(tmp, *, pypi_pin, path_dep=False, mutate=None):
 
     bindir = root / "bin"
     bindir.mkdir()
-    (bindir / "uv").write_text(UV_STUB)
-    (bindir / "uv").chmod(0o755)
+    if with_uv:
+        (bindir / "uv").write_text(UV_STUB)
+        (bindir / "uv").chmod(0o755)
     return root, ci, bindir
 
 
@@ -176,7 +190,8 @@ class _Result:
         self.returncode, self.stdout, self.stderr = returncode, stdout, stderr
 
 
-def _run(script, *, root, bindir, port, db_dir, sdk_version="0.4.3", timeout=60, extra_env=None):
+def _run(script, *, root, bindir, port, db_dir, sdk_version="0.4.3", timeout=60,
+         extra_env=None, bare_path=False):
     """Run the script with stdio bound to FILES, never pipes.
 
     Capturing via pipes would make this harness hostage to the very defect it guards:
@@ -185,7 +200,12 @@ def _run(script, *, root, bindir, port, db_dir, sdk_version="0.4.3", timeout=60,
     hung test run.
     """
     env = dict(os.environ)
-    env["PATH"] = f"{bindir}:{env['PATH']}"
+    if bare_path:
+        # The real uv lives on the operator PATH, so a case about uv being
+        # missing has to drop that PATH rather than prepend to it.
+        env["PATH"] = f"{bindir}:/usr/bin:/bin"
+    else:
+        env["PATH"] = f"{bindir}:{env['PATH']}"
     env["STUB_SDK_VERSION"] = sdk_version
     env["PORT"] = str(port)
     env["DB_DIR"] = str(db_dir)
@@ -222,6 +242,20 @@ def _mutant_record_wrapper_pid(text):
         'LISTEN_PID="$(lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1)"',
         'LISTEN_PID=""')
     assert out != text, "wrapper-pid mutant did not apply — the lookup changed"
+    return out
+
+
+def _mutant_silence_boot_causes(text):
+    """Put the three swallowed steps back, so a boot failure states no cause."""
+    out = text
+    out = out.replace('run_step "uv sync" "uv sync in $SERVER" ( cd "$SERVER" && uv sync )', "")
+    for old, new in (
+        ('require_uv\n', ""),
+        ('sync_golden_env\n', '( cd "$SERVER" && uv sync >/dev/null 2>&1 )\n'),
+        ('seed_golden_db\n', '( cd "$SERVER" && uv run import_csv.py --data_dir="$DATA_DIR" --products_db_path="$DB_DIR/products.db" --transactions_db_path="$DB_DIR/transactions.db" >/dev/null 2>&1 )\n'),
+    ):
+        out = out.replace(old, new)
+    assert out != text, "boot-cause mutant did not apply - the call sites changed"
     return out
 
 
@@ -369,12 +403,72 @@ def _selftest():
               f"flag-less mutant must boot WITHOUT the flag (non-vacuity): rc={r.returncode} argv={argv}")
         _stop_0825(golden, db, port)
 
+
+    # ---- Case F: a boot that cannot happen says WHY, in one line ------------------
+    # The FATAL the caller prints ("the golden reference server did not come up")
+    # names no cause, and the three steps that can fail first all sent their output
+    # to /dev/null without their status being read. Two full preflight runs were
+    # spent on a missing `uv` for exactly that reason (2026-10-16). Each case here
+    # asserts the stated cause, not merely a non-zero exit.
+
+    # F1: uv is not on PATH at all.
+    with tempfile.TemporaryDirectory() as tmp:
+        root, ci, bindir = _mkroot(tmp, pypi_pin="0.4.3", with_uv=False)
+        port = _free_port()
+        r = _run(ci / "serve_golden.sh", root=root, bindir=bindir, port=port,
+                 db_dir=root / "db", bare_path=True)
+        check("F1-uv-missing",
+              r.returncode == 3 and "uv" in r.stderr and "PATH" in r.stderr,
+              f"a missing uv must be named: rc={r.returncode} err={r.stderr[-300:]}")
+        check("F1-no-misattribution", "ucp-sdk not installed" not in r.stderr,
+              "a missing uv must not be reported as the SDK being absent: "
+              f"{r.stderr[-300:]}")
+
+    # F2: uv is there and `uv sync` fails.
+    with tempfile.TemporaryDirectory() as tmp:
+        root, ci, bindir = _mkroot(tmp, pypi_pin="0.4.3")
+        port = _free_port()
+        r = _run(ci / "serve_golden.sh", root=root, bindir=bindir, port=port,
+                 db_dir=root / "db", extra_env={"UV_STUB_FAIL_SYNC": "1"})
+        check("F2-sync-failure",
+              r.returncode == 3 and "uv sync" in r.stderr
+              and "no solution found" in r.stderr,
+              "a failed dependency sync must be named and its output shown: "
+              f"rc={r.returncode} err={r.stderr[-300:]}")
+
+    # F3: the seeding fails.
+    with tempfile.TemporaryDirectory() as tmp:
+        root, ci, bindir = _mkroot(tmp, pypi_pin="0.4.3")
+        port = _free_port()
+        r = _run(ci / "serve_golden.sh", root=root, bindir=bindir, port=port,
+                 db_dir=root / "db", extra_env={"UV_STUB_FAIL_IMPORT": "1"})
+        check("F3-seed-failure",
+              r.returncode == 3 and "seed" in r.stderr.lower()
+              and "no column named id" in r.stderr,
+              "a failed seeding must be named and its output shown: "
+              f"rc={r.returncode} err={r.stderr[-300:]}")
+
+    # F-mutant: with the three causes silenced again, the script fails with no cause
+    # stated, which is the behaviour these cases exist to keep out.
+    with tempfile.TemporaryDirectory() as tmp:
+        root, ci, bindir = _mkroot(tmp, pypi_pin="0.4.3",
+                                   mutate=_mutant_silence_boot_causes)
+        port = _free_port()
+        r = _run(ci / "serve_golden.sh", root=root, bindir=bindir, port=port,
+                 db_dir=root / "db", extra_env={"UV_STUB_FAIL_SYNC": "1"})
+        check("F-mutant",
+              "uv sync" not in r.stderr and "no solution found" not in r.stderr,
+              "the silenced mutant must state no cause (non-vacuity): "
+              f"rc={r.returncode} err={r.stderr[-300:]}")
+
     if fails:
         print("golden-boot-guards: FAIL")
         for f in fails:
             print("  ✗ " + f)
         return 1
     print("golden-boot-guards: PASS — SDK-pin drift, occupied-port and listener-PID "
+          "guards, and the three boot causes (absent uv, failed sync, failed seed) "
+          "each named rather than swallowed; "
           "guards each block their failure AND each mutant proves the guard is load-bearing; "
           "0825:D — golden-0825's REQUIRE_SIGNATURES switch reaches the server, stays off by "
           "default, and its mutant is caught.")

@@ -256,6 +256,27 @@ def selftest():
          outs["Pacific/Kiritimati"] == outs["Pacific/Niue"] and outs["Pacific/Niue"] != "",
          outs)
 
+    # (a-vacuity) --record and --check in ONE process is a gate that cannot fail,
+    # because --record writes the tracked file from the live matrix and --check then
+    # compares the tracked file against that same matrix. The nightly workflow ran
+    # exactly that, so neither the identity half nor the freshness half of the check
+    # could ever red: both were satisfied by the write a few lines earlier. The tool
+    # refuses the combination now, and this case is what keeps it refused.
+    import subprocess as _sp
+    _before = TRACKED.read_bytes() if TRACKED.exists() else None
+    try:
+        _r = _sp.run([sys.executable, str(HERE / "oracle_verdict_diff.py"),
+                      "--record", "--check"], capture_output=True, text=True)
+    finally:
+        # If the refusal ever regresses, --record writes the tracked file. Put it
+        # back: a selftest must not leave repo state behind.
+        if _before is not None:
+            TRACKED.write_bytes(_before)
+    _said = (_r.stdout + _r.stderr).lower()
+    case("(a-vacuity) --record --check together is refused, not run",
+         _r.returncode == 2 and "--record" in _said and "--check" in _said,
+         f"rc={_r.returncode} out={_said[-200:]!r}")
+
     # (b) the staleness boundary, injected so it does not depend on the clock
     ran = "2026-10-01T00:33:48+00:00"
     doc = {"ran_at": ran, "cells": {}}
@@ -323,6 +344,16 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.record and a.check:
+        # --record writes the tracked file FROM the live matrix, and --check compares
+        # the tracked file AGAINST that same matrix, so together they are a gate that
+        # cannot fail: both halves of the check are satisfied by the write. Run them as
+        # two steps, --check first so it grades the committed file, then --record.
+        print("oracle-verdict-diff: --record and --check cannot be given together.")
+        print("  --record would write the tracked file from this run and --check would")
+        print("  then compare it with itself, which can never fail. Run --check first,")
+        print("  to grade the committed file, then --record as its own step.")
+        return 2
     import schema_oracle as so
     import validate_dual_oracle as vdo
     manifest = so.load_manifest()

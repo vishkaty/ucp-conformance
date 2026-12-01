@@ -115,16 +115,24 @@ jobs:
           cargo build --release --manifest-path conformance/.vendor/ucp-schema-0825/Cargo.toml
       - name: Per-version oracle manifest
         run: python3 conformance/selfcheck/validate_schema_oracle_manifest.py
+      # Was `--check || <plain run>`: the fallback dropped the tracked-file half of the
+      # gate and exited 0, so a stale or divergent record never redded the job. Same
+      # class as the --record --check step below, found by sweeping for it.
       - name: Oracle verdict-diff matrix (both builds x both layouts)
-        run: python3 conformance/ci/oracle_verdict_diff.py --check || python3 conformance/ci/oracle_verdict_diff.py
+        run: python3 conformance/ci/oracle_verdict_diff.py --check
       - name: python-sdk venvs (tag 0.5.0 gated, main report-only) + pinned js-sdk for the zod leg
         run: |
           bash conformance/ci/make_sdk_venvs.sh
           cd conformance/ci/zod_feed && npm install --no-audit --no-fund --package-lock=false
       - name: Pydantic + zod legs at 2026-08-25
         run: mkdir -p nightly-out/oracles && RUN_SUITE_RECORD_DIR=nightly-out/oracles python3 conformance/selfcheck/validate_dual_oracle.py --version 2026-08-25 --pydantic | tee nightly-out/oracles/dual_oracle_0825_pydantic.txt
+      # --record and --check were one invocation, which is a gate that cannot fail:
+      # --record writes the tracked file from the live matrix and --check then compares
+      # it with itself. The gating --check is the "Oracle verdict-diff matrix" step
+      # above, which grades the file as committed; this one only records the artifact.
       - name: Collect the verdict-diff record for the artifact
-        run: RUN_SUITE_RECORD_DIR=nightly-out/oracles python3 conformance/ci/oracle_verdict_diff.py --record --check && cp conformance/ci/oracle_verdict_diff.json nightly-out/oracles/oracle_verdict_diff.json
+        if: ${{ !cancelled() }}
+        run: RUN_SUITE_RECORD_DIR=nightly-out/oracles python3 conformance/ci/oracle_verdict_diff.py --record && cp conformance/ci/oracle_verdict_diff.json nightly-out/oracles/oracle_verdict_diff.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

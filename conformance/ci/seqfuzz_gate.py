@@ -470,6 +470,40 @@ def report_line(tracked=TRACKED):
             f", {age:.1f}d ago{' [STALE — re-run]' if age > STALE_DAYS else ''}")
 
 
+def check_freshness(tracked=TRACKED):
+    """Return (rc, line) for the 14-day rule as a GATE, not a report.
+
+    `report_line` has printed `[STALE - re-run]` since D4-07 and nothing read
+    it, so the one record that says the live fuzz actually ran could lapse with
+    the suite still green: a report line is not a gate. This is what run_suite
+    calls. A missing, unreadable, stale or violating record is a failure, and
+    the line says which, because the four need different actions.
+    """
+    rerun = "python3 conformance/ci/seqfuzz_gate.py --boot --record"
+    if not tracked.exists():
+        return 1, f"seqfuzz-freshness: no record at {tracked}; run {rerun}"
+    try:
+        d = json.loads(tracked.read_text())
+    except (OSError, ValueError) as e:
+        return 1, f"seqfuzz-freshness: {tracked} is unreadable ({e}); re-record it"
+    ran_at = d.get("ran_at_epoch", 0)
+    if not ran_at:
+        return 1, f"seqfuzz-freshness: {tracked} carries no ran_at_epoch; re-record it"
+    age = (time.time() - ran_at) / 86400
+    violations = sum((d.get("violations") or {}).values())
+    if violations:
+        return 1, (
+            f"seqfuzz-freshness: the recorded run carries {violations} violation(s): "
+            f"{d.get('violations')}"
+        )
+    if age > STALE_DAYS:
+        return 1, (
+            f"seqfuzz-freshness: STALE, the record is {age:.1f}d old, over the "
+            f"{STALE_DAYS} day rule; run {rerun}"
+        )
+    return 0, f"seqfuzz-freshness: {age:.1f}d old, {STALE_DAYS} day rule, 0 violations"
+
+
 # ---------------------------------------------------------------------------
 # selftest
 # ---------------------------------------------------------------------------
@@ -544,6 +578,8 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser(description="stateful sequence fuzz gate (D4-07)")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--check-freshness", action="store_true",
+                    help="exit 1 when the tracked LAST_RUN.json is missing, stale or violating")
     ap.add_argument("--server", default=None)
     ap.add_argument("--boot", action="store_true", help="boot a disposable golden-0825 (free port, mktemp DB_DIR)")
     ap.add_argument("--seconds", type=float, default=20.0)
@@ -555,6 +591,10 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.check_freshness:
+        rc, line = check_freshness()
+        print(line)
+        return rc
     if not a.server and not a.boot:
         ap.error("--server URL or --boot")
     mode_doc = si.load_replay_mode()

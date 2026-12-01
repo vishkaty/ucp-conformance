@@ -23,6 +23,7 @@ Exit 0 = both modes clean; 1 = deviations / vacuous / aggregate fail; 2 = golden
 import argparse
 import json
 import pathlib
+import socket
 import subprocess
 import sys
 import tempfile
@@ -95,22 +96,34 @@ def run(server):
 
 
 def _boot_teardown_case(check):
-    """boot_golden_0825 (run_suite) must bring :8197 up and leave nothing listening."""
+    """boot_golden_0825 (run_suite) must bring a golden up and leave nothing listening.
+
+    On a port the kernel hands out, not the fixed :8197 the suite itself uses. This
+    case asserted :8197 was free first and failed when it was not, which made the
+    whole selftest unrunnable INSIDE run_suite: the server-backed probe-shape-0825
+    gate boots golden-0825 there and shares it with merchant-0825, so the port is
+    legitimately occupied. A selftest that only passes when nothing else is running
+    cannot be a gate, which is what it became on 2026-12-01.
+    """
     def listening(port):
         return bool(subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"],
                                    capture_output=True, text=True).stdout.strip())
     sys.path.insert(0, str(ROOT / "conformance" / "ci"))
     import run_suite
-    if listening(8197):
-        check("boot helper: :8197 free before", False, "already in use — cannot prove boot/teardown")
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    if listening(port):
+        check(f"boot helper: :{port} free before", False,
+              "the port the kernel just handed out is in use, which should not happen")
         return
-    g = run_suite.boot_golden_0825(port=8197)
+    g = run_suite.boot_golden_0825(port=port)
     try:
-        check("boot helper: golden-0825 UP on :8197", g is not None and listening(8197))
+        check(f"boot helper: golden-0825 UP on :{port}", g is not None and listening(port))
     finally:
         if g is not None:
             g.stop()
-    check("boot helper: teardown leaves :8197 free", not listening(8197))
+    check(f"boot helper: teardown leaves :{port} free", not listening(port))
 
 
 def selftest():

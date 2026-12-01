@@ -51,8 +51,23 @@ sdk_pin_guard() {
   local want got
   want="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["reference_sdk"].get("pypi_pin",""))' "$LOCK" 2>/dev/null)"
   [ -n "$want" ] || { echo "no reference_sdk.pypi_pin in SOURCES.lock; cannot verify the golden's SDK" >&2; return 1; }
-  got="$( cd "$SERVER" && uv pip show ucp-sdk 2>/dev/null | awk '/^Version:/{print $2}' )"
-  [ -n "$got" ] || { echo "ucp-sdk not installed in the golden env after uv sync" >&2; return 1; }
+  local show rc
+  show="$( cd "$SERVER" && uv pip show ucp-sdk 2>&1 )"; rc=$?
+  got="$( printf '%s\n' "$show" | awk '/^Version:/{print $2}' )"
+  if [ -n "$got" ]; then
+    :
+  elif [ $rc -ne 0 ]; then
+    # Distinguish the two: `uv pip show` failing is not the same fact as the SDK
+    # being absent, and reporting the second for the first sent one session
+    # looking for a dependency problem that did not exist.
+    echo "uv pip show ucp-sdk failed in the golden env (rc $rc), so the SDK" >&2
+    echo "version could not be read. uv said:" >&2
+    printf '%s\n' "$show" | tail -n 8 | sed 's/^/  | /' >&2
+    return 1
+  else
+    echo "ucp-sdk not installed in the golden env after uv sync" >&2
+    return 1
+  fi
   [ "$got" = "$want" ] || {
     echo "SDK PIN DRIFT: golden resolved ucp-sdk $got but SOURCES.lock pins $want." >&2
     echo "PyPI moved under the pinned server. Re-pin reference_sdk.pypi_pin deliberately" >&2
@@ -63,14 +78,66 @@ sdk_pin_guard() {
 
 LOCK="$ROOT/conformance/SOURCES.lock.json"
 
+# Boot-cause reporting. The caller prints "the golden reference server did not come
+# up ... Fix the boot", which is the correct refusal (a dead golden would skip every
+# server-backed gate and report a pass) but names no cause. These three steps used to
+# send their output to /dev/null without their status being read, so a missing `uv`
+# cost two full preflight runs on 2026-10-16 with nothing printed to act on. Each one
+# now states what failed and shows the last of its output.
+LOGS="$DB_DIR/boot"
+mkdir -p "$LOGS"
+
+fatal() {  # fatal <exit code> <line>...
+  local code=$1; shift
+  local line
+  for line in "$@"; do echo "serve_golden: $line" >&2; done
+  exit "$code"
+}
+
+show_tail() {  # show_tail <log> — the last of a failed step's own output
+  local log=$1
+  [ -s "$log" ] || { echo "  (the step printed nothing)" >&2; return 0; }
+  echo "  its last lines:" >&2
+  tail -n 12 "$log" | sed 's/^/  | /' >&2
+}
+
+require_uv() {
+  command -v uv >/dev/null 2>&1 || fatal 3 \
+    "uv is not on PATH, so the golden cannot be synced or started." \
+    "Install uv, or put it on PATH; on this machine it lives under" \
+    "~/.local/bin, which a non-login shell does not always carry." \
+    "PATH as seen here: $PATH"
+}
+
+sync_golden_env() {
+  ( cd "$SERVER" && uv sync ) >"$LOGS/uv-sync.log" 2>&1 || {
+    echo "serve_golden: uv sync failed in $SERVER, so the golden has no" >&2
+    echo "serve_golden: environment to run in. Nothing was started." >&2
+    show_tail "$LOGS/uv-sync.log"
+    exit 3
+  }
+}
+
+seed_golden_db() {
+  ( cd "$SERVER" && \
+    uv run import_csv.py \
+      --data_dir="$DATA_DIR" \
+      --products_db_path="$DB_DIR/products.db" \
+      --transactions_db_path="$DB_DIR/transactions.db" \
+  ) >"$LOGS/seed.log" 2>&1 || {
+    echo "serve_golden: seeding the golden database failed, so the server would" >&2
+    echo "serve_golden: answer from an empty or partial store. Nothing was started." >&2
+    echo "serve_golden: data dir $DATA_DIR, db dir $DB_DIR" >&2
+    show_tail "$LOGS/seed.log"
+    exit 3
+  }
+}
+
+require_uv
 echo "seeding golden database in $DB_DIR (from $DATA_DIR) ..." >&2
-( cd "$SERVER" && uv sync >/dev/null 2>&1 )
+sync_golden_env
 sdk_pin_guard || exit 3
-( cd "$SERVER" && \
-  uv run import_csv.py \
-    --data_dir="$DATA_DIR" \
-    --products_db_path="$DB_DIR/products.db" \
-    --transactions_db_path="$DB_DIR/transactions.db" >/dev/null 2>&1 )
+seed_golden_db
 
 echo "starting golden on :$PORT ..." >&2
 # Detach every inherited fd. `( cmd & echo $! )` leaves a bash subshell alive holding

@@ -235,6 +235,16 @@ def gates(server, require_server=False):
         # clean one. Hermetic (no sockets). The live run (disposable golden on a free port,
         # --boot --seconds 120 --races 8) is nightly (D4-10) + the 14-day report line below.
         ("seqfuzz-selftest", _py(ROOT / "conformance" / "ci" / "seqfuzz_gate.py", "--selftest"), None, ()),
+        # The 14-day rule on that live run, as a GATE. It was printed as a report line
+        # below and nothing read it, so the one record that says the live fuzz actually
+        # ran could lapse with the suite still green. A report line is not a gate.
+        ("seqfuzz-freshness", _py(ROOT / "conformance" / "ci" / "seqfuzz_gate.py", "--check-freshness"),
+         None, ()),
+        # The hermetic half of the probe-shape check, which needs no server: it proves
+        # the two probe shapes are built as the 08-25 delta requires before any golden
+        # is booted. The server-backed `probe-shape-0825` below grades against one.
+        ("probe-shape-0825-selftest", _py(SELF / "validate_probe_shape_0825.py", "--selftest"),
+         None, ()),
         # D4-06 (E1): the official-suite cross-checker's allowlist semantics (USED / STALE red /
         # EXPIRED red via samples_pin_not, or_pr_merged through a STUBBED gh, or_date) and junit
         # parsing, hermetic; the live suite runs nightly against :8382/:8398 (D4-10).
@@ -965,7 +975,7 @@ def main():
     print("-" * 72)
     print(f"{len(passed)} passed · {len(failed)} failed · {len(skipped)} skipped")
     print(r11_battery_report_line() + "  (report-only, not counted above; the counted gate is battery-freshness)")
-    print(seqfuzz_report_line() + "  (report-only; nightly seqfuzz job, decision 24: owner commits conformance/ci/seqfuzz/LAST_RUN.json)")
+    print(seqfuzz_report_line() + "  (detail; the 14-day rule itself is gated by seqfuzz-freshness. Nightly seqfuzz job, decision 24: owner commits conformance/ci/seqfuzz/LAST_RUN.json)")
     if args.only:
         # the acceptance-line form: one `✓ PASS <gate> <detail>` per selected gate
         for name, status, detail in results:
