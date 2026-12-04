@@ -3145,6 +3145,17 @@ def main():
     if args.no_webhooks:
         global SEND_WEBHOOKS
         SEND_WEBHOOKS = False
+    # The listen backlog, not the thread count, is what bounded concurrency here.
+    # socketserver defaults request_queue_size to 5, and
+    # signature.idempotency_concurrent_single_result opens 8 connections at once
+    # while the handler threads are parked at its barrier, so the accept loop is
+    # not draining. Connections past the fifth were dropped by the kernel and the
+    # client saw ECONNRESET / EINVAL, which the check scored as a protocol
+    # deviation on a server that was in fact answering correctly: measured
+    # 2026-12-03 as arrived=2/8 with two dropped connections, and reproduced
+    # deterministically by forcing this value to 1. Keep it comfortably above any
+    # racer count a check uses.
+    ThreadingHTTPServer.request_queue_size = 128
     srv = ThreadingHTTPServer((args.host, args.port), _H)
     print(f"controlled merchant on http://{args.host}:{args.port} "
           f"(checkout/order/discount lifecycle"
