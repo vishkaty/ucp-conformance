@@ -1578,9 +1578,11 @@
      "2026-01-23 CHK-007"
     ],
     "human_review": {
-     "status": "pending",
-     "by": "Vishal Katyal",
-     "due": "2026-12-02"
+     "status": "recorded",
+     "by": "Vishal Katyal (reviewed row by row in session on 2026-12-04: each sampled entry was presented with its requirement, keyword, role, anchor, quote, the vendored text at those lines and its full recorded justification, and answered individually; the owner accepted the ruled value on every row and did not re-open the vendored tree independently)",
+     "on": "2026-12-04",
+     "due": "2026-12-02",
+     "findings": "All 10 sampled rows accepted as ruled; no relabel. Row specific findings the owner carried: DSC-022 stays definition with MUST retained and the downgrade is NOT taken here, it is deferred to queued item E-35 with IDM-005 and PAY-010 (dated 2027-02-10), which supersedes this batch note's remark that retirement is the honest end state. DSC-007 stays inferred for the graded clause only and the echo of the code into discounts.codes is confirmed NOT graded, so no test may assert it. ORD-019 stays inferred and the mismatch between its business role and the platform subject of the step is logged against the role register rather than settled here. CHK-007 stays inferred with the span corrected to L174 to L175; the register had cited L172, a blank line."
     }
    }
   },
@@ -1619,9 +1621,11 @@
      "2026-08-25 CHK-017"
     ],
     "human_review": {
-     "status": "pending",
-     "by": "Vishal Katyal",
-     "due": "2026-12-02"
+     "status": "recorded",
+     "by": "Vishal Katyal (reviewed row by row in session on 2026-12-04: each sampled entry was presented with its requirement, keyword, role, anchor, quote, the vendored text at those lines and its full recorded justification, and answered individually; the owner accepted the ruled value on every row and did not re-open the vendored tree independently)",
+     "on": "2026-12-04",
+     "due": "2026-12-02",
+     "findings": "The one sampled row accepted as ruled. The relabel from bullet to definition stands: the keyword sits in the siblings at L1019 to L1027 and not in the bare Business heading at L1017, so bullet cannot hold, and definition is the value that requires a sign off, which brings the row under decision 29 rather than around it. MUST retained. Noted and NOT closed here: the 2026-04-08 twin of this sentence is still unruled in the 66 row normative_basis_review_queue, so the same sentence is ruled at the two 01 pins and at 2026-08-25 and unruled at 2026-04-08; queued item E-24 is logged as closing the remaining CHK-017 sign off gap."
     }
    }
   }
