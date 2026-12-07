@@ -1,442 +1,568 @@
 {
-  "_area": "overview",
-  "_spec_commit": "see SOURCES.lock.json",
-  "rows": [
-    {
-      "id": "OVR-001",
-      "keyword": "MUST",
-      "requirement": "All capability and service names advertised in a profile MUST use the reverse-domain format {reverse-domain}.{service}.{capability}",
-      "quote": "All capability and service names **MUST** use the format:",
-      "source": "ucp:docs/specification/overview.md#L59",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": true,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business/platform profile author; server-observable via /.well-known/ucp (service & capability registry keys). Enforced by ucp.json services/capabilities propertyNames -> shopping/types/reverse_domain_name.json. No existing 2026-04-08 row covers capability/service name format (PAY-001 covers only the payment_handlers registry). Older versions row this as DISC-001. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "both",
-      "role_provenance": "agent-lock",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-002",
-      "keyword": "REQUIRED",
-      "requirement": "Every advertised capability declaration MUST include spec and schema URL fields",
-      "quote": "The `spec` and `schema` fields are **REQUIRED** for all capabilities.",
-      "source": "ucp:docs/specification/overview.md#L82",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": true,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business/platform profile; server-observable via /.well-known/ucp. Enforced by capability.json#/$defs/platform_schema required [spec,schema] (and service.json platform_schema requires spec + schema). No 2026-04-08 row covers this for capabilities (PAY-004 covers only payment handlers). Older versions: DISC-002. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "both",
-      "role_provenance": "review:role-adjudication-correction-2026-09-22",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-003",
-      "keyword": "MUST",
-      "requirement": "The origin of each capability's spec/schema URL MUST match the namespace authority derived from its reverse-domain name",
-      "quote": "The `spec` and `schema` fields are **REQUIRED** for all capabilities. The origin ... of these URLs **MUST** match the namespace authority:",
-      "source": "ucp:docs/specification/overview.md#L83",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business/platform profile; server-observable. Cross-field check (derive expected origin from the capability's reverse-domain authority, compare to the URL origin) is not expressible in JSON Schema, so not schema-enforced. Older versions: DISC-003. Platform-side validation (L90/L627) is the mirror of this and is waived to this row. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-004",
-      "keyword": "MUST",
-      "requirement": "Businesses MUST include the ucp field in every response, containing the processing version and the array of active capabilities",
-      "quote": "Businesses **MUST** include the `ucp` field in",
-      "source": "ucp:docs/specification/overview.md#L641",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business; server-observable. Cross-cutting response-envelope obligation for EVERY response (broader than per-capability CHK-034, which only requires ucp in checkout responses). ucp.version is schema-required by ucp.json entity, but the cross-cutting presence + capabilities-content obligation is prose-only. Full clause (L641-644): '...containing: version: The UCP version used to process the request; capabilities: Array of active capabilities for this response.' Older versions: NEG-012. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "subject",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-005",
-      "keyword": "MUST",
-      "requirement": "In ucp.capabilities the business MUST include only capabilities that are (1) in the negotiated intersection and (2) relevant to this response's operation type",
-      "quote": "Businesses **MUST** include in `ucp.capabilities` only the capabilities that are:",
-      "source": "ucp:docs/specification/overview.md#L950",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business; server-observable via the response ucp.capabilities. Subsumes the intersection computation (L637) and orphan-extension exclusion (L640). 2026-04-08 adds operation-type relevance beyond the older NEG-010/NEG-011 framing. No existing 2026-04-08 row captures response capability selection. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "subject",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-006",
-      "keyword": "MUST",
-      "requirement": "Verifiers MUST ensure the authenticated identity is consistent with the UCP-Agent profile, and (for API key/OAuth/mTLS) MUST confirm the authenticated principal is authorized to act on behalf of that profile, rejecting requests where identity and claimed profile conflict",
-      "quote": "Regardless of authentication mechanism, verifiers **MUST** ensure the ... **API keys / OAuth / mTLS** \u2014 Verifiers **MUST** confirm the authenticated",
-      "source": "ucp:docs/specification/overview.md#L1014",
-      "testability": "needs-oauth",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business (verifier). Cross-cutting request-time identity-binding security obligation for credential-based auth. ORD-033 covers only the order-webhook signer-authorization case; this general binding of authenticated principal to UCP-Agent profile is not otherwise rowed. Covers worklist L1014 + L1019 (the L1019 API-keys/OAuth/mTLS bullet is the concrete elaboration and is waived to this row). [added by completeness-2026-07-03]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-007",
-      "keyword": "MUST NOT",
-      "requirement": "On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT do so more than once per TTL floor per origin",
-      "quote": "implementations **MAY** force-refresh the cached profile \u2014 but ... **MUST NOT** do so more than once per TTL floor per origin.",
-      "source": "ucp:docs/specification/overview.md#L1108",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business (verifier) discovery-cache/DoS-protection behavior. Genuine normative MUST NOT not captured elsewhere, but it constrains internal cache-refresh behavior that is not externally observable via the conformance HTTP surface -> manual. [added by completeness-2026-07-03]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "platform",
-      "role_provenance": "agent-lock",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-008",
-      "keyword": "MUST",
-      "requirement": "REST requests and responses MUST use Content-Type application/json",
-      "quote": "Requests and responses **MUST** use `application/json`.",
-      "source": "ucp:docs/specification/overview.md#L1584",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: general REST implementer; server-observable (response Content-Type header). Distinct from the per-capability 'body MUST be valid JSON per RFC 8259' rows (CART-022/CHK-044/ORD-021), which constrain body format, not the Content-Type media type. Older versions rowed the overview statement as NEG-019. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "both",
-      "role_provenance": "agent-lock",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-009",
-      "keyword": "MUST NOT",
-      "requirement": "A version-specific (leaf) profile served from a supported_versions URI MUST NOT contain a supported_versions field",
-      "quote": "Version-specific profiles are leaf documents \u2014 they describe exactly ... one protocol version and **MUST NOT** contain a `supported_versions`",
-      "source": "ucp:docs/specification/overview.md#L1897",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business profile; server-observable by fetching a profile URI listed in the primary profile's supported_versions map. Not schema-enforced (ucp.json business_schema permits supported_versions on any profile). New requirement in the 2026-04-08 versioning section. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-010",
-      "keyword": "MUST",
-      "requirement": "The protocol version MUST be a dated YYYY-MM-DD release; businesses MUST NOT advertise a non-date version string (e.g. 'draft') in their profile version field or in supported_versions",
-      "quote": "The protocol version **MUST** be a dated release in `YYYY-MM-DD` format. ... Businesses **MUST NOT** advertise a non-date version string (e.g.",
-      "source": "ucp:docs/specification/overview.md#L1953",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": true,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business profile; server-observable via /.well-known/ucp. Enforced by ucp.json #/$defs/version pattern ^\\d{4}-\\d{2}-\\d{2}$ (and supported_versions propertyNames -> #/$defs/version). Covers worklist L1953 + L1954. New 'Pre-release Versions' section in 2026-04-08; no existing row. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-011",
-      "keyword": "MUST",
-      "requirement": "Businesses MUST include only capabilities compatible with the negotiated protocol version in their response; a capability depending on features introduced in a newer protocol version MUST NOT be included when processing at an older protocol version",
-      "quote": "Businesses **MUST** include only capabilities compatible with the ... depends on features introduced in a newer protocol version **MUST",
-      "source": "ucp:docs/specification/overview.md#L1974",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Subject: business; observable in ucp.capabilities but requires multi-protocol-version fixtures to exercise -> manual. Covers worklist L1974 + L1976; also the target for capability-version validation (L2011); the extension-`requires` verification at L306-L309 is NOT covered here and is its own row OVR-037 at this version from 2026-11-19, matching how 2026-08-25 rows the two separately. Distinct from operation-relevance (new L950 row). [added by completeness-2026-07-03]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "not-agent-bound",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-012",
-      "keyword": "MUST",
-      "requirement": "During capability negotiation (step 3, Extension Validation), businesses MUST exclude any extension whose parent capability is not present in the platform/business capability intersection.",
-      "quote": "**Extension Validation**: Extensions without their parent capability in the ... intersection **MUST** be excluded.",
-      "source": "ucp:docs/specification/overview.md#L640",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Step 3 of the negotiation algorithm. The adjacent OVR-004 covers step 4 (the ucp field). No existing row covers the extension-exclusion rule; observable in the negotiated response's active capabilities/extensions. [completeness-refine: testable in principle but needs an orphan-extension negotiation scenario not in the controlled fixture] [added by completeness-2026-07-03 tight-residual re-adjudication]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "not-agent-bound",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-013",
-      "keyword": "MUST",
-      "requirement": "In the REST transport (core), implementations MUST use standard HTTP verbs (e.g., POST for creation, GET for retrieval).",
-      "quote": "**Methods:** Implementations **MUST** use standard HTTP verbs (e.g., `POST` ... for creation, `GET` for retrieval).",
-      "source": "ucp:docs/specification/overview.md#L1585",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "REST Transport (Core) conventions list. Distinct from OVR-008, which covers only the Content-Type: application/json bullet. Server-observable over HTTP. [completeness-refine: requirement is non-exhaustive (\"e.g.\" verbs, no precise normative list) \u2014 no crisp conformance oracle] [added by completeness-2026-07-03 tight-residual re-adjudication]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-014",
-      "keyword": "MUST",
-      "requirement": "In the REST transport (core), implementations MUST use standard HTTP status codes (e.g., 200, 201, 400, 401, 500).",
-      "quote": "**Status Codes:** Implementations **MUST** use standard HTTP status codes ... (e.g., 200, 201, 400, 401, 500).",
-      "source": "ucp:docs/specification/overview.md#L1587",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "REST Transport (Core) conventions list. Distinct from OVR-008 (Content-Type) and from capability/error-specific status rows (CHK-050, ORD-032); this is the general REST status-code convention. [completeness-refine: requirement is non-exhaustive (\"e.g.\" status codes) \u2014 no crisp conformance oracle] [added by completeness-2026-07-03 tight-residual re-adjudication]",
-      "_completeness_batch": "completeness-2026-07-03",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11",
-      "normative_basis": "sentence"
-    },
-    {
-      "id": "OVR-037",
-      "keyword": "MUST",
-      "requirement": "If an extension schema declares `requires`, platforms and businesses MUST verify that the negotiated protocol version and capability versions satisfy its declared constraints during schema resolution; incompatible extensions are excluded from the active capability set.",
-      "quote": "If `requires` is present, platforms and\nbusinesses **MUST** verify the negotiated protocol version and\ncapability versions satisfy the declared constraints during schema\nresolution.",
-      "source": "ucp:docs/specification/overview.md#L306-L309",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Backported id-preserving from 2026-08-25 OVR-037 (D2-15 mechanism, as OVR-058). Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of OVR-011; at 2026-08-25 the register carries OVR-011 and OVR-037 as SEPARATE rows with different sources, roles and quotes (business vs both), so by the register own judgement they are distinct obligations and the duplicate claim was false. L306-L309 is a verification duty on platforms AND businesses during schema resolution; OVR-011 is a construction duty on businesses about which capabilities a response may include. The waiver is retired in place (waivers[31] tombstone) and the stale sentence in the OVR-011 notes that also claimed L307 is corrected in the same change. Observable on the business axis only against a target declaring an extension whose `requires` excludes it at the negotiated version; no golden or fixture declares one, so this row is EXEMPT needs-target-capability with the same converts_when as OVR-011, and testability mirrors OVR-011 (manual) rather than the needs-receiver label of the 2026-08-25 twin, because at 2026-04-08 what is missing is the target, not a receiver.",
-      "role": "both",
-      "role_provenance": "backported",
-      "normative_basis": "sentence",
-      "lineage": {
-        "from": "2026-08-25",
-        "disposition": "backported",
-        "drift_note": "Backported id-preserving from 2026-08-25 OVR-037 (D2-15 mechanism). The 2026-04-08 sentence reads 'verify the negotiated protocol version and capability versions satisfy the declared constraints'; the 2026-08-25 sentence reads 'verify that the selected `ucp.version` and capability versions satisfy the declared constraints'. Same obligation, reworded at 2026-08-25 (overview/index.md#L1209-L1211); quoted verbatim at each pin."
-      }
-    },
-    {
-      "id": "OVR-057",
-      "keyword": "MUST",
-      "requirement": "Negotiation Protocol, Platform Requirements item 4 (Schema Resolution): platforms MUST fetch and compose schemas for negotiated capabilities before making requests.",
-      "quote": "4. **Schema Resolution**: Platforms **MUST** fetch and compose schemas for\n    negotiated capabilities before making requests.",
-      "source": "ucp:docs/specification/overview.md#L629-L630",
-      "testability": "manual",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Backported id-preserving from 2026-08-25 OVR-057 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as `non-normative`, on the reason that it is internal platform behaviour and not server observable. The identical sentence is a register row at three other versions, NEG-008 at 2026-01-11 and 2026-01-23 and OVR-057 at 2026-08-25, so that label was false and the waiver is retired in place (waivers[37] tombstone). Platform bound: on the merchant axis it is EXEMPT client-bound with the NEG-008 reason, and testability is manual as NEG-008 rather than the needs-receiver label of the 2026-08-25 twin, because what is missing here is not a receiver.",
-      "role": "platform",
-      "role_provenance": "backported",
-      "normative_basis": "sentence",
-      "lineage": {
-        "from": "2026-08-25",
-        "disposition": "backported"
-      }
-    },
-    {
-      "id": "OVR-058",
-      "keyword": "MUST",
-      "requirement": "Negotiation Protocol, Business Requirements item 1 (Profile Resolution): upon receiving a request with a platform profile URI, businesses MUST fetch and validate the platform profile unless already cached.",
-      "quote": "1. **Profile Resolution**: Upon receiving a request with a platform profile\n    URI, businesses **MUST** fetch and validate the platform profile unless\n    already cached.",
-      "source": "ucp:docs/specification/overview.md#L634-L636",
-      "testability": "needs-receiver",
-      "transport": [
-        "rest"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Added 2026-10-27 as the Phase 5 regression watch for samples#264 (the Node reference stores, echoes and delivers to a profile webhook_url that violates order.json $defs/platform_schema; python gates it since samples#257). The business-side VALIDATE duty: its wire-observable outcome is that a schema-violating platform value is never acted on, either rejected (422 profile_malformed, the NEG-004 mapping) or dropped. Graded by webhook.platform_webhook_url_validated under the webhooks.simulate loopback-fetch convention. Supersedes the completeness waiver at overview.md L635 (which pointed at NEG-005). Same id as the 2026-08-25 row (backported, see lineage).",
-      "role": "business",
-      "role_provenance": "backported",
-      "normative_basis": "sentence",
-      "lineage": {
-        "from": "2026-08-25",
-        "disposition": "backported",
-        "drift_note": "Backported id-preserving from 2026-08-25 OVR-058 (D2-15 mechanism). The 04-08 quote is the three-line sentence at overview.md L634-L636; the 08-25 quote's third line continues into the next sentence ('Because businesses negotiate by capability name and serve'), which does not exist at 2026-04-08."
-      }
-    },
-    {
-      "id": "OVR-060",
-      "keyword": "MUST",
-      "requirement": "When using Streamable HTTP transport for MCP, servers MUST return the corresponding HTTP status code (for example 429 for rate limit) alongside the JSON-RPC error; the HTTP status code is the primary signal for error type.",
-      "quote": "    When using Streamable HTTP transport, servers **MUST** return the\n    corresponding HTTP status code (e.g., `429` for rate limit) alongside\n    the JSON-RPC error. The HTTP status code is the primary signal for",
-      "source": "ucp:docs/specification/overview.md#L915-L917",
-      "testability": "testable",
-      "transport": [
-        "mcp"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Backported id-preserving from 2026-08-25 OVR-060 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of CHK-050 under the reason that MCP transport is outside the REST conformance surface; the 2026-04-08 register carries MCP-001 to MCP-006 with transport mcp, so MCP is in scope at this version, the reason was false and the waiver is retired in place (waivers[39] tombstone). Testable: the 2026-08-25 twin is graded by mcp.error_http_status. NOT graded at 2026-04-08 because no target the suite drives serves it: the pinned flower shop sample advertises rest only at this version and the controlled fixture answers every JSON-RPC error under HTTP 200 (fixtures/merchant/server.py, mcp_dispatch). EXEMPT needs-target-capability until that fixture work and a 2026-04-08 twin of mcp.error_http_status land together, which is its own lane.",
-      "role": "business",
-      "role_provenance": "backported",
-      "normative_basis": "sentence",
-      "lineage": {
-        "from": "2026-08-25",
-        "disposition": "backported"
-      }
-    },
-    {
-      "id": "OVR-067",
-      "keyword": "MUST",
-      "requirement": "UCP MCP servers MUST return the UCP response payload in structuredContent; MCP tool responses use a dual-output pattern for backward compatibility.",
-      "quote": "- **MUST** return the UCP response payload in `structuredContent`",
-      "source": "ucp:docs/specification/overview.md#L1620",
-      "testability": "testable",
-      "transport": [
-        "mcp"
-      ],
-      "schema_enforced": false,
-      "official_oracle": false,
-      "browser_capable": false,
-      "versions": [
-        "2026-04-08"
-      ],
-      "notes": "Backported id-preserving from 2026-08-25 OVR-067 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of CHK-034, a checkout.json required[] row with nothing to do with structuredContent, under the same false reason that MCP is outside the 2026-04-08 surface; retired in place (waivers[42] tombstone). Graded at this version by mcp.checkout_via_tools_call (merchant_checks.py), whose predicate p_mcp_result_envelope requires result.structuredContent to carry the ucp object and whose declared mutations include drop:result.structuredContent and drop:result.structuredContent.ucp. Evidence class self-referenced: at 2026-04-08 the only MCP target is the controlled fixture, because the pinned golden advertises no mcp transport.",
-      "role": "business",
-      "role_provenance": "backported",
-      "normative_basis": "sentence",
-      "lineage": {
-        "from": "2026-08-25",
-        "disposition": "backported"
-      }
-    }
-  ],
-  "notes": ""
+ "_area": "overview",
+ "_spec_commit": "see SOURCES.lock.json",
+ "rows": [
+  {
+   "id": "OVR-001",
+   "keyword": "MUST",
+   "requirement": "All capability and service names advertised in a profile MUST use the reverse-domain format {reverse-domain}.{service}.{capability}",
+   "quote": "All capability and service names **MUST** use the format:",
+   "source": "ucp:docs/specification/overview.md#L59",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": true,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business/platform profile author; server-observable via /.well-known/ucp (service & capability registry keys). Enforced by ucp.json services/capabilities propertyNames -> shopping/types/reverse_domain_name.json. No existing 2026-04-08 row covers capability/service name format (PAY-001 covers only the payment_handlers registry). Older versions row this as DISC-001. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "both",
+   "role_provenance": "agent-lock",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-002",
+   "keyword": "REQUIRED",
+   "requirement": "Every advertised capability declaration MUST include spec and schema URL fields",
+   "quote": "The `spec` and `schema` fields are **REQUIRED** for all capabilities.",
+   "source": "ucp:docs/specification/overview.md#L82",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": true,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business/platform profile; server-observable via /.well-known/ucp. Enforced by capability.json#/$defs/platform_schema required [spec,schema] (and service.json platform_schema requires spec + schema). No 2026-04-08 row covers this for capabilities (PAY-004 covers only payment handlers). Older versions: DISC-002. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "both",
+   "role_provenance": "review:role-adjudication-correction-2026-09-22",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-003",
+   "keyword": "MUST",
+   "requirement": "The origin of each capability's spec/schema URL MUST match the namespace authority derived from its reverse-domain name",
+   "quote": "The `spec` and `schema` fields are **REQUIRED** for all capabilities. The origin ... of these URLs **MUST** match the namespace authority:",
+   "source": "ucp:docs/specification/overview.md#L83",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business/platform profile; server-observable. Cross-field check (derive expected origin from the capability's reverse-domain authority, compare to the URL origin) is not expressible in JSON Schema, so not schema-enforced. Older versions: DISC-003. Platform-side validation (L90/L627) is the mirror of this and is waived to this row. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-004",
+   "keyword": "MUST",
+   "requirement": "Businesses MUST include the ucp field in every response, containing the processing version and the array of active capabilities",
+   "quote": "Businesses **MUST** include the `ucp` field in",
+   "source": "ucp:docs/specification/overview.md#L641",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business; server-observable. Cross-cutting response-envelope obligation for EVERY response (broader than per-capability CHK-034, which only requires ucp in checkout responses). ucp.version is schema-required by ucp.json entity, but the cross-cutting presence + capabilities-content obligation is prose-only. Full clause (L641-644): '...containing: version: The UCP version used to process the request; capabilities: Array of active capabilities for this response.' Older versions: NEG-012. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "subject",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-005",
+   "keyword": "MUST",
+   "requirement": "In ucp.capabilities the business MUST include only capabilities that are (1) in the negotiated intersection and (2) relevant to this response's operation type",
+   "quote": "Businesses **MUST** include in `ucp.capabilities` only the capabilities that are:",
+   "source": "ucp:docs/specification/overview.md#L950",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business; server-observable via the response ucp.capabilities. Subsumes the intersection computation (L637) and orphan-extension exclusion (L640). 2026-04-08 adds operation-type relevance beyond the older NEG-010/NEG-011 framing. No existing 2026-04-08 row captures response capability selection. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "subject",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-006",
+   "keyword": "MUST",
+   "requirement": "Verifiers MUST ensure the authenticated identity is consistent with the UCP-Agent profile, and (for API key/OAuth/mTLS) MUST confirm the authenticated principal is authorized to act on behalf of that profile, rejecting requests where identity and claimed profile conflict",
+   "quote": "Regardless of authentication mechanism, verifiers **MUST** ensure the ... **API keys / OAuth / mTLS** — Verifiers **MUST** confirm the authenticated",
+   "source": "ucp:docs/specification/overview.md#L1014",
+   "testability": "needs-oauth",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business (verifier). Cross-cutting request-time identity-binding security obligation for credential-based auth. ORD-033 covers only the order-webhook signer-authorization case; this general binding of authenticated principal to UCP-Agent profile is not otherwise rowed. Covers worklist L1014 + L1019 (the L1019 API-keys/OAuth/mTLS bullet is the concrete elaboration and is waived to this row). [added by completeness-2026-07-03]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-007",
+   "keyword": "MUST NOT",
+   "requirement": "On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT do so more than once per TTL floor per origin",
+   "quote": "implementations **MAY** force-refresh the cached profile — but ... **MUST NOT** do so more than once per TTL floor per origin.",
+   "source": "ucp:docs/specification/overview.md#L1108",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business (verifier) discovery-cache/DoS-protection behavior. Genuine normative MUST NOT not captured elsewhere, but it constrains internal cache-refresh behavior that is not externally observable via the conformance HTTP surface -> manual. [added by completeness-2026-07-03]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "platform",
+   "role_provenance": "agent-lock",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-008",
+   "keyword": "MUST",
+   "requirement": "REST requests and responses MUST use Content-Type application/json",
+   "quote": "Requests and responses **MUST** use `application/json`.",
+   "source": "ucp:docs/specification/overview.md#L1584",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: general REST implementer; server-observable (response Content-Type header). Distinct from the per-capability 'body MUST be valid JSON per RFC 8259' rows (CART-022/CHK-044/ORD-021), which constrain body format, not the Content-Type media type. Older versions rowed the overview statement as NEG-019. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "both",
+   "role_provenance": "agent-lock",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-009",
+   "keyword": "MUST NOT",
+   "requirement": "A version-specific (leaf) profile served from a supported_versions URI MUST NOT contain a supported_versions field",
+   "quote": "Version-specific profiles are leaf documents — they describe exactly ... one protocol version and **MUST NOT** contain a `supported_versions`",
+   "source": "ucp:docs/specification/overview.md#L1897",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business profile; server-observable by fetching a profile URI listed in the primary profile's supported_versions map. Not schema-enforced (ucp.json business_schema permits supported_versions on any profile). New requirement in the 2026-04-08 versioning section. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-010",
+   "keyword": "MUST",
+   "requirement": "The protocol version MUST be a dated YYYY-MM-DD release; businesses MUST NOT advertise a non-date version string (e.g. 'draft') in their profile version field or in supported_versions",
+   "quote": "The protocol version **MUST** be a dated release in `YYYY-MM-DD` format. ... Businesses **MUST NOT** advertise a non-date version string (e.g.",
+   "source": "ucp:docs/specification/overview.md#L1953",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": true,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business profile; server-observable via /.well-known/ucp. Enforced by ucp.json #/$defs/version pattern ^\\d{4}-\\d{2}-\\d{2}$ (and supported_versions propertyNames -> #/$defs/version). Covers worklist L1953 + L1954. New 'Pre-release Versions' section in 2026-04-08; no existing row. [added by completeness-2026-07-03] [completeness: not observable against the REST controlled fixture as-is; needs a signed-request/receiver scenario; tracked GAP.]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-011",
+   "keyword": "MUST",
+   "requirement": "Businesses MUST include only capabilities compatible with the negotiated protocol version in their response; a capability depending on features introduced in a newer protocol version MUST NOT be included when processing at an older protocol version",
+   "quote": "Businesses **MUST** include only capabilities compatible with the ... depends on features introduced in a newer protocol version **MUST",
+   "source": "ucp:docs/specification/overview.md#L1974",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Subject: business; observable in ucp.capabilities but requires multi-protocol-version fixtures to exercise -> manual. Covers worklist L1974 + L1976; also the target for capability-version validation (L2011); the extension-`requires` verification at L306-L309 is NOT covered here and is its own row OVR-037 at this version from 2026-11-19, matching how 2026-08-25 rows the two separately. Distinct from operation-relevance (new L950 row). [added by completeness-2026-07-03]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "not-agent-bound",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-012",
+   "keyword": "MUST",
+   "requirement": "During capability negotiation (step 3, Extension Validation), businesses MUST exclude any extension whose parent capability is not present in the platform/business capability intersection.",
+   "quote": "**Extension Validation**: Extensions without their parent capability in the ... intersection **MUST** be excluded.",
+   "source": "ucp:docs/specification/overview.md#L640",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Step 3 of the negotiation algorithm. The adjacent OVR-004 covers step 4 (the ucp field). No existing row covers the extension-exclusion rule; observable in the negotiated response's active capabilities/extensions. [completeness-refine: testable in principle but needs an orphan-extension negotiation scenario not in the controlled fixture] [added by completeness-2026-07-03 tight-residual re-adjudication]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "not-agent-bound",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-013",
+   "keyword": "MUST",
+   "requirement": "In the REST transport (core), implementations MUST use standard HTTP verbs (e.g., POST for creation, GET for retrieval).",
+   "quote": "**Methods:** Implementations **MUST** use standard HTTP verbs (e.g., `POST` ... for creation, `GET` for retrieval).",
+   "source": "ucp:docs/specification/overview.md#L1585",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "REST Transport (Core) conventions list. Distinct from OVR-008, which covers only the Content-Type: application/json bullet. Server-observable over HTTP. [completeness-refine: requirement is non-exhaustive (\"e.g.\" verbs, no precise normative list) — no crisp conformance oracle] [added by completeness-2026-07-03 tight-residual re-adjudication]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-014",
+   "keyword": "MUST",
+   "requirement": "In the REST transport (core), implementations MUST use standard HTTP status codes (e.g., 200, 201, 400, 401, 500).",
+   "quote": "**Status Codes:** Implementations **MUST** use standard HTTP status codes ... (e.g., 200, 201, 400, 401, 500).",
+   "source": "ucp:docs/specification/overview.md#L1587",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "REST Transport (Core) conventions list. Distinct from OVR-008 (Content-Type) and from capability/error-specific status rows (CHK-050, ORD-032); this is the general REST status-code convention. [completeness-refine: requirement is non-exhaustive (\"e.g.\" status codes) — no crisp conformance oracle] [added by completeness-2026-07-03 tight-residual re-adjudication]",
+   "_completeness_batch": "completeness-2026-07-03",
+   "role": "business",
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "sentence"
+  },
+  {
+   "id": "OVR-037",
+   "keyword": "MUST",
+   "requirement": "If an extension schema declares `requires`, platforms and businesses MUST verify that the negotiated protocol version and capability versions satisfy its declared constraints during schema resolution; incompatible extensions are excluded from the active capability set.",
+   "quote": "If `requires` is present, platforms and\nbusinesses **MUST** verify the negotiated protocol version and\ncapability versions satisfy the declared constraints during schema\nresolution.",
+   "source": "ucp:docs/specification/overview.md#L306-L309",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-037 (D2-15 mechanism, as OVR-058). Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of OVR-011; at 2026-08-25 the register carries OVR-011 and OVR-037 as SEPARATE rows with different sources, roles and quotes (business vs both), so by the register own judgement they are distinct obligations and the duplicate claim was false. L306-L309 is a verification duty on platforms AND businesses during schema resolution; OVR-011 is a construction duty on businesses about which capabilities a response may include. The waiver is retired in place (waivers[31] tombstone) and the stale sentence in the OVR-011 notes that also claimed L307 is corrected in the same change. Observable on the business axis only against a target declaring an extension whose `requires` excludes it at the negotiated version; no golden or fixture declares one, so this row is EXEMPT needs-target-capability with the same converts_when as OVR-011, and testability mirrors OVR-011 (manual) rather than the needs-receiver label of the 2026-08-25 twin, because at 2026-04-08 what is missing is the target, not a receiver.",
+   "role": "both",
+   "role_provenance": "backported",
+   "normative_basis": "sentence",
+   "lineage": {
+    "from": "2026-08-25",
+    "disposition": "backported",
+    "drift_note": "Backported id-preserving from 2026-08-25 OVR-037 (D2-15 mechanism). The 2026-04-08 sentence reads 'verify the negotiated protocol version and capability versions satisfy the declared constraints'; the 2026-08-25 sentence reads 'verify that the selected `ucp.version` and capability versions satisfy the declared constraints'. Same obligation, reworded at 2026-08-25 (overview/index.md#L1209-L1211); quoted verbatim at each pin."
+   }
+  },
+  {
+   "id": "OVR-057",
+   "keyword": "MUST",
+   "requirement": "Negotiation Protocol, Platform Requirements item 4 (Schema Resolution): platforms MUST fetch and compose schemas for negotiated capabilities before making requests.",
+   "quote": "4. **Schema Resolution**: Platforms **MUST** fetch and compose schemas for\n    negotiated capabilities before making requests.",
+   "source": "ucp:docs/specification/overview.md#L629-L630",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-057 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as `non-normative`, on the reason that it is internal platform behaviour and not server observable. The identical sentence is a register row at three other versions, NEG-008 at 2026-01-11 and 2026-01-23 and OVR-057 at 2026-08-25, so that label was false and the waiver is retired in place (waivers[37] tombstone). Platform bound: on the merchant axis it is EXEMPT client-bound with the NEG-008 reason, and testability is manual as NEG-008 rather than the needs-receiver label of the 2026-08-25 twin, because what is missing here is not a receiver.",
+   "role": "platform",
+   "role_provenance": "backported",
+   "normative_basis": "sentence",
+   "lineage": {
+    "from": "2026-08-25",
+    "disposition": "backported"
+   }
+  },
+  {
+   "id": "OVR-058",
+   "keyword": "MUST",
+   "requirement": "Negotiation Protocol, Business Requirements item 1 (Profile Resolution): upon receiving a request with a platform profile URI, businesses MUST fetch and validate the platform profile unless already cached.",
+   "quote": "1. **Profile Resolution**: Upon receiving a request with a platform profile\n    URI, businesses **MUST** fetch and validate the platform profile unless\n    already cached.",
+   "source": "ucp:docs/specification/overview.md#L634-L636",
+   "testability": "needs-receiver",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Added 2026-10-27 as the Phase 5 regression watch for samples#264 (the Node reference stores, echoes and delivers to a profile webhook_url that violates order.json $defs/platform_schema; python gates it since samples#257). The business-side VALIDATE duty: its wire-observable outcome is that a schema-violating platform value is never acted on, either rejected (422 profile_malformed, the NEG-004 mapping) or dropped. Graded by webhook.platform_webhook_url_validated under the webhooks.simulate loopback-fetch convention. Supersedes the completeness waiver at overview.md L635 (which pointed at NEG-005). Same id as the 2026-08-25 row (backported, see lineage).",
+   "role": "business",
+   "role_provenance": "backported",
+   "normative_basis": "sentence",
+   "lineage": {
+    "from": "2026-08-25",
+    "disposition": "backported",
+    "drift_note": "Backported id-preserving from 2026-08-25 OVR-058 (D2-15 mechanism). The 04-08 quote is the three-line sentence at overview.md L634-L636; the 08-25 quote's third line continues into the next sentence ('Because businesses negotiate by capability name and serve'), which does not exist at 2026-04-08."
+   }
+  },
+  {
+   "id": "OVR-060",
+   "keyword": "MUST",
+   "requirement": "When using Streamable HTTP transport for MCP, servers MUST return the corresponding HTTP status code (for example 429 for rate limit) alongside the JSON-RPC error; the HTTP status code is the primary signal for error type.",
+   "quote": "    When using Streamable HTTP transport, servers **MUST** return the\n    corresponding HTTP status code (e.g., `429` for rate limit) alongside\n    the JSON-RPC error. The HTTP status code is the primary signal for",
+   "source": "ucp:docs/specification/overview.md#L915-L917",
+   "testability": "testable",
+   "transport": [
+    "mcp"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-060 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of CHK-050 under the reason that MCP transport is outside the REST conformance surface; the 2026-04-08 register carries MCP-001 to MCP-006 with transport mcp, so MCP is in scope at this version, the reason was false and the waiver is retired in place (waivers[39] tombstone). Testable: the 2026-08-25 twin is graded by mcp.error_http_status. NOT graded at 2026-04-08 because no target the suite drives serves it: the pinned flower shop sample advertises rest only at this version and the controlled fixture answers every JSON-RPC error under HTTP 200 (fixtures/merchant/server.py, mcp_dispatch). EXEMPT needs-target-capability until that fixture work and a 2026-04-08 twin of mcp.error_http_status land together, which is its own lane.",
+   "role": "business",
+   "role_provenance": "backported",
+   "normative_basis": "sentence",
+   "lineage": {
+    "from": "2026-08-25",
+    "disposition": "backported"
+   }
+  },
+  {
+   "id": "OVR-067",
+   "keyword": "MUST",
+   "requirement": "UCP MCP servers MUST return the UCP response payload in structuredContent; MCP tool responses use a dual-output pattern for backward compatibility.",
+   "quote": "- **MUST** return the UCP response payload in `structuredContent`",
+   "source": "ucp:docs/specification/overview.md#L1620",
+   "testability": "testable",
+   "transport": [
+    "mcp"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-067 (D2-15 mechanism, as OVR-058); the quote is identical at both pins. Until 2026-11-19 this sentence was waived at 2026-04-08 as a duplicate of CHK-034, a checkout.json required[] row with nothing to do with structuredContent, under the same false reason that MCP is outside the 2026-04-08 surface; retired in place (waivers[42] tombstone). Graded at this version by mcp.checkout_via_tools_call (merchant_checks.py), whose predicate p_mcp_result_envelope requires result.structuredContent to carry the ucp object and whose declared mutations include drop:result.structuredContent and drop:result.structuredContent.ucp. Evidence class self-referenced: at 2026-04-08 the only MCP target is the controlled fixture, because the pinned golden advertises no mcp transport.",
+   "role": "business",
+   "role_provenance": "backported",
+   "normative_basis": "sentence",
+   "lineage": {
+    "from": "2026-08-25",
+    "disposition": "backported"
+   }
+  },
+  {
+   "id": "OVR-077",
+   "keyword": "MUST",
+   "requirement": "Platforms MUST validate the spec-origin/namespace binding of each capability, and SHOULD reject capabilities whose spec origin does not match the namespace authority.",
+   "quote": "Platform **MUST** validate this binding and **SHOULD** reject capabilities where\nthe spec origin does not match the namespace authority.",
+   "source": "ucp:docs/specification/overview.md#L90-L91",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Rowed 2026-12-07 to replace register_completeness_waivers idx 20, whose own reason quotes this sentence. The waiver discharged this PLATFORM validation duty against OVR-003, which is role business and binds the publisher of the URL, so the duty had no row at this pin while it is rowed at the other three. NOT an id-preserving backport, and it carried a false one until 2026-12-07: the row was filed as OVR-056 backported from 2026-08-25 with a note saying no Negotiation Protocol list item carries this duty at this pin. Both halves were wrong. OVR-056 at 2026-08-25 is item 3 of that list (Namespace Validation), the item DOES exist here, reworded, at overview.md L627 to L628, and it is waived separately as idx 36. This row quotes the Capability Declaration sentence at L90 to L91, which is byte identical to L82 to L83 at both 01 pins where it is DISC-004, and which 2026-08-25 restates as CAP-009 with a different keyword and strength (MUST validate plus SHOULD reject here, against MUST NOT fetch plus MUST reject there). DISC-004 is already a different requirement at this pin (HTTPS profile URLs, L1098) and there is no capability-namespace area file here, so no existing id could be preserved: OVR-077 is free at all four pins, which keeps carry_forward from matching it to an unrelated row by id. The forward link is a `reworded` carry_forward entry onto CAP-009, and CAP-009 carries the matching lineage so the link is gated rather than decorative.",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "platform",
+   "role_provenance": "review:role-adjudication-waiver-review-2026-12-07"
+  },
+  {
+   "id": "OVR-032",
+   "keyword": "MUST",
+   "requirement": "Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas.",
+   "quote": "- Platforms **MUST** resolve schemas client-side by fetching and composing\n    base schemas with active extension schemas.",
+   "source": "ucp:docs/specification/overview.md#L220-L221",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-032 under the waiver re-review of 2026-12-06. The identical sentence is DISC-011 at both 01 pins and OVR-032 at 2026-08-25; the 2026-04-08 waiver called it internal platform behaviour, which is the ground the waivers[37] tombstone already retired as false. Replaces waivers[26]. Testability set to `manual` on 2026-12-07. It was filed `testable`, which made this row and OVR-032 the only EXEMPT rows on a converting tier at this pin, against 180 earlier exemptions that all sit on `manual` rows; `coverage_gate.py` calls needs-target-capability the only class allowed on a testable row and `verify_register.py` says never EXEMPT a testable row, but neither reads testability, so the rule was unenforced and these two exemptions were what held the 2026-04-08 testable tier closed. `manual` plus client-bound is the form the other 72 exemptions at this pin take, and the 01-pin twins DISC-011 and NEG-003 are manual.",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "platform",
+   "role_provenance": "backported",
+   "lineage": {
+    "disposition": "backported",
+    "from": "2026-08-25"
+   }
+  },
+  {
+   "id": "OVR-038",
+   "keyword": "MUST",
+   "requirement": "Platforms MUST resolve schemas following the defined sequence: Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate.",
+   "quote": "Platforms **MUST** resolve schemas following this sequence:",
+   "source": "ucp:docs/specification/overview.md#L330",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-038 under the waiver re-review of 2026-12-06. The six numbered steps below it carry no keyword, so this sentence is the only MUST governing resolution ORDER and the validate step, which is what the 2026-08-25 row records of itself; the 2026-04-08 waiver claimed it restated L220 and L629, and neither states an order. Replaces waivers[32].",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "platform",
+   "role_provenance": "backported",
+   "lineage": {
+    "disposition": "backported",
+    "from": "2026-08-25"
+   }
+  },
+  {
+   "id": "OVR-055",
+   "keyword": "MUST",
+   "requirement": "Over MCP transport, Platforms MUST include a `meta` object containing request metadata with each tool call.",
+   "quote": "**MCP Transport:** Platforms **MUST** include a `meta` object containing request\nmetadata:",
+   "source": "ucp:docs/specification/overview.md#L594-L595",
+   "testability": "manual",
+   "transport": [
+    "mcp"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Backported id-preserving from 2026-08-25 OVR-055 under the waiver re-review of 2026-12-06: the 2026-04-08 waiver discharged the MCP meta mechanism against DISC-006, which is transport rest, and asserted that MCP is outside the REST conformance surface, which is false at this pin where the register carries 8 mandatory mcp-transport rows. Replaces waivers[35]. Testability set to `manual` on 2026-12-07. It was filed `testable`, which made this row and OVR-032 the only EXEMPT rows on a converting tier at this pin, against 180 earlier exemptions that all sit on `manual` rows; `coverage_gate.py` calls needs-target-capability the only class allowed on a testable row and `verify_register.py` says never EXEMPT a testable row, but neither reads testability, so the rule was unenforced and these two exemptions were what held the 2026-04-08 testable tier closed. `manual` plus client-bound is the form the other 72 exemptions at this pin take, and the 01-pin twins DISC-011 and NEG-003 are manual.",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "platform",
+   "role_provenance": "backported",
+   "lineage": {
+    "disposition": "backported",
+    "from": "2026-08-25"
+   }
+  },
+  {
+   "id": "OVR-068",
+   "keyword": "MUST",
+   "requirement": "All UCP communication MUST occur over HTTPS.",
+   "quote": "All UCP communication **MUST** occur over **HTTPS**.",
+   "source": "ucp:docs/specification/overview.md#L1678",
+   "testability": "manual",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-04-08"
+   ],
+   "notes": "Testability `manual`, and the label is DISPUTED rather than supported. It was filed `manual` on two grounds that an adversarial read then measured FALSE. Ground one said what this row adds over the rowed per transport halves is MCP and A2A: false, because DISC-005 (`discovery.endpoints_https`, 4 kills) walks every declared service endpoint of every transport. Ground two said every HTTPS or TLS check in the tree is one of the nine never kill tested: false. Sweeping check ids containing https or tls gives 13, of which 6 are on the dormancy never-kill list and 7 are not, among them `discovery.endpoints_https` and `checkout.escalation_continue_url_https`. So nothing true supports `manual`, which verify_register.py defines as no check being able to observe the obligation, while the same sentence is testable at three pins and CHECK at two (NEG-018, SEC-004). WHY IT IS STILL `manual`: on 2026-12-07 this row was briefly set `testable` and named in OPEN_TESTABLE_TIER_PINNED, which required editing the `--require testable` branch of matrix.py to subtract the pinned ids. That was MEASURED to weaken the gate: with the subtraction in place, dropping a LOY exemption and adding that id to the pin leaves BOTH `--require testable` and `matrix --selftest` at rc 0, where at HEAD the require gate is absolute and reds independently. Two controls became one editable constant, so the change was reverted. The honest state is that the testability label here cannot be corrected without either weakening an absolute gate or inventing an exemption class that is false for a row binding both parties, and that choice is an OWNER decision, recorded as pending in DECISIONS row 60. The residue over the rowed per transport halves is webhook delivery and the platform side.",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "both",
+   "role_provenance": "backported",
+   "lineage": {
+    "disposition": "backported",
+    "from": "2026-08-25"
+   }
+  }
+ ],
+ "notes": ""
 }

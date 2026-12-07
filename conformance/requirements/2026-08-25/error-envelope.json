@@ -819,7 +819,7 @@
       "id": "ERR-034",
       "requirement": "ucp.status is the shape discriminator: 'success' carries the expected payload, 'error' carries error information instead.",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/shopping/checkout/index.md#L491",
+      "source": "ucp:docs/specification/shopping/checkout/index.md#L491-L493",
       "quote": "`ucp.status` is the shape discriminator \u2014\n`\"success\"` means the response carries the expected payload, `\"error\"`\nmeans it carries error information instead.",
       "versions": [
         "2026-08-25"
@@ -837,7 +837,9 @@
         "disposition": "carried"
       },
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Context at this pin: the quote is the second sentence of the opening paragraph (L490 to L497) of `### Error Handling` (L488), inside `## Overview` (L21) of `# Checkout Capability`. The paragraph is prose with no keyword; this pin lengthened its later sentences (L493 to L497 now mention an Action occurrence) and left the quoted sentence untouched. The table that follows (L499 to L504, header `| Severity | Meaning | Platform Action |`) has no Required column and the quote is not in it. Bullet is ruled out: not a list item. Table is ruled out: prose. Definition is ruled out on the only place test: the sentence does define what `ucp.status` means, but the same definition is at `shopping/cart/index.md` L180 to L181 (`` `ucp.status` is the primary discriminator; the absence of `id` is a consistent secondary indicator ``; was `cart.md` L144 to L145), at `embedded-protocol.md` L122 (was L120), and in the schema. Inferred holds, from schema clauses re found at this pin. `source/schemas/ucp.json` restricts `status` with `\"enum\": [\"success\", \"error\"]` at L118 inside L116 to L120 (was L86 to L90); defines the success branch at L152 to L161 with the const at L157 and the description at L153, `UCP metadata with status 'success'. Use for response branches that carry the expected payload.` (was L122 to L131); defines the error branch the same way at L163 to L172 with the const at L168 (was L133 to L142); and `source/schemas/common/types/error_response.json` L10 to L13 (moved from `shopping/types/`, same lines) binds an error response to that branch with a keyword in its description at L12, `Status MUST be 'error' for error response.` Requirement text matches the quote. NOTE (carried): the row is testability manual and its note calls it explanatory; the conduct is carried by the schema rows ERR-028 to ERR-030, so this row adds little of its own. No check cites this id at this pin. No flag beyond the anchor."
     }
   ],
   "notes": [

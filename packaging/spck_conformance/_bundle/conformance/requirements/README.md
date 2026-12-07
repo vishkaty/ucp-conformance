@@ -78,10 +78,16 @@ text and carry no basis at all, since only mandatory rows get one; and IDM-005 d
 exist at those pins.
 
 And `bullet` does NOT mean "the quote is a list item". Counting the quotes that BEGIN,
-after optional indent, with a list marker, 172 rows qualify and 111 of them carry a
-basis: 98 are `sentence`, 9 are `bullet` and 4 are `definition`. The nine `bullet` rows
-are IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins, and CAT-024, CAT-025
-and CAT-026 at 2026-04-08 (ruled 2026-12-06). What matters is
+after optional indent, with a list marker, 175 rows qualify and 117 of them carry a
+basis: 101 are `sentence`, 12 are `bullet` and 4 are `definition`. Those twelve are
+IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins, and CAT-024, CAT-025 and
+CAT-026 at 2026-04-08 (ruled 2026-12-06) and again at 2026-08-25 (ruled 2026-12-07).
+Re-measured 2026-12-07; the previous figures 172/111/98/9/4 were this file's state
+before the 2026-08-25 batch, and an intermediate reading of 174/116/100/12/4 was taken
+before the MCP-015 quote at 2026-04-08 was widened the same day to start with a list
+marker, which is the 175th. There are FOURTEEN `bullet` rows in all: CAP-006 and
+CAP-007 at 2026-08-25 also rest on a keyword bearing lead in, and neither quote begins
+with a list marker, which is this paragraph's point put the other way round. What matters is
 whether the lead-in carries the keyword, not whether the quote is a bullet. The counts
 name their detector because a count with an unstated one is not reproducible, and the
 nine are enumerated as well because a bare count goes stale on the next relabel, as one
@@ -96,7 +102,9 @@ in every `.md` of the four vendored trees gives 496 tables (75 at 2026-01-11, 91
 2026-01-23, 149 at 2026-04-08, 181 at 2026-08-25) and zero header rows containing
 "cond"; it occurs only as a cell value, on 10 lines at 2026-04-08 and 12 at 2026-08-25.
 Narrower and wider detectors (`docs/` only, 490; fenced tables included, 504) agree on
-the zero. Six rows rest on this reading, in three different tables of `signatures.md`,
+the zero. Twelve rows rest on this reading, six at each of 2026-04-08 and 2026-08-25
+(SIG-012, SIG-015, SIG-016, SIG-017, SIG-018 and SIG-021 at both), in three different
+tables of `signatures.md`;
 each with a column headed Required: SIG-012 is the `Content-Digest` row of the Headers
 table (L168), reading `Cond.*`; SIG-017, SIG-018, SIG-016 and SIG-015 are component
 rows of the REST Request Signing table (L191), reading `Cond.\*`, `Cond.\**`,

@@ -648,7 +648,7 @@
    "date": "2026-09-10",
    "reviewer": "expiry-clock seed (mechanical stamp by add_expiry_clocks.py; the human sample below is the review)",
    "spec_reverified": true,
-   "notes": "Seed batch of the expiry-clock schema (D2-04/D2-19, decision 23): every entry of every register in expiry_registers.json received review_by (per clock_tier horizon, staggered by register) and spec_pin (lock commit per version). 336 entries stamped. The sample below is a deterministic 34/336 selection (random.Random(20260910).sample over the sorted entry names) that the owner re-reads and records as human_review.status=recorded; until then the batch is PENDING and verify_review_signoffs reds past the due date.\n\n[2026-09-22 human sample review, recorded after the 2026-09-17 due date; the overrun is disclosed here rather than hidden by moving `due`] An adversarial re-read of the sample found NO defect across the 32 resolvable ids, on both the mechanical hands and the entries substantive claims, against the pinned text at a25a4a24, dcf7eac7, 806a5b74 and cd78fb38: clock_tier pin-only throughout, spec_pin byte equal to the lock for every version in scope with 0 mismatches, review_by 28 to 90 days after the 2026-09-10 stamp and all still future, 26 of 26 underlying row quotes verbatim, and every named duplicate target, twin, precedent and covering check resolving to a live object. NOT recorded: that 34 entries were re-read. Only 32 exist. Two sampled ids (agent_lane_overrides agent_extra[13] and not_agent_bound[4]) were deleted by D2-08 on 2026-09-11, so the re-readable sample is 9.52%, under this contract own 10% floor, and the gate did not notice because sample.ids is frozen; amending the contract to resolve ids and fail on a deleted entry is tracked. Their dispositions survive as role_provenance agent-lock on SIG-010 and not-agent-bound on IDL-081. Provenance disclosure: 20 entries had spec_pin moved a2d8bf0b to a25a4a24 on 2026-09-11 with review_by untouched, so until this review their clocks asserted a re-read at a pin nobody had read them at; all 20 were re-read directly against a25a4a24 here, and the dates are left as they stand with this note as the record. [2026-11-19 INDEX CORRECTION] The sample ids below name register_completeness_waivers.json entries by LIST INDEX. On 2026-10-27 commit dd84fb4 deleted waivers[38] (2026-04-08 overview.md L635) and shifted every later index down by one without touching this file, so the ids pointed at entries no human had read. 13 ids across the two affected batches are restored to the entries actually sampled, verified by comparing the (version, file, line) key at each index in dd84fb4~1 with the key at the corrected index in the working tree: all 25 index named ids now resolve to the entry they were drawn on. The gate could not see this, because an index always resolves to something. Entries are retired IN PLACE from now on, never deleted.",
+   "notes": "Seed batch of the expiry-clock schema (D2-04/D2-19, decision 23): every entry of every register in expiry_registers.json received review_by (per clock_tier horizon, staggered by register) and spec_pin (lock commit per version). 336 entries stamped. The sample below is a deterministic 34/336 selection (random.Random(20260910).sample over the sorted entry names) that the owner re-reads and records as human_review.status=recorded; until then the batch is PENDING and verify_review_signoffs reds past the due date.\n\n[2026-09-22 human sample review, recorded after the 2026-09-17 due date; the overrun is disclosed here rather than hidden by moving `due`] An adversarial re-read of the sample found NO defect across the 32 resolvable ids, on both the mechanical hands and the entries substantive claims, against the pinned text at a25a4a24, dcf7eac7, 806a5b74 and cd78fb38: clock_tier pin-only throughout, spec_pin byte equal to the lock for every version in scope with 0 mismatches, review_by 28 to 90 days after the 2026-09-10 stamp and all still future, 26 of 26 underlying row quotes verbatim, and every named duplicate target, twin, precedent and covering check resolving to a live object. NOT recorded: that 34 entries were re-read. Only 32 exist. Two sampled ids (agent_lane_overrides agent_extra[13] and not_agent_bound[4]) were deleted by D2-08 on 2026-09-11, so the re-readable sample is 9.52%, under this contract own 10% floor, and the gate did not notice because sample.ids is frozen; amending the contract to resolve ids and fail on a deleted entry is tracked. Their dispositions survive as role_provenance agent-lock on SIG-010 and not-agent-bound on IDL-081. Provenance disclosure: 20 entries had spec_pin moved a2d8bf0b to a25a4a24 on 2026-09-11 with review_by untouched, so until this review their clocks asserted a re-read at a pin nobody had read them at; all 20 were re-read directly against a25a4a24 here, and the dates are left as they stand with this note as the record. [2026-11-19 INDEX CORRECTION] The sample ids below name register_completeness_waivers.json entries by LIST INDEX. On 2026-10-27 commit dd84fb4 deleted waivers[38] (2026-04-08 overview.md L635) and shifted every later index down by one without touching this file, so the ids pointed at entries no human had read. 13 ids across the two affected batches are restored to the entries actually sampled, verified by comparing the (version, file, line) key at each index in dd84fb4~1 with the key at the corrected index in the working tree: all 25 index named ids now resolve to the entry they were drawn on. The gate could not see this, because an index always resolves to something. Entries are retired IN PLACE from now on, never deleted. CORRECTION 2026-12-07: the NO defect finding above did not hold. Three of those 32 ids were among the thirteen waivers that failed the clause by clause re-review of 2026-12-06 and are now retired as tombstones, which is what the three sample.substitutions on this batch record. The 2026-09-22 read checked the mechanical hands and whether each named target resolved to a live object, and all of that was true; what it did not test was whether the clause a waiver names actually discharges the duty, which is the test the 2026-12-06 re-review applied and the one three of them failed. Read the finding as scoped to the mechanical hands, not as a clean bill on the substantive claims.",
    "sample": {
     "seed": 20260910,
     "of": 336,
@@ -703,6 +703,27 @@
       "population_retired": 20,
       "reason": "D2-08 (commit 7200fff, 2026-09-11) retired conformance/agent/agent_lane_overrides.json, as above. The 20 stamped not_agent_bound entries left the sample's population with it (verified at 7200fff^: $.not_agent_bound[*] yielded 20 clocked entries, all stamped). of=336 is the stamped, spec-pinned population at the seed commit ccf3ed7 (115 exemptions + 3 agent_exemptions + 157 waivers + 17 scope_exclusions + 0 schema_census_rulings + 2 fenced_hit_rulings + 22 + 20 = 336), so both counts were inside it: the re-readable sample is 32 of 336-42 = 294 (10.88%), above the 10% floor.",
       "on": "2026-09-30"
+     },
+     {
+      "retired": "register_completeness_waivers.json waivers[2026-04-08 docs/specification/overview.md 594]",
+      "replaced_by": null,
+      "population_retired": 10,
+      "reason": "Retired by the waiver re-review of 2026-12-06 (DECISIONS row 51) and replaced by a register row on 2026-12-07 (DECISIONS row 57): the waiver did not survive clause by clause review, the obligation now has a row of its own, and the entry was tombstoned IN PLACE so it no longer resolves as a clocked entry. Ten waivers left the clocked population in that one act: counted here for all ten, which are waivers[17], [20], [26], [32], [35], [43], [49], [55], [58] and [103], replaced by MCP-015, OVR-077, OVR-032, OVR-038, OVR-055 and OVR-068 at 2026-04-08, DISC-015 and NEG-022 at 2026-01-23, NEG-003 at 2026-01-11 and IDL-086 at 2026-08-25",
+      "on": "2026-12-07"
+     },
+     {
+      "retired": "register_completeness_waivers.json waivers[2026-01-23 docs/specification/overview.md 230]",
+      "replaced_by": null,
+      "population_retired": 0,
+      "reason": "Retired by the waiver re-review of 2026-12-06 (DECISIONS row 51) and replaced by a register row on 2026-12-07 (DECISIONS row 57): the waiver did not survive clause by clause review, the obligation now has a row of its own, and the entry was tombstoned IN PLACE so it no longer resolves as a clocked entry. Ten waivers left the clocked population in that one act: left in the same act, already counted on the 2026-04-08 overview.md 594 record above",
+      "on": "2026-12-07"
+     },
+     {
+      "retired": "register_completeness_waivers.json waivers[2026-01-11 docs/specification/overview.md 424]",
+      "replaced_by": null,
+      "population_retired": 0,
+      "reason": "Retired by the waiver re-review of 2026-12-06 (DECISIONS row 51) and replaced by a register row on 2026-12-07 (DECISIONS row 57): the waiver did not survive clause by clause review, the obligation now has a row of its own, and the entry was tombstoned IN PLACE so it no longer resolves as a clocked entry. Ten waivers left the clocked population in that one act: left in the same act, already counted on the 2026-04-08 overview.md 594 record above",
+      "on": "2026-12-07"
      }
     ],
     "human_review": {
@@ -1715,6 +1736,124 @@
      "on": "2026-12-06",
      "due": "2026-12-20",
      "findings": "All 10 sampled rulings accepted as ruled; no relabel. What the owner declined, row by row, so the alternatives are on the record as weighed rather than unseen: SIG-006 and SIG-022 keep `definition` with their downgrade flags LIVE and not taken, and SIG-022 keeps it against the reading that a column headed Requirement counts as one headed Required, which would have widened the `table` class across 496 tables. CHK-017 keeps `definition` rather than `bullet`, which is the choice that keeps it inside decision 29 rather than routing it around, and the ruling closes queued item E-24. DSC-005 keeps `inferred` as the weakest inference in the batch, with the sweep finding no keyword bearing rule at the pin on letter case, and with AMBIGUITIES already recording that the Flower reference rejects a lowercased valid code, so the clause is known not to be graded against an independent server. NEG-005 keeps `inferred` whole, with the split by limb NOT taken, although only the unresolvable limb has a keyword bearing rule behind it (overview.md L1112) while malformed and missing are weaker. DSC-013 and DSC-003 keep `inferred` rather than being re-pointed into `schema`, so what a reviewer re-reads stays the prose and not the schema description. DSC-019 keeps `definition` while its 2026-01-11 text twin (DSC-018 there) is `inferred`, so the asymmetry between the two eras is accepted deliberately on this row as well as on CHK-018 to CHK-022 and DSC-032. CAT-019 keeps `inferred`, with no AMBIGUITIES entry opened on the HTTP 200 not-found question, which remains the same class of question as AMB-011."
+    }
+   }
+  },
+  {
+   "batch": "normative-basis-adjudication-2026-12-07",
+   "kind": "sample",
+   "covers": [
+    "normative_basis"
+   ],
+   "date": "2026-12-07",
+   "reviewer": "machine assisted adversarial re read, 2026-12-07, of the 84 nokw rows queued at 2026-08-25, every anchor re read in the vendored tree at cd78fb38 by four independent sweeps sliced by what each row needed; the human sample below is the review of the owner and is PENDING",
+   "spec_reverified": true,
+   "notes": "normative_basis adjudications for 79 of the 84 nokw rows queued at 2026-08-25 (D2-11b). Labels: table FUL-009 FUL-017 SIG-012 SIG-013 SIG-014 SIG-015 SIG-016 SIG-017 SIG-018 SIG-020 SIG-021 (a Yes, MUST or Cond. cell in a column headed Required; each header row was READ rather than assumed, and SIG-020 is a two fragment quote whose anchor already uses the comma form #L539,L545); bullet CAP-006 CAP-007 CAT-024 CAT-025 CAT-026 (items under a lead in that carries the keyword itself: overview/index.md L879 `**MUST** apply the following:` for the two CAP rows, shopping/catalog/rest.md L601 `A conforming REST transport implementation **MUST**:` for the three CAT rows CAT-024 CAT-025 CAT-026); definition ACT-014 DSC-018 DSC-019 RC-024 RC-026 SIG-006 SIG-022; inferred the remaining 56. `ids` names the 63 definition and inferred rulings, the ones the register gate requires a sign off for; the 16 table and bullet rulings are review outcomes that need none. Reading: four independent sweeps, sliced by what each row needed rather than evenly. 27 rows had no precedent at any pin (the 2026-08-25 only capabilities ACT, CAP, CNST, LOC, RC, REPLAY, SPL, TDS) and were read fresh. 36 had a quote byte identical to an already ruled row and were RE JUDGED on the 2026-08-25 context, not carried: the reorganisation moved files and every class turns on context, so each sweep re found at this pin whatever rule the earlier justification leaned on. All 36 came back CARRIED with the same class, and the sweep recorded eight earlier justifications that are FALSE at this pin and were therefore NOT copied (the fenced verifier now returns skip_signature rather than an error, a keyword sentence now states the signed component set at overview/index.md L2430 to L2434, the NEG-003 governing sentence is now rowed as DISC-009, the FUL-009 title requirement moved to fulfillment_option_base.json, and the shopping/types schemas now sit under source/schemas/common/types/). 21 rows shared an id with an earlier ruling but quoted DIFFERENT text, so the precedent was context only; one class changed, CHK-025 from definition to inferred, because its only place ground is gone. Spans: 26 anchors were corrected onto the span their quote occupies, measured with verify_register.quote_line_span, and the register now verifies 1890 of 1890 quotes with 0 SPAN_OFF. One of those corrections was a queue defect rather than a ruling: LOC-023 cited L63, the fence opener, and at the span its quote occupies (L64 to L66) it classifies MECHANICALLY as pseudocode, so it carries no ruling here and needs no sign off. FOUR rows are HELD, not ruled, on a rule with TWO grounds. The rule was written here and in two other places as one ground only, a requirement that claims more than its quote supports AND a live check that grades the excess, which is the DSC-029 shape of 2026-12-06; an adversarial read of 2026-12-07 measured that the rule as APPLIED was narrower than that text, so the text is corrected to the two grounds actually used. Ground 1: the adjudicating read itself records that the basis holds only for a CORRECTED requirement and not for the text as it stands (RC-008 and RC-025 here, the ground DSC-005 and ORD-001 are held on at the 01 pins). Ground 2: the requirement states conduct its quote does not AND a live check returns deviation on a response that conforms to the pinned text. A live check means an MCheck in merchant_checks.all_checks() that the runner executes against a business serving this pin and that is not version scoped away; a golden only or struct fixture predicate is NOT live, because it can never return a verdict on a server we did not write. Three rows were examined under ground 2 and EXCLUDED: CAT-020, where live checks exist (catalog.getproduct_not_found, catalog.lookup_unknown_partial) but the deviating response violates the pin at shopping/catalog/rest.md L479 to L480, so no conformant server deviates and the defect is an attribution one; CAP-007, where no live check cites the row and the check matches the pin, the fix being to widen the quote to L893-L894,L899-L901; and SIG-008, whose only predicate is the golden one and is therefore not live. DSC-030 also meets ground 2 at 2026-04-08, where it is ruled and signed. DSC-030, where the requirement has three clauses and the quote supports one, and discount.accept_one_reject_one grades the valid code as applied at this pin. CHK-025, where the requirement carries an async branch that is outside the quote and is already row CHK-064, and checkout.complete_order deviates on `incomplete` and `requires_escalation`, which shopping/checkout/index.md L1104 to L1107 permits. Rows whose requirement merely reads WIDER than its quote without a check grading the excess are ruled on the quote, with the defect recorded on the row: that is 24 rows, measured rather than estimated: the detector is a live FLAG REQUIREMENT on the row, meaning the flag text does not begin with the word none, and it returns ACT-014, CAP-007, CAP-008, CAP-012, CAT-020, CHK-050, CHK-051, CHK-053, CNST-005, CNST-018, CNST-019, DSC-032, FUL-017, IDL-001, LOC-006, LOC-008, LOC-009, PAY-014, RC-009, RC-011, RC-012, RC-026, SIG-008 and SIG-013. An earlier version of this sentence said about 18 and pointed at sweep sheets that lived only in a session scratchpad; the four sheets are archived at ops/notes/2026-12/basis-sweeps-2026-12-07/ and the flag text itself is now on each row, having been dropped in transcription from sheets 2 and 4 for 15 rows. Downgrade candidates the classes flag for the owner, none taken here, regenerated 2026-12-07 from the rows with a stated detector (the word downgrade in the justification, excluding a clause that calls the flag misplaced): ACT-014, CAP-008, CHK-050, CNST-005, CNST-018, CNST-019, DSC-005, DSC-007, DSC-013, DSC-018, LOC-006, RC-023, RC-024, RC-026, SIG-006, SIG-022 and SIG-024. The earlier hand written list was wrong in both directions: it carried LOC-009, whose own justification calls the downgrade flag misplaced, and omitted DSC-018, CAP-008, RC-023 and others; it also listed CNST-014 and DSC-022, which carry no downgrade statement, and RC-025, now held. Check defects the sweeps surfaced while reading, two fixed the same day and the rest recorded in docs/LIMITATIONS.md rather than touched: CAP-006 lacked the A-label normalisation its own quote requires (fixed, kill tested), REPLAY-001 graded a replay our own MCP client made impossible by incrementing the JSON-RPC id (fixed, decision 56), and the CAT-024 pagination pair, checkout.complete_order grades a served 2026-08-25 business against a rule that pin relaxed. Corrected 2026-12-07: the clause saying all of them declare no versions is false. checkout.complete_order and checkout.cancel both carry versions=V_0825 (merchant_checks.py:1215 and :1209), and cancel is not a relaxation at all, because the same SHOULD sits at 2026-04-08 checkout.md:614 and 2026-01-23 :347; the ACT-007 check under grades instead of over grading; and the no versions clause is true only of the CAT-024 pagination pair. Sample = 10 of the 63 signed rulings (decision 13, max of 10 percent and 10), drawn with random.Random(20261207).sample over the sorted `<version> <id>` pairs of `ids`, which is the population `sample.of` records; PENDING until the owner records it, due 2026-12-21.",
+   "ids": {
+    "2026-08-25": [
+     "ACT-007",
+     "ACT-014",
+     "CAP-008",
+     "CAP-012",
+     "CAT-020",
+     "CAT-038",
+     "CHK-018",
+     "CHK-019",
+     "CHK-020",
+     "CHK-021",
+     "CHK-022",
+     "CHK-050",
+     "CHK-051",
+     "CHK-053",
+     "CNST-004",
+     "CNST-005",
+     "CNST-006",
+     "CNST-014",
+     "CNST-018",
+     "CNST-019",
+     "DSC-003",
+     "DSC-004",
+     "DSC-005",
+     "DSC-007",
+     "DSC-008",
+     "DSC-012",
+     "DSC-013",
+     "DSC-018",
+     "DSC-019",
+     "DSC-020",
+     "DSC-021",
+     "DSC-022",
+     "DSC-032",
+     "ERR-034",
+     "IDL-001",
+     "LOC-006",
+     "LOC-008",
+     "LOC-009",
+     "NEG-003",
+     "NEG-004",
+     "NEG-005",
+     "ORD-007",
+     "PAY-014",
+     "RC-009",
+     "RC-011",
+     "RC-012",
+     "RC-023",
+     "RC-024",
+     "RC-026",
+     "REPLAY-001",
+     "SIG-006",
+     "SIG-008",
+     "SIG-022",
+     "SIG-023",
+     "SIG-024",
+     "SIG-025",
+     "SIG-031",
+     "SIG-032",
+     "SIG-033",
+     "SIG-034",
+     "SIG-035",
+     "SPL-007",
+     "TDS-010"
+    ]
+   },
+   "sample": {
+    "seed": 20261207,
+    "of": 63,
+    "size": 10,
+    "ids": [
+     "2026-08-25 SPL-007",
+     "2026-08-25 CHK-021",
+     "2026-08-25 SIG-006",
+     "2026-08-25 CHK-018",
+     "2026-08-25 RC-011",
+     "2026-08-25 TDS-010",
+     "2026-08-25 SIG-032",
+     "2026-08-25 ORD-007",
+     "2026-08-25 DSC-004",
+     "2026-08-25 CNST-019"
+    ],
+    "human_review": {
+     "status": "pending",
+     "by": null,
+     "on": null,
+     "due": "2026-12-21",
+     "note": "the 10 sampled rulings are drawn and await a row by row read by the owner, the form the 2026-11-18 and 2026-12-06 samples were recorded in: each entry presented with its requirement, keyword, role, anchor, quote, the vendored text at those lines, its full recorded justification, and the alternative class the sweep weighed, answered one row at a time"
+    },
+    "superseded_first_draw": {
+     "ids": [
+      "2026-08-25 CNST-019",
+      "2026-08-25 CHK-053",
+      "2026-08-25 SIG-032",
+      "2026-08-25 RC-009",
+      "2026-08-25 CHK-021",
+      "2026-08-25 SIG-033",
+      "2026-08-25 ORD-007",
+      "2026-08-25 DSC-004",
+      "2026-08-25 TDS-010",
+      "2026-08-25 SIG-024"
+     ],
+     "of": 65,
+     "why": "RC-008 and RC-025 were HELD on 2026-12-07 after an adversarial read found each ruling was recorded for a CORRECTED requirement and not for the text as it stands, so the population fell from 65 to 63 and the draw was taken again on the same seed. Nobody had read the first draw, so no human judgement is lost."
     }
    }
   }

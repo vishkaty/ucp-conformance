@@ -436,11 +436,15 @@
  "NEG-003": {
   "class": "client-bound",
   "versions": [
+   "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' (overview.md L453-454) binds the REQUEST AUTHOR on the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; not a row at 2026-01-11.]",
+  "reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction.",
   "review_by": "2027-01-07",
-  "spec_pin": "dcf7eac7",
+  "spec_pin": {
+   "2026-01-11": "806a5b74",
+   "2026-01-23": "dcf7eac7"
+  },
   "clock_tier": "pin-only"
  },
  "NEG-007": {
@@ -1578,6 +1582,66 @@
   "reason": "party: the MCP server of the Business (overview.md L915-L917 'When using Streamable HTTP transport, servers MUST return the corresponding HTTP status code alongside the JSON-RPC error'). observable: only against a 2026-04-08 target that serves a JSON-RPC error under its corresponding HTTP status. No such target exists today: the pinned flower shop golden advertises no mcp transport at 2026-04-08, and the /ucp/mcp endpoint of the controlled fixture returns every JSON-RPC error under HTTP 200 (conformance/fixtures/merchant/server.py sends 200 around mcp_dispatch, which maps all failures to -32602), so a check here would deviate on our own fixture rather than grade a merchant. why-not-now: the 2026-08-25 twin IS checked, by mcp.error_http_status against golden-0825; bringing that to 2026-04-08 is fixture work plus a new MCheck with its kill set, coverage lock, sign-off and expected_skips populations, which is its own lane. Rowed 2026-11-19 in place of a false `duplicate` waiver that claimed MCP is outside the 2026-04-08 surface, while MCP-001 to MCP-006 are rows at that version.",
   "converts_when": "conformance/fixtures/merchant/server.py maps MCP negotiation and protocol errors to their REST status (version_unsupported to 422 with JSON-RPC -32001, the mcp.error_http_status shape) AND a 2026-04-08 MCheck citing OVR-060 lands with it; or a 2026-04-08 golden that declares transport mcp",
   "review_by": "2027-02-17",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "MCP-015": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The prohibition is on what the PLATFORM puts in the MCP request payload (no `id` inside the `cart` object); a business cannot be observed obeying or breaking it.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-032": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Client-side schema resolution: fetching and composing base and extension schemas happens inside the platform before any request is made.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-038": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The ORDER of the platform's own resolution steps leaves no wire trace. The sequence at this pin has SIX steps (Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate, overview.md L332 to L342); an earlier version of this reason and of the row requirement listed the 01 era five and omitted Version Compatibility, corrected 2026-12-07.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-055": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR over MCP: the platform must put a `meta` object on each tool call. The platform side leaves no business response to grade, so the suite probe satisfies it and the row is exempt for the platform duty. What this exemption does NOT cover, stated because an earlier version of it said no business response carries a trace at all, which is false: the business half IS observable over MCP, because overview.md L696 gives `invalid_profile_url` the MCP code -32001 beside REST 400, and `source/services/shopping/mcp.openrpc.json` marks `meta` required on every tool. That half is rowed as NEG-005, and at this pin only its REST column is graded: both of its checks assert an HTTP 400 (`negotiation.missing_profile_url_400` and `signature.signer_profile_url_malformed_400`), and -32001 appears in no 2026-04-08 check. The ungraded MCP column is recorded in docs/LIMITATIONS.md. Corrected 2026-12-07.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "DISC-015": {
+  "class": "spec-authoring",
+  "versions": [
+   "2026-01-23"
+  ],
+  "reason": "Binds extension-schema AUTHORS: a composed type name is a property of the schema document a capability authority publishes, not of any implementation behaviour the suite can elicit, exactly as its sibling author rules DISC-009 and DISC-010 at this pin. Added 2026-12-07 with the row (DECISIONS row 57).",
+  "review_by": "2027-03-07",
+  "spec_pin": "dcf7eac7",
+  "clock_tier": "pin-only"
+ },
+ "OVR-077": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Platform-side validation of the spec-origin binding before fetching. The business-side half, that the URL origin must match the namespace authority, is OVR-003 and is graded.",
+  "review_by": "2027-03-07",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  }

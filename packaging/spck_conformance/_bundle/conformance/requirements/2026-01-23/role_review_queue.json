@@ -1,0 +1,4 @@
+{
+ "_about": "role review queue (D2-08 / A4): rows assign_roles.py could not resolve with confidence. The `register` gate is red while this list is non-empty. To resolve an entry: set the row's `role` and `role_provenance: review:<batch>` (batch = a review_signoffs.json entry carrying the >=10% human sample), then delete the entry.",
+ "queue": []
+}

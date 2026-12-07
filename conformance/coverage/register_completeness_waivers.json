@@ -403,15 +403,12 @@
       "duplicate_of": "DISC-006"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/cart-mcp.md",
-      "line": 102,
-      "class": "duplicate",
-      "reason": "Same identifier-pattern clause as the canonical checkout id-field row (checkout-mcp L120), applied to the `cart` object. Per shared-clause dedup, waive against the first 2026-04-08 occurrence. [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'ucp:docs/specification/checkout-mcp.md#L120'; the row it anticipated now exists as MCP-002 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version. FAILED REVIEW 2026-12-06: not a restatement but a SIBLING clause. MCP-002 binds the `checkout` object (checkout-mcp.md L120); this line binds the `cart` object, and a platform can satisfy one and break the other. The same clause IS a row at 2026-08-25 (MCP-015, role platform, transport mcp). The fix is to backport MCP-015 to 2026-04-08 and re-point this entry; until then the mcp-transport and agent-lane counts at 2026-04-08 are short by one. NOT re-clocked: this waiver does not survive its own review.",
-      "duplicate_of": "MCP-002",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/cart-mcp.md 102",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row MCP-015 at 2026-04-08, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "Same identifier-pattern clause as the canonical checkout id-field row (checkout-mcp L120), applied to the `cart` object. Per shared-clause dedup, waive against the first 2026-04-08 occurrence. [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'ucp:docs/specification/checkout-mcp.md#L120'; the row it anticipated now exists as MCP-002 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version. FAILED REVIEW 2026-12-06: not a restatement but a SIBLING clause. MCP-002 binds the `checkout` object (checkout-mcp.md L120); this line binds the `cart` object, and a platform can satisfy one and break the other. The same clause IS a row at 2026-08-25 (MCP-015, role platform, transport mcp). The fix is to backport MCP-015 to 2026-04-08 and re-point this entry; until then the mcp-transport and agent-lane counts at 2026-04-08 are short by one. NOT re-clocked: this waiver does not survive its own review."
     },
     {
       "version": "2026-04-08",
@@ -436,15 +433,12 @@
       "duplicate_of": "DISC-006"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/overview.md",
-      "line": 90,
-      "class": "duplicate",
-      "reason": "Platform-side mirror of the spec-origin/namespace binding: 'Platform MUST validate this binding and SHOULD reject capabilities where the spec origin does not match the namespace authority.' The server-observable constraint is the business's well-formedness obligation captured in the new L83 row. This is a client-side validation obligation, not exercised by the REST conformance surface (older versions rowed it as DISC-004). [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'NEW:overview.md#L83'; the row it anticipated now exists as OVR-003 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version. FAILED REVIEW 2026-12-06: a ROLE exclusion wearing the duplicate label. This line binds the PLATFORM to validate the binding; OVR-003 is role business and binds the publisher of the URL. Measured: no role platform row at 2026-04-08 mentions namespace authority, while the duty IS rowed at every other pin (DISC-004 and NEG-007 at both 01 pins, CAP-009 and OVR-056 at 2026-08-25). So the platform validation duty has zero rows at 2026-04-08. The reason above concedes the point in its own words. NOT re-clocked.",
-      "duplicate_of": "OVR-003",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/overview.md 90",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row OVR-077 at 2026-04-08, basis `sentence` (filed as OVR-056 on 2026-12-07 and renamed the same day: that id belongs to the Negotiation Protocol list item at 2026-08-25, which exists here at L627 to L628 and is waived as idx 36)",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "Platform-side mirror of the spec-origin/namespace binding: 'Platform MUST validate this binding and SHOULD reject capabilities where the spec origin does not match the namespace authority.' The server-observable constraint is the business's well-formedness obligation captured in the new L83 row. This is a client-side validation obligation, not exercised by the REST conformance surface (older versions rowed it as DISC-004). [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'NEW:overview.md#L83'; the row it anticipated now exists as OVR-003 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version. FAILED REVIEW 2026-12-06: a ROLE exclusion wearing the duplicate label. This line binds the PLATFORM to validate the binding; OVR-003 is role business and binds the publisher of the URL. Measured: no role platform row at 2026-04-08 mentions namespace authority, while the duty IS rowed at every other pin (DISC-004 and NEG-007 at both 01 pins, CAP-009 and OVR-056 at 2026-08-25). So the platform validation duty has zero rows at 2026-04-08. The reason above concedes the point in its own words. NOT re-clocked."
     },
     {
       "version": "2026-04-08",
@@ -501,14 +495,12 @@
       "authored_doc": "extension-schema"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/overview.md",
-      "line": 220,
-      "class": "non-normative",
-      "reason": "'Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas' describes internal platform (client) schema-composition process. Not a business-server obligation and not observable over the conformance HTTP surface. Restated at L330/L629. (Older versions: DISC-011.) FAILED REVIEW 2026-12-06: this fails the ledger's own retirement test word for word. The tombstone at waivers[37] retired an identical argument with: the waiver called L629 non-normative, internal platform behaviour, and the identical sentence is a register row at three other versions. Measured here: the same sentence is DISC-011 at both 01 pins and OVR-032 at 2026-08-25 (role platform in each), and no row at 2026-04-08 carries it. The fix is a backported row, role platform, EXEMPT client-bound on the DISC-011 reason. NOT re-clocked.",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/overview.md 220",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row OVR-032 at 2026-04-08, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "non-normative",
+      "_prior_reason": "'Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas' describes internal platform (client) schema-composition process. Not a business-server obligation and not observable over the conformance HTTP surface. Restated at L330/L629. (Older versions: DISC-011.) FAILED REVIEW 2026-12-06: this fails the ledger's own retirement test word for word. The tombstone at waivers[37] retired an identical argument with: the waiver called L629 non-normative, internal platform behaviour, and the identical sentence is a register row at three other versions. Measured here: the same sentence is DISC-011 at both 01 pins and OVR-032 at 2026-08-25 (role platform in each), and no row at 2026-04-08 carries it. The fix is a backported row, role platform, EXEMPT client-bound on the DISC-011 reason. NOT re-clocked."
     },
     {
       "version": "2026-04-08",
@@ -560,14 +552,12 @@
       "_retired_as_written": "2026-04-08 docs/specification/overview.md:307"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/overview.md",
-      "line": 330,
-      "class": "non-normative",
-      "reason": "'Platforms MUST resolve schemas following this sequence' enumerates the client-side schema-resolution flow (Discovery/Negotiation/Fetch/Compose/Validate). Restates L220/L629; internal platform process, not server-observable. FAILED REVIEW 2026-12-06, the worst entry of this batch: unique content, no row. The line is the lead-in to six numbered steps that carry no keyword of their own, so it is the only MUST governing resolution ORDER and the validate step. The old reason says it restates L220 and L629; measured, neither states an order or a validate step, so the reason is false on content. The 2026-08-25 register says so itself: OVR-038 carries this text with the note that the sentence is the only MUST governing the resolution-order requirement, so it is a substantive row rather than a duplicate lead-in. No 2026-04-08 row mentions a sequence. Precedent for the fix is on the sibling: OVR-057 notes that until 2026-11-19 ITS sentence was waived here as non-normative too, and it is now a row. NOT re-clocked; it needs OVR-038 backported, not a date.",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/overview.md 330",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row OVR-038 at 2026-04-08, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "non-normative",
+      "_prior_reason": "'Platforms MUST resolve schemas following this sequence' enumerates the client-side schema-resolution flow (Discovery/Negotiation/Fetch/Compose/Validate). Restates L220/L629; internal platform process, not server-observable. FAILED REVIEW 2026-12-06, the worst entry of this batch: unique content, no row. The line is the lead-in to six numbered steps that carry no keyword of their own, so it is the only MUST governing resolution ORDER and the validate step. The old reason says it restates L220 and L629; measured, neither states an order or a validate step, so the reason is false on content. The 2026-08-25 register says so itself: OVR-038 carries this text with the note that the sentence is the only MUST governing the resolution-order requirement, so it is a substantive row rather than a duplicate lead-in. No 2026-04-08 row mentions a sequence. Precedent for the fix is on the sibling: OVR-057 notes that until 2026-11-19 ITS sentence was waived here as non-normative too, and it is now a row. NOT re-clocked; it needs OVR-038 backported, not a date."
     },
     {
       "version": "2026-04-08",
@@ -592,22 +582,19 @@
       "clock_tier": "pin-only"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/overview.md",
-      "line": 594,
-      "class": "duplicate",
-      "reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' is the MCP-transport mechanism of the same profile-advertisement obligation (DISC-006). MCP transport is out of the REST conformance surface (transport: rest). FAILED REVIEW 2026-12-06: the sentence 'MCP transport is out of the REST conformance surface' is FALSE at this pin. Measured: the 2026-04-08 register carries 8 mandatory rows with transport mcp (MCP-001 to MCP-006, OVR-060, OVR-067). DISC-006 is transport rest and drops the transport-appropriate-mechanism clause, so the MCP meta mechanism has no row at 2026-04-08, while OVR-055 rows exactly this duty at 2026-08-25 (role platform, transport mcp, testable). NOT re-clocked.",
-      "duplicate_of": "DISC-006",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/overview.md 594",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row OVR-055 at 2026-04-08, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' is the MCP-transport mechanism of the same profile-advertisement obligation (DISC-006). MCP transport is out of the REST conformance surface (transport: rest). FAILED REVIEW 2026-12-06: the sentence 'MCP transport is out of the REST conformance surface' is FALSE at this pin. Measured: the 2026-04-08 register carries 8 mandatory rows with transport mcp (MCP-001 to MCP-006, OVR-060, OVR-067). DISC-006 is transport rest and drops the transport-appropriate-mechanism clause, so the MCP meta mechanism has no row at 2026-04-08, while OVR-055 rows exactly this duty at 2026-08-25 (role platform, transport mcp, testable). NOT re-clocked."
     },
     {
       "version": "2026-04-08",
       "file": "docs/specification/overview.md",
       "line": 627,
       "class": "duplicate",
-      "reason": "'Namespace Validation: Platforms MUST validate that capability spec URI origins match namespace authorities' is the platform-side mirror of the spec-origin/namespace binding captured in the new L83 row (and L90). Client-side validation, not exercised by the REST server surface. (Older versions: NEG-007.) [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'NEW:overview.md#L83'; the row it anticipated now exists as OVR-003 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version.",
+      "reason": "'Namespace Validation: Platforms MUST validate that capability spec URI origins match namespace authorities' is the platform-side mirror of the spec-origin/namespace binding captured in the new L83 row (and L90). Client-side validation, not exercised by the REST server surface. (Older versions: NEG-007.) [2026-09-30 F5-G2] duplicate_of was the pre-row placeholder 'NEW:overview.md#L83'; the row it anticipated now exists as OVR-003 at 2026-04-08 with that exact source, so the pointer is resolved to the row id. The completeness gate now resolves duplicate_of against the register at the waiver's own version. RESERVATION 2026-12-07: OVR-056 at 2026-04-08 is kept free for THIS clause, L627 to L628, which is what OVR-056 rows at 2026-08-25. A row filed on 2026-12-07 took that id for the L90 sentence and was renamed to OVR-077 once the mix-up was found. This waiver itself is unchanged and still open: it discharges a platform duty against OVR-003, which is role business, and that is the same shape the 2026-12-06 re-review failed thirteen other waivers for.",
       "duplicate_of": "OVR-003",
       "review_by": "2027-01-06",
       "spec_pin": "a25a4a24",
@@ -668,15 +655,12 @@
       "_retired_as_written": "2026-04-08 docs/specification/overview.md:1620"
     },
     {
-      "version": "2026-04-08",
-      "file": "docs/specification/overview.md",
-      "line": 1678,
-      "class": "duplicate",
-      "reason": "'All UCP communication MUST occur over HTTPS' is the umbrella transport-security statement; HTTPS is rowed per capability/transport: CART-023, CHK-045, ORD-022 (HTTPS + TLS 1.3), IDL-053 (HTTPS + TLS 1.2), and DISC-001/DISC-004 for profiles. FAILED REVIEW 2026-12-06: an umbrella waived against one narrow part. This line binds BOTH parties on EVERY transport; CHK-045 is role business and covers REST checkout endpoints with TLS 1.3. Satisfying CHK-045 says nothing about MCP or A2A endpoints, webhook delivery, or the platform half. Measured: the identical sentence is a row at all three other pins (NEG-018 and SEC-004 at both 01 pins, OVR-068 at 2026-08-25, each role both and testable) and has no row at 2026-04-08. NOT re-clocked.",
-      "duplicate_of": "CHK-045",
-      "review_by": "2026-12-07",
-      "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "_retired": "2026-04-08 docs/specification/overview.md 1678",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row OVR-068 at 2026-04-08, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "'All UCP communication MUST occur over HTTPS' is the umbrella transport-security statement; HTTPS is rowed per capability/transport: CART-023, CHK-045, ORD-022 (HTTPS + TLS 1.3), IDL-053 (HTTPS + TLS 1.2), and DISC-001/DISC-004 for profiles. FAILED REVIEW 2026-12-06: an umbrella waived against one narrow part. This line binds BOTH parties on EVERY transport; CHK-045 is role business and covers REST checkout endpoints with TLS 1.3. Satisfying CHK-045 says nothing about MCP or A2A endpoints, webhook delivery, or the platform half. Measured: the identical sentence is a row at all three other pins (NEG-018 and SEC-004 at both 01 pins, OVR-068 at 2026-08-25, each role both and testable) and has no row at 2026-04-08. NOT re-clocked."
     },
     {
       "version": "2026-04-08",
@@ -733,14 +717,12 @@
       "clock_tier": "pin-only"
     },
     {
-      "version": "2026-01-23",
-      "file": "docs/specification/overview.md",
-      "line": 230,
-      "class": "non-normative",
-      "reason": "'Composed type names MUST use the pattern: {capability-name}.{TypeName}' is a schema-authoring naming convention for composed/extension types, not a runtime server obligation observable over HTTP. FAILED REVIEW 2026-12-06: the only statement of this duty at the pin, while its siblings are rows. Measured: no row at 2026-01-23 mentions composed type names, and the neighbouring author rules at L198 and L199 ARE rows at this version (DISC-009 and DISC-010, role spec-author, not protocol-observable). Being an authoring convention is a reason to row it as spec-author and exempt it, which is what this register does elsewhere, not a reason to say it is no requirement. The 2026-01-11 twin (waivers[56]) carries the same defect and falls due later. NOT re-clocked.",
-      "review_by": "2026-12-07",
-      "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "_retired": "2026-01-23 docs/specification/overview.md 230",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row DISC-015 at 2026-01-23, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "non-normative",
+      "_prior_reason": "'Composed type names MUST use the pattern: {capability-name}.{TypeName}' is a schema-authoring naming convention for composed/extension types, not a runtime server obligation observable over HTTP. FAILED REVIEW 2026-12-06: the only statement of this duty at the pin, while its siblings are rows. Measured: no row at 2026-01-23 mentions composed type names, and the neighbouring author rules at L198 and L199 ARE rows at this version (DISC-009 and DISC-010, role spec-author, not protocol-observable). Being an authoring convention is a reason to row it as spec-author and exempt it, which is what this register does elsewhere, not a reason to say it is no requirement. The 2026-01-11 twin (waivers[56]) carries the same defect and falls due later. NOT re-clocked."
     },
     {
       "version": "2026-01-23",
@@ -796,15 +778,12 @@
       "clock_tier": "pin-only"
     },
     {
-      "version": "2026-01-23",
-      "file": "docs/specification/overview.md",
-      "line": 1223,
-      "class": "duplicate",
-      "reason": "'Businesses MUST validate capability version compatibility using the same logic' is realized through version validation and the negotiation-failure error outcome already rowed as NEG-014 (validate platform version / determine compatibility) and NEG-013 (negotiation failure -> error response). FAILED REVIEW 2026-12-06: different object. This line is about per-CAPABILITY version compatibility; NEG-014 is the PROTOCOL version. Measured: no row at 2026-01-23 mentions capability version, so a business that validates the protocol version and ignores capability versions passes every negotiation row and breaks this clause. The reason says the duty is realized through NEG-014, which is not the same as being that duty. The same defect sits at 2026-01-11 (idx 63). NOT re-clocked.",
-      "duplicate_of": "NEG-014",
-      "review_by": "2026-12-07",
-      "spec_pin": "dcf7eac7",
-      "clock_tier": "pin-only"
+      "_retired": "2026-01-23 docs/specification/overview.md 1223",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row NEG-022 at 2026-01-23, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "'Businesses MUST validate capability version compatibility using the same logic' is realized through version validation and the negotiation-failure error outcome already rowed as NEG-014 (validate platform version / determine compatibility) and NEG-013 (negotiation failure -> error response). FAILED REVIEW 2026-12-06: different object. This line is about per-CAPABILITY version compatibility; NEG-014 is the PROTOCOL version. Measured: no row at 2026-01-23 mentions capability version, so a business that validates the protocol version and ignores capability versions passes every negotiation row and breaks this clause. The reason says the duty is realized through NEG-014, which is not the same as being that duty. The same defect sits at 2026-01-11 (idx 63). NOT re-clocked."
     },
     {
       "version": "2026-01-11",
@@ -828,15 +807,12 @@
       "clock_tier": "pin-only"
     },
     {
-      "version": "2026-01-11",
-      "file": "docs/specification/overview.md",
-      "line": 424,
-      "class": "duplicate",
-      "reason": "'MCP Transport: Platforms MUST use native dictionary structure in _meta.ucp' is the MCP-transport mechanism of the profile-advertisement obligation already rowed as NEG-004 (Platforms MUST include their profile URI in every request using the transport-appropriate mechanism) and NEG-001. MCP transport is out of the REST conformance surface; the 2026-01-11 register has no dedicated MCP-meta row. FAILED REVIEW 2026-12-06: same shape as idx 35, and the reason admits the gap in its own last clause. The `_meta.ucp` mechanism has no row at 2026-01-11, while its sibling HTTP mechanism sentence is a row at the same pin (NEG-002) and the reworded MCP sentence is a row at 2026-01-23 (NEG-003). Also noted against the named row: NEG-004 carries role business on a sentence that begins Platforms MUST. NOT re-clocked.",
-      "duplicate_of": "NEG-004",
-      "review_by": "2026-12-07",
-      "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "_retired": "2026-01-11 docs/specification/overview.md 424",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row NEG-003 at 2026-01-11, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "'MCP Transport: Platforms MUST use native dictionary structure in _meta.ucp' is the MCP-transport mechanism of the profile-advertisement obligation already rowed as NEG-004 (Platforms MUST include their profile URI in every request using the transport-appropriate mechanism) and NEG-001. MCP transport is out of the REST conformance surface; the 2026-01-11 register has no dedicated MCP-meta row. FAILED REVIEW 2026-12-06: same shape as idx 35, and the reason admits the gap in its own last clause. The `_meta.ucp` mechanism has no row at 2026-01-11, while its sibling HTTP mechanism sentence is a row at the same pin (NEG-002) and the reworded MCP sentence is a row at 2026-01-23 (NEG-003). Also noted against the named row: NEG-004 carries role business on a sentence that begins Platforms MUST. NOT re-clocked."
     },
     {
       "version": "2026-01-11",
@@ -1316,15 +1292,12 @@
       "clock_tier": "pin-only"
     },
     {
-      "version": "2026-08-25",
-      "file": "docs/specification/common/identity-linking/index.md",
-      "line": 632,
-      "class": "duplicate",
-      "reason": "'platforms MUST NOT treat error_description as machine-readable' (Chaining Errors section) restates the general error_description non-machine-readable rule already covered by IDL-051 ('error_description MUST NOT be used for control-flow decisions', L994-997). FAILED REVIEW 2026-12-06: same principle, different message. This line sits under Chaining Errors at the Token Endpoint (RFC 6749 section 5.2 bodies); IDL-051 cites L994 to L997, the WWW-Authenticate challenge bullet, and its agent check exercises the challenge path. The token-endpoint application has no row, and idx 104 is waived the same way. This is the most arguable of the failures: if the IDL-051 sentence is read as general, the fix is to say so in the reason. NOT re-clocked pending that reading.",
-      "duplicate_of": "IDL-051",
-      "review_by": "2026-12-07",
-      "spec_pin": "cd78fb38",
-      "clock_tier": "pin-only"
+      "_retired": "2026-08-25 docs/specification/common/identity-linking/index.md 632",
+      "_on": "2026-12-07",
+      "_replaced_by": "register row IDL-086 at 2026-08-25, basis `sentence`",
+      "_why": "The waiver did not survive the clause by clause re-review of 2026-12-06 (DECISIONS row 51): its FAILED REVIEW note on that date records what it discharged the clause against and why that did not hold. The obligation now has a row of its own, so there is nothing left for a waiver to excuse. Retired IN PLACE rather than deleted, because review_signoffs.json sample ids name this list by index and a deletion would renumber every entry below it.",
+      "_prior_class": "duplicate",
+      "_prior_reason": "'platforms MUST NOT treat error_description as machine-readable' (Chaining Errors section) restates the general error_description non-machine-readable rule already covered by IDL-051 ('error_description MUST NOT be used for control-flow decisions', L994-997). FAILED REVIEW 2026-12-06: same principle, different message. This line sits under Chaining Errors at the Token Endpoint (RFC 6749 section 5.2 bodies); IDL-051 cites L994 to L997, the WWW-Authenticate challenge bullet, and its agent check exercises the challenge path. The token-endpoint application has no row, and idx 104 is waived the same way. This is the most arguable of the failures: if the IDL-051 sentence is read as general, the fix is to say so in the reason. NOT re-clocked pending that reading."
     },
     {
       "version": "2026-08-25",

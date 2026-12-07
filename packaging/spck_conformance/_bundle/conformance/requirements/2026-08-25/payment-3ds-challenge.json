@@ -198,7 +198,7 @@
    "id": "TDS-010",
    "requirement": "A later Checkout response based on server-side provider state remains authoritative regardless of any 3DS surface notification",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230",
+   "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230-L231",
    "quote": "A later Checkout response based on server-side provider state remains\nauthoritative regardless of any surface notification.",
    "versions": [
     "2026-08-25"
@@ -212,7 +212,9 @@
    "schema_enforced": false,
    "notes": "Checkable by comparing a later Get Checkout response's payment/status state against a prior surface-reported outcome.",
    "role": "business",
-   "role_provenance": "subject"
+   "role_provenance": "subject",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Payment 3DS Challenge Action` (L17), `## Security` (L222). The quote is the third item of a three item list whose lead in is L224 to L225, `The common [Payment Authentication security requirements](../authentication.md#security-and-data-handling) apply. In addition:`. `sentence` is ruled out: no keyword in the quote. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `bullet` is ruled out: the quote is a list item, but the lead in carries no mandatory keyword (`requirements` is not `REQUIRED`); the first sibling at L227 carries its own inline MUST and that does not transfer, which is the CHK-017 situation at this pin. `definition` is ruled out: the same thing is stated in several other places, in prose at `docs/specification/payment/extensions/authentication.md` L193 to L194 (`If the later response removes the Action, replaces it with a new `id`, or advances the Checkout, that response is authoritative.`) and L203 to L205, in this file at L38 to L39 and L140 to L146, and under `source/` at `source/services/payment-actions/embedded.openrpc.json` L5 (`Terminal notifications are advisory: the Business remains authoritative for payment and Checkout outcomes.`) and L50 (`The Business reflects the authoritative outcome in a later Checkout response.`). So `inferred`, resting on `docs/specification/payment/extensions/authentication.md` L194 to L197: `After learning a terminal provider outcome, the Business **MUST** remove the original occurrence, replace it with new work under a new `id`, or advance the Checkout. It **MUST NOT** continue returning an occurrence that no longer represents processable work.` That is the Business duty which makes the later Checkout response carry the provider outcome; the quoted item says that this response, and not the surface notification, is the one that counts. The Platform half of the same statement has its own keyword at L114 to L115 of this file. FLAG: the sentence reads most naturally as a rule about which signal a Platform trusts, and the row is `role: business` with provenance `subject` (the grammatical subject is the Checkout response). A surface notification never reaches the Business, so a Business cannot be observed deferring to one, and the Business reading given here is narrower than the testability note of the row suggests. What would settle it: an owner ruling on the role; the basis is `inferred` under either. The requirement text is faithful to the quote. No live check cites the row."
   },
   {
    "id": "TDS-011",

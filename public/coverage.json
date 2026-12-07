@@ -20,15 +20,15 @@
   "2026-01-11": {
    "state": "converting",
    "no_further_work": true,
-   "musts": 178,
+   "musts": 179,
    "check": 121,
-   "exempt": 38,
+   "exempt": 39,
    "gap": 19,
    "accounted_pct": 89,
    "roles": {
     "summary": {
      "merchant": 148,
-     "agent": 49,
+     "agent": 50,
      "both": 28,
      "other": 9
     },
@@ -43,10 +43,10 @@
      }
     },
     "agent": {
-     "musts": 49,
+     "musts": 50,
      "check": 0,
      "exempt": 0,
-     "gap": 49
+     "gap": 50
     },
     "other": {
      "musts": 9,
@@ -67,9 +67,9 @@
      "gap": 17
     },
     "mcp": {
-     "musts": 2,
+     "musts": 3,
      "check": 0,
-     "exempt": 1,
+     "exempt": 2,
      "gap": 1
     },
     "a2a": {
@@ -95,10 +95,10 @@
     "prose": {
      "pin": "806a5b74",
      "mandatory_hits": 201,
-     "covered_by_rows": 96,
+     "covered_by_rows": 97,
      "scope_excluded": 90,
      "waived": {
-      "duplicate": 8,
+      "duplicate": 7,
       "non-normative": 3,
       "spec-authoring": 4
      },
@@ -173,10 +173,10 @@
     {
      "area": "discovery-negotiation",
      "check": 18,
-     "exempt": 11,
+     "exempt": 12,
      "gap": 1,
      "gap_needs-receiver": 1,
-     "musts": 30
+     "musts": 31
     },
     {
      "area": "errors-validation-security",
@@ -1668,6 +1668,19 @@
      "exempt_reason": "'For HTTP transport, platforms MUST use Dictionary Structured Field syntax (RFC 8941) in the UCP-Agent header' (overview.md L441@01-23 / L411@01-11) binds the PLATFORM: RFC 8941 header syntax is authored by the platform and is not observable as a business obligation. Requester-bound per policy F2; precedent CHK-046@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
     },
     {
+     "id": "NEG-003",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Over MCP transport, Platforms MUST use the native dictionary structure in `_meta.ucp` to carry the profile.",
+     "source": "ucp:docs/specification/overview.md#L424-L425",
+     "covered_by": [],
+     "exempt_reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction."
+    },
+    {
      "id": "NEG-004",
      "area": "discovery-negotiation",
      "keyword": "MUST",
@@ -2907,56 +2920,57 @@
   "2026-01-23": {
    "state": "converting",
    "no_further_work": true,
-   "musts": 188,
+   "musts": 190,
    "check": 129,
-   "exempt": 39,
-   "gap": 20,
+   "exempt": 40,
+   "gap": 21,
    "accounted_pct": 89,
    "roles": {
     "summary": {
      "merchant": 159,
-     "agent": 55,
+     "agent": 56,
      "both": 35,
-     "other": 9
+     "other": 10
     },
     "merchant": {
      "musts": 159,
      "check": 129,
-     "exempt": 16,
-     "gap": 14,
+     "exempt": 15,
+     "gap": 15,
      "gap_by_testability": {
       "manual": 2,
-      "needs-receiver": 12
+      "needs-receiver": 12,
+      "testable": 1
      }
     },
     "agent": {
-     "musts": 55,
+     "musts": 56,
      "check": 0,
      "exempt": 0,
-     "gap": 55
+     "gap": 56
     },
     "other": {
-     "musts": 9,
+     "musts": 10,
      "check": 0,
-     "exempt": 9,
+     "exempt": 10,
      "gap": 0,
      "gap_by_testability": {},
      "by_role": {
-      "spec-author": 9
+      "spec-author": 10
      }
     }
    },
    "by_transport": {
     "rest": {
-     "musts": 184,
+     "musts": 185,
      "check": 129,
      "exempt": 38,
-     "gap": 17
+     "gap": 18
     },
     "mcp": {
-     "musts": 3,
+     "musts": 4,
      "check": 0,
-     "exempt": 1,
+     "exempt": 2,
      "gap": 2
     },
     "a2a": {
@@ -2982,11 +2996,11 @@
     "prose": {
      "pin": "dcf7eac7",
      "mandatory_hits": 204,
-     "covered_by_rows": 97,
+     "covered_by_rows": 99,
      "scope_excluded": 92,
      "waived": {
-      "duplicate": 9,
-      "non-normative": 4,
+      "duplicate": 8,
+      "non-normative": 3,
       "spec-authoring": 2
      },
      "missed": 0,
@@ -3040,7 +3054,8 @@
    },
    "gap_by_testability": {
     "manual": 2,
-    "needs-receiver": 18
+    "needs-receiver": 18,
+    "testable": 1
    },
    "areas": [
     {
@@ -3060,10 +3075,11 @@
     {
      "area": "discovery-negotiation",
      "check": 18,
-     "exempt": 12,
-     "gap": 1,
+     "exempt": 13,
+     "gap": 2,
      "gap_needs-receiver": 1,
-     "musts": 31
+     "gap_testable": 1,
+     "musts": 33
     },
     {
      "area": "errors-validation-security",
@@ -3737,6 +3753,19 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "DISC-015",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "spec-author",
+     "normative_basis": "sentence",
+     "requirement": "Composed type names in an extension schema MUST use the pattern {capability-name}.{TypeName}.",
+     "source": "ucp:docs/specification/overview.md#L230",
+     "covered_by": [],
+     "exempt_reason": "Binds extension-schema AUTHORS: a composed type name is a property of the schema document a capability authority publishes, not of any implementation behaviour the suite can elicit, exactly as its sibling author rules DISC-009 and DISC-010 at this pin. Added 2026-12-07 with the row (DECISIONS row 57)."
     },
     {
      "id": "DSC-001",
@@ -4678,12 +4707,12 @@
      "keyword": "MUST",
      "testability": "manual",
      "status": "exempt",
-     "role": "business",
+     "role": "platform",
      "normative_basis": "sentence",
      "requirement": "For MCP transport, platforms MUST include a meta object containing request metadata",
      "source": "ucp:docs/specification/overview.md#L453",
      "covered_by": [],
-     "exempt_reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' (overview.md L453-454) binds the REQUEST AUTHOR on the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; not a row at 2026-01-11.]"
+     "exempt_reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction."
     },
     {
      "id": "NEG-004",
@@ -4927,6 +4956,18 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "NEG-022",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "testable",
+     "status": "gap",
+     "role": "business",
+     "normative_basis": "sentence",
+     "requirement": "Businesses MUST validate capability version compatibility using the protocol version-negotiation logic.",
+     "source": "ucp:docs/specification/overview.md#L1223-L1224",
+     "covered_by": []
     },
     {
      "id": "ORD-001",
@@ -5960,33 +6001,33 @@
   "2026-04-08": {
    "state": "converting",
    "no_further_work": false,
-   "musts": 389,
+   "musts": 395,
    "check": 278,
-   "exempt": 103,
-   "gap": 8,
+   "exempt": 108,
+   "gap": 9,
    "accounted_pct": 98,
    "roles": {
     "summary": {
-     "merchant": 315,
-     "agent": 137,
-     "both": 67,
+     "merchant": 316,
+     "agent": 143,
+     "both": 68,
      "other": 4
     },
     "merchant": {
-     "musts": 315,
+     "musts": 316,
      "check": 278,
      "exempt": 30,
-     "gap": 7,
+     "gap": 8,
      "gap_by_testability": {
-      "manual": 6,
+      "manual": 7,
       "needs-receiver": 1
      }
     },
     "agent": {
-     "musts": 137,
+     "musts": 143,
      "check": 55,
      "exempt": 3,
-     "gap": 79
+     "gap": 85
     },
     "other": {
      "musts": 4,
@@ -6001,15 +6042,15 @@
    },
    "by_transport": {
     "rest": {
-     "musts": 363,
+     "musts": 367,
      "check": 271,
-     "exempt": 84,
-     "gap": 8
+     "exempt": 87,
+     "gap": 9
     },
     "mcp": {
-     "musts": 8,
+     "musts": 10,
      "check": 6,
-     "exempt": 2,
+     "exempt": 4,
      "gap": 0
     },
     "a2a": {
@@ -6035,11 +6076,11 @@
     "prose": {
      "pin": "a25a4a24",
      "mandatory_hits": 495,
-     "covered_by_rows": 257,
+     "covered_by_rows": 263,
      "scope_excluded": 173,
      "waived": {
-      "duplicate": 41,
-      "non-normative": 13,
+      "duplicate": 37,
+      "non-normative": 11,
       "schema-enforced": 1,
       "spec-authoring": 10
      },
@@ -6063,8 +6104,8 @@
      "not_recommended": 0,
      "rows": 67,
      "hit_lines": 154,
-     "hit_lines_under_a_row_quote": 65,
-     "uncovered": 89,
+     "hit_lines_under_a_row_quote": 66,
+     "uncovered": 88,
      "scope": "report-only (decision 8)"
     }
    },
@@ -6093,7 +6134,7 @@
     "algorithm": 0
    },
    "gap_by_testability": {
-    "manual": 7,
+    "manual": 8,
     "needs-receiver": 1
    },
    "areas": [
@@ -6167,10 +6208,10 @@
     {
      "area": "overview",
      "check": 12,
-     "exempt": 5,
-     "gap": 2,
-     "gap_manual": 2,
-     "musts": 19
+     "exempt": 9,
+     "gap": 3,
+     "gap_manual": 3,
+     "musts": 24
     },
     {
      "area": "payment",
@@ -6201,8 +6242,8 @@
     {
      "area": "transports",
      "check": 6,
-     "exempt": 1,
-     "musts": 7
+     "exempt": 2,
+     "musts": 8
     },
     {
      "area": "version-negotiation-and-protocol-errors",
@@ -9830,6 +9871,19 @@
      "reach": []
     },
     {
+     "id": "MCP-015",
+     "area": "transports",
+     "keyword": "MUST NOT",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "For MCP cart operations on existing carts, the `cart` object in the request payload MUST NOT contain an `id` field; the target resource is identified by the top-level `id` parameter.",
+     "source": "ucp:docs/specification/cart-mcp.md#L100-L102",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The prohibition is on what the PLATFORM puts in the MCP request payload (no `id` inside the `cart` object); a business cannot be observed obeying or breaking it."
+    },
+    {
      "id": "NEG-001",
      "area": "version-negotiation-and-protocol-errors",
      "keyword": "MUST",
@@ -10560,6 +10614,19 @@
      "covered_by": []
     },
     {
+     "id": "OVR-032",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas.",
+     "source": "ucp:docs/specification/overview.md#L220-L221",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Client-side schema resolution: fetching and composing base and extension schemas happens inside the platform before any request is made."
+    },
+    {
      "id": "OVR-037",
      "area": "overview",
      "keyword": "MUST",
@@ -10571,6 +10638,32 @@
      "source": "ucp:docs/specification/overview.md#L306-L309",
      "covered_by": [],
      "exempt_reason": "party: platforms AND businesses (overview.md L306-L309 'If `requires` is present, platforms and businesses MUST verify the negotiated protocol version and capability versions satisfy the declared constraints during schema resolution'). observable on the merchant axis: only against a target that declares an extension whose `requires` constraints are NOT satisfied at the negotiated ucp.version, so that the active capability set of the response provably excludes it; no golden or reference target at 2026-04-08 declares such an extension, which is the same gap OVR-011 records for version-incompatible capabilities. why-not-now: rowed 2026-11-19 in place of a false `duplicate` waiver that pointed at OVR-011, a different obligation (2026-08-25 rows OVR-011 and OVR-037 separately). The platform half is the business of the agent lane and is not exempted here."
+    },
+    {
+     "id": "OVR-038",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST resolve schemas following the defined sequence: Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate.",
+     "source": "ucp:docs/specification/overview.md#L330",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The ORDER of the platform's own resolution steps leaves no wire trace. The sequence at this pin has SIX steps (Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate, overview.md L332 to L342); an earlier version of this reason and of the row requirement listed the 01 era five and omitted Version Compatibility, corrected 2026-12-07."
+    },
+    {
+     "id": "OVR-055",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Over MCP transport, Platforms MUST include a `meta` object containing request metadata with each tool call.",
+     "source": "ucp:docs/specification/overview.md#L594-L595",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR over MCP: the platform must put a `meta` object on each tool call. The platform side leaves no business response to grade, so the suite probe satisfies it and the row is exempt for the platform duty. What this exemption does NOT cover, stated because an earlier version of it said no business response carries a trace at all, which is false: the business half IS observable over MCP, because overview.md L696 gives `invalid_profile_url` the MCP code -32001 beside REST 400, and `source/services/shopping/mcp.openrpc.json` marks `meta` required on every tool. That half is rowed as NEG-005, and at this pin only its REST column is graded: both of its checks assert an HTTP 400 (`negotiation.missing_profile_url_400` and `signature.signer_profile_url_malformed_400`), and -32001 appears in no 2026-04-08 check. The ungraded MCP column is recorded in docs/LIMITATIONS.md. Corrected 2026-12-07."
     },
     {
      "id": "OVR-057",
@@ -10632,6 +10725,31 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "OVR-068",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "gap",
+     "role": "both",
+     "normative_basis": "sentence",
+     "requirement": "All UCP communication MUST occur over HTTPS.",
+     "source": "ucp:docs/specification/overview.md#L1678",
+     "covered_by": []
+    },
+    {
+     "id": "OVR-077",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST validate the spec-origin/namespace binding of each capability, and SHOULD reject capabilities whose spec origin does not match the namespace authority.",
+     "source": "ucp:docs/specification/overview.md#L90-L91",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Platform-side validation of the spec-origin binding before fetching. The business-side half, that the URL origin must match the namespace authority, is OVR-003 and is graded."
     },
     {
      "id": "PAY-001",
@@ -12327,15 +12445,15 @@
   "2026-08-25": {
    "state": "converting",
    "no_further_work": false,
-   "musts": 781,
+   "musts": 782,
    "check": 106,
    "exempt": 0,
-   "gap": 675,
+   "gap": 676,
    "accounted_pct": 14,
    "roles": {
     "summary": {
      "merchant": 528,
-     "agent": 305,
+     "agent": 306,
      "both": 71,
      "other": 19
     },
@@ -12352,10 +12470,10 @@
      }
     },
     "agent": {
-     "musts": 305,
+     "musts": 306,
      "check": 0,
      "exempt": 3,
-     "gap": 302
+     "gap": 303
     },
     "other": {
      "musts": 19,
@@ -12374,10 +12492,10 @@
    },
    "by_transport": {
     "rest": {
-     "musts": 523,
+     "musts": 524,
      "check": 83,
      "exempt": 0,
-     "gap": 440
+     "gap": 441
     },
     "mcp": {
      "musts": 19,
@@ -12408,10 +12526,10 @@
     "prose": {
      "pin": "cd78fb38",
      "mandatory_hits": 922,
-     "covered_by_rows": 718,
+     "covered_by_rows": 719,
      "scope_excluded": 79,
      "waived": {
-      "duplicate": 27,
+      "duplicate": 26,
       "non-normative": 4,
       "out-of-scope-transport": 89,
       "schema-enforced": 1,
@@ -12470,7 +12588,7 @@
     "manual": 131,
     "needs-oauth": 15,
     "needs-receiver": 165,
-    "testable": 364
+    "testable": 365
    },
    "areas": [
     {
@@ -12561,11 +12679,11 @@
     },
     {
      "area": "identity-linking",
-     "gap": 80,
+     "gap": 81,
      "gap_manual": 12,
      "gap_needs-oauth": 13,
-     "gap_testable": 55,
-     "musts": 80
+     "gap_testable": 56,
+     "musts": 81
     },
     {
      "area": "location",
@@ -12818,9 +12936,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "An extension can declare Action type keys only within a reverse-domain namespace controlled by its schema authority (the same Namespace Governance rule as capability names)",
-     "source": "ucp:docs/specification/overview/index.md#L721",
+     "source": "ucp:docs/specification/overview/index.md#L721-L723",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -12906,9 +13024,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The common Actions contract defines no generic execution machinery (no URL scheme/origin/delegate policy, no sandbox/permission/presentation model, no timeout/failure/recovery model, no callback/result/state/polling/executor); each concrete Action type must add only the machinery its own processing requires",
-     "source": "ucp:docs/specification/overview/index.md#L801",
+     "source": "ucp:docs/specification/overview/index.md#L802-L805",
      "covered_by": []
     },
     {
@@ -12982,9 +13100,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "The platform derives `authority_prefix` by normalizing the schema URL's hostname (lowercase, strip trailing dot, IDN in A-label/punycode) and reversing its labels",
-     "source": "ucp:docs/specification/overview/index.md#L889",
+     "source": "ucp:docs/specification/overview/index.md#L889-L892",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -12998,9 +13116,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "The authority binding is valid only if the entity `name` equals `authority_prefix` (exact match) or `name` is `authority_prefix` followed by a `.` and further labels (label-aligned prefix match)",
-     "source": "ucp:docs/specification/overview/index.md#L893",
+     "source": "ucp:docs/specification/overview/index.md#L893-L894",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -13014,9 +13132,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The authority check treats a public suffix (e.g. co.uk, or a private-section suffix like github.io) as an ordinary authority; declare entities only under a registrable domain (a public suffix plus one label) that you exclusively control",
-     "source": "ucp:docs/specification/overview/index.md#L940",
+     "source": "ucp:docs/specification/overview/index.md#L946-L947",
      "covered_by": []
     },
     {
@@ -13050,9 +13168,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Authority binding is not a fetch-safety control: fetching the `schema` URL is additionally subject to the protocol's URL fetch-safety requirements guarding the resolved address against SSRF toward special-use/cloud-metadata addresses and DNS rebinding; the hostname check and the resolved-address check are independent and both apply",
-     "source": "ucp:docs/specification/overview/index.md#L963",
+     "source": "ucp:docs/specification/overview/index.md#L963-L964",
      "covered_by": []
     },
     {
@@ -13480,7 +13598,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "All application-level outcomes (incl. not-found) return HTTP 200 with the UCP envelope and optional messages array",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L543-L544",
      "covered_by": []
@@ -13516,7 +13634,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST support cursor-based pagination for Search per the shared pagination contract",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L605-L606",
      "covered_by": []
@@ -13528,7 +13646,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 200 for lookup requests; unknown identifiers result in fewer products returned",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L607",
      "covered_by": []
@@ -13540,7 +13658,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 400 with request_too_large error for requests exceeding batch size limits",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L608",
      "covered_by": []
@@ -13692,7 +13810,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Disclosure warnings (presentation:\"disclosure\") carry notices that platforms must not hide or dismiss",
      "source": "ucp:docs/specification/shopping/catalog/index.md#L348-L349",
      "covered_by": []
@@ -13932,7 +14050,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Create Checkout initiates a new checkout session via POST /checkout-sessions",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L83",
      "covered_by": [
@@ -13948,7 +14066,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Get Checkout retrieves current state via GET /checkout-sessions/{id}",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L84",
      "covered_by": [
@@ -13964,7 +14082,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Update Checkout updates a session via PUT /checkout-sessions/{id}",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L85",
      "covered_by": [
@@ -13980,7 +14098,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Complete Checkout places the order via POST /checkout-sessions/{id}/complete",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L86",
      "covered_by": [
@@ -13996,7 +14114,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Cancel Checkout cancels a session via POST /checkout-sessions/{id}/cancel",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L87",
      "covered_by": [
@@ -14202,7 +14320,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Protocol errors return appropriate HTTP status (401/403/409/429/503) with JSON body containing code and content",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L1342-L1343",
      "covered_by": []
@@ -14214,7 +14332,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Business outcomes (including unavailable merchandise) return HTTP 200 with the UCP envelope and messages array",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L1344",
      "covered_by": []
@@ -14226,7 +14344,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On create with all items unavailable, response carries ucp.status:error with messages and no resource body",
      "source": "ucp:docs/specification/shopping/checkout/index.md#L515-L518",
      "covered_by": []
@@ -14570,9 +14688,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The consent extension is bounded to one level of nesting: purposes have segments; segments do not nest further",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L38",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L38-L39",
      "covered_by": []
     },
     {
@@ -14582,9 +14700,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses are responsible for selecting the initial `granted` value according to their applicable policy before advertising consent options; the advertised value with `source: \"business\"` is the business's authoritative default",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L51",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L51-L52",
      "covered_by": []
     },
     {
@@ -14594,9 +14712,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "`description` and `links` are response-only; the platform does not echo them on confirm. `granted` and `source` are required in both directions",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L146",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L146-L147",
      "covered_by": []
     },
     {
@@ -14666,9 +14784,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "For an advertised segment, the segment's `granted` value overrides the parent purpose's `granted` for that segment (more-specific values win)",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L384",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L384-L385",
      "covered_by": []
     },
     {
@@ -14690,9 +14808,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "This extension defines four well-known purpose identifiers under the `dev.ucp.consent.*` namespace: analytics, marketing, preferences, sale_or_sharing",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L120",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L122-L125",
      "covered_by": []
     },
     {
@@ -14702,9 +14820,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "This extension defines two well-known marketing segment identifiers: `dev.ucp.consent.marketing.email` and `dev.ucp.consent.marketing.sms`",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L132",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L134-L135",
      "covered_by": []
     },
     {
@@ -14990,7 +15108,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Submitting discounts.codes replaces any previously submitted codes (replacement semantics)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L134",
      "covered_by": []
@@ -15002,7 +15120,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Sending an empty array codes:[] removes all discount codes",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L135",
      "covered_by": [
@@ -15018,7 +15136,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount codes are matched case-insensitively by the business",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L136",
      "covered_by": []
@@ -15046,7 +15164,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Rejected codes are communicated via the messages[] array",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L141",
      "covered_by": [
@@ -15063,7 +15181,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts are reflected in totals[] and line_items[].totals[]",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L142",
      "covered_by": []
@@ -15087,7 +15205,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts appear in discounts.applied with automatic:true and no code field",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L189",
      "covered_by": []
@@ -15099,7 +15217,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts cannot be removed by the platform",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L191",
      "covered_by": []
@@ -15159,7 +15277,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "If a discount has allocations pointing to line items it contributes to items_discount; otherwise (no allocations, or shipping/fees allocations) it contributes to discount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L304-L306",
      "covered_by": []
@@ -15171,7 +15289,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invariant: totals[type=items_discount].amount equals sum of line_items[].totals[type=items_discount].amount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L313-L314",
      "covered_by": []
@@ -15183,7 +15301,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts in discounts.applied are positive integers (value of the discount)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L319-L320",
      "covered_by": [
@@ -15199,7 +15317,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount entries in totals[] are negative (strictly < 0); the sign is schema-enforced",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L320-L321",
      "covered_by": [
@@ -15215,7 +15333,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Invariant: sum of allocations[].amount equals applied_discount.amount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L125",
      "covered_by": []
@@ -15325,7 +15443,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When the buyer_consent capability is active, the buyer object within cart and/or checkout carries a consent field (a map of per-purpose consent decisions, not a flat set of booleans)",
      "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L84-L85",
      "covered_by": []
@@ -15689,9 +15807,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "ucp.status is the shape discriminator: 'success' carries the expected payload, 'error' carries error information instead.",
-     "source": "ucp:docs/specification/shopping/checkout/index.md#L491",
+     "source": "ucp:docs/specification/shopping/checkout/index.md#L491-L493",
      "covered_by": []
     },
     {
@@ -15752,7 +15870,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].title is the required primary label that distinguishes the option from its siblings",
      "source": "ucp:docs/specification/shopping/extensions/fulfillment.md#L396",
      "covered_by": []
@@ -15800,7 +15918,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].totals is the required cost breakdown (an array of `total` objects), replacing the old prose name `total` (a nullable scalar)",
      "source": "ucp:docs/specification/shopping/extensions/fulfillment.md#L398",
      "covered_by": []
@@ -15988,7 +16106,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Identity linking uses OAuth 2.0 for authorization (the 'v1 auth mechanism' framing was dropped; direct OAuth 2.0 against the business domain via Discovery is always available, with the Accelerated IdP Flow as an additional OAuth-based fast path).",
      "source": "ucp:docs/specification/common/identity-linking/index.md#L34-L36",
      "covered_by": []
@@ -16942,6 +17060,18 @@
      "covered_by": []
     },
     {
+     "id": "IDL-086",
+     "area": "identity-linking",
+     "keyword": "MUST NOT",
+     "testability": "testable",
+     "status": "gap",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "At the token endpoint, platforms MUST NOT treat `error_description` as machine-readable.",
+     "source": "ucp:docs/specification/common/identity-linking/index.md#L631-L633",
+     "covered_by": []
+    },
+    {
      "id": "LOC-001",
      "area": "location",
      "keyword": "MUST",
@@ -17008,7 +17138,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A Location ID selects only the physical entity; it does not determine the interaction mode, guarantee availability, or bind operational terms \u2014 downstream capabilities authoritatively negotiate and revalidate all terms during transaction processing",
      "source": "ucp:docs/specification/common/location/index.md#L69-L71",
      "covered_by": []
@@ -17032,9 +17162,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The exact `00:00`\u2013`23:59` pair represents the entire local civil date (including DST transitions) as a reserved exception to the closing-boundary rule; every pair with equal `opens` and `closes` is otherwise invalid, including `00:00`\u2013`00:00`",
-     "source": "ucp:docs/specification/common/location/index.md#L115",
+     "source": "ucp:docs/specification/common/location/index.md#L117-L118",
      "covered_by": []
     },
     {
@@ -17044,9 +17174,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Intersecting non-identical exception ranges are invalid, including when one range contains another; timed entries with identical bounds can coexist as split shifts, but a full closure stands alone for its bounds",
-     "source": "ucp:docs/specification/common/location/index.md#L138",
+     "source": "ucp:docs/specification/common/location/index.md#L137-L138",
      "covered_by": []
     },
     {
@@ -17212,9 +17342,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "pseudocode",
      "requirement": "For any candidate Location, every explicit structured constraint is conjunctive: distance AND serves AND every supplied filters.* predicate",
-     "source": "ucp:docs/specification/common/location/search.md#L63",
+     "source": "ucp:docs/specification/common/location/search.md#L64-L66",
      "covered_by": []
     },
     {
@@ -18093,7 +18223,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A resolved-but-unfetchable profile (timeout/non-2xx) maps to profile_unreachable, HTTP 424.",
      "source": "ucp:docs/specification/overview/index.md#L1860",
      "covered_by": []
@@ -18105,7 +18235,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A fetched profile that is not valid JSON or violates schema maps to profile_malformed, HTTP 422.",
      "source": "ucp:docs/specification/overview/index.md#L1861",
      "covered_by": []
@@ -18117,7 +18247,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A request whose platform profile URL is malformed, MISSING, or unresolvable is rejected with invalid_profile_url (REST 400 / MCP -32001)",
      "source": "ucp:docs/specification/overview/index.md#L1859",
      "covered_by": []
@@ -18222,9 +18352,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
-     "source": "ucp:docs/specification/shopping/order/index.md#L125",
+     "source": "ucp:docs/specification/shopping/order/index.md#L125-L126",
      "covered_by": []
     },
     {
@@ -19839,7 +19969,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses MUST validate handler_id before processing (ensure handler is in the advertised set)",
      "source": "ucp:docs/specification/overview/index.md#L2903",
      "covered_by": []
@@ -20921,7 +21051,7 @@
      "role": "business",
      "normative_basis": null,
      "requirement": "`ucp.request_constraints` MUST be used only in authoritative operation responses; it has no effect in discovery profiles or operation requests",
-     "source": "ucp:docs/specification/overview/index.md#L187",
+     "source": "ucp:docs/specification/overview/index.md#L187-L188",
      "covered_by": []
     },
     {
@@ -20931,9 +21061,9 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A submitted request is valid under Request Constraints only if it satisfies the resolved request schema AND every object selected by Request Constraints satisfies the corresponding Constraint Expression; Request Constraints can only narrow the resolved schema, never make an otherwise-rejected request valid",
-     "source": "ucp:docs/specification/overview/index.md#L192",
+     "source": "ucp:docs/specification/overview/index.md#L194-L196",
      "covered_by": []
     },
     {
@@ -20955,9 +21085,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The Constraint Expression grammar does not admit a `ucp` member/key",
-     "source": "ucp:docs/specification/overview/index.md#L220",
+     "source": "ucp:docs/specification/overview/index.md#L220-L221",
      "covered_by": []
     },
     {
@@ -20967,9 +21097,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Within a Constraint Expression, sibling members (`required`, `properties`, `anyOf`) at the same Object Constraint position all apply together; `anyOf` does not narrow, override, or replace its siblings, and each `anyOf` branch is evaluated against the same selected object and cannot itself carry `path`",
-     "source": "ucp:docs/specification/overview/index.md#L234",
+     "source": "ucp:docs/specification/overview/index.md#L234-L236",
      "covered_by": []
     },
     {
@@ -21087,9 +21217,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Each authoritative resource response supplies the Request Constraints set for the next request to that resource; the following authoritative response's set replaces the prior set, and omitting request_constraints clears the set",
-     "source": "ucp:docs/specification/overview/index.md#L338",
+     "source": "ucp:docs/specification/overview/index.md#L338-L341",
      "covered_by": []
     },
     {
@@ -21099,9 +21229,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invalid request_constraints values in a new set MUST NOT fall back to preserving stale values from a prior response, and sets MUST NOT be merged by path across responses",
-     "source": "ucp:docs/specification/overview/index.md#L341",
+     "source": "ucp:docs/specification/overview/index.md#L341-L342",
      "covered_by": []
     },
     {
@@ -21113,7 +21243,7 @@
      "role": "business",
      "normative_basis": null,
      "requirement": "A response containing an authoritative resource MUST supply its Request Constraints set even when it reports an application error; a response without an authoritative resource supplies no set",
-     "source": "ucp:docs/specification/overview/index.md#L348",
+     "source": "ucp:docs/specification/overview/index.md#L348-L350",
      "covered_by": []
     },
     {
@@ -21123,9 +21253,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Request Constraints add no new outcome or error code; passing schema + Request Constraints validation establishes only schema validity, and the containing operation's existing outcome/error contract (including messages) continues to govern submitted-request and runtime outcomes",
-     "source": "ucp:docs/specification/overview/index.md#L362",
+     "source": "ucp:docs/specification/overview/index.md#L362-L363",
      "covered_by": []
     },
     {
@@ -21135,7 +21265,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On a duplicate Idempotency-Key request whose payload does NOT match the original, the business MUST reject with 409 Conflict (REST) / -32000 (MCP) and MUST NOT execute the request",
      "source": "ucp:docs/specification/signatures.md#L834",
      "covered_by": [
@@ -21363,7 +21493,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The algorithm is derived from the key's kty/crv fields in the JWK; alg is NOT included in Signature-Input parameters.",
      "source": "ucp:docs/specification/signatures.md#L124-L125",
      "covered_by": []
@@ -21391,7 +21521,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Public keys are published in the signer's UCP profile; the publishing contract and the verifier's key-list lookup rule (which key list to read per resolution mechanism) are specified in Profile Structure and Key Discovery (overview/index.md), rather than a single self-contained signing_keys[] statement.",
      "source": "ucp:docs/specification/signatures.md#L213-L217",
      "covered_by": [
@@ -21443,7 +21573,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Content-Digest header is required when a request/response has a body.",
      "source": "ucp:docs/specification/signatures.md#L404,L407",
      "covered_by": []
@@ -21455,7 +21585,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Signature-Input and Signature headers are required on requests and responses.",
      "source": "ucp:docs/specification/signatures.md#L402-L403",
      "covered_by": []
@@ -21467,7 +21597,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include @method, @authority, and @path (all Required).",
      "source": "ucp:docs/specification/signatures.md#L430-L432",
      "covered_by": []
@@ -21479,7 +21609,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include content-digest and content-type when the request has a body.",
      "source": "ucp:docs/specification/signatures.md#L437-L438,L448",
      "covered_by": []
@@ -21491,7 +21621,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "idempotency-key MUST be a signed component for POST, PUT, DELETE, PATCH requests.",
      "source": "ucp:docs/specification/signatures.md#L436,L446",
      "covered_by": []
@@ -21503,7 +21633,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "@query MUST be a signed component if the request has query parameters.",
      "source": "ucp:docs/specification/signatures.md#L433,L440",
      "covered_by": []
@@ -21515,7 +21645,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "ucp-agent MUST be a signed component if the UCP-Agent header is present.",
      "source": "ucp:docs/specification/signatures.md#L434,L442",
      "covered_by": []
@@ -21539,7 +21669,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components use @status instead of @method (Required).",
      "source": "ucp:docs/specification/signatures.md#L539,L545",
      "covered_by": []
@@ -21551,7 +21681,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components MUST include content-digest and content-type if the response has a body.",
      "source": "ucp:docs/specification/signatures.md#L546-L547,L549",
      "covered_by": []
@@ -21563,7 +21693,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Idempotency-Key must have minimum 128 bits of entropy (e.g., UUID v4, 22+ char alphanumeric).",
      "source": "ucp:docs/specification/signatures.md#L830",
      "covered_by": []
@@ -21575,7 +21705,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Server storage of idempotency keys must be a minimum of 24 hours, recommended 48 hours.",
      "source": "ucp:docs/specification/signatures.md#L832",
      "covered_by": []
@@ -21587,7 +21717,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On idempotency storage failure, fail closed (reject request with 503).",
      "source": "ucp:docs/specification/signatures.md#L835",
      "covered_by": []
@@ -21599,7 +21729,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On duplicate idempotency key with a matching payload, return the cached response and do not re-execute.",
      "source": "ucp:docs/specification/signatures.md#L833",
      "covered_by": []
@@ -21623,7 +21753,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_missing maps to HTTP 401 (required signature header/field not present).",
      "source": "ucp:docs/specification/signatures.md#L922",
      "covered_by": []
@@ -21635,7 +21765,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_invalid maps to HTTP 401 (signature verification failed).",
      "source": "ucp:docs/specification/signatures.md#L923",
      "covered_by": []
@@ -21647,7 +21777,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "key_not_found maps to HTTP 401 (key ID not found in signer's published key set).",
      "source": "ucp:docs/specification/signatures.md#L924",
      "covered_by": []
@@ -21659,7 +21789,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "digest_mismatch maps to HTTP 400 (body digest doesn't match Content-Digest header).",
      "source": "ucp:docs/specification/signatures.md#L925",
      "covered_by": []
@@ -21671,7 +21801,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "algorithm_unsupported maps to HTTP 400 (signature algorithm not supported).",
      "source": "ucp:docs/specification/signatures.md#L926",
      "covered_by": []
@@ -21971,7 +22101,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A zero available balance on an open-amount instrument is a valid $0 contribution, not a failure",
      "source": "ucp:docs/specification/payment/extensions/split-payments.md#L158",
      "covered_by": []
@@ -22223,9 +22353,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A later Checkout response based on server-side provider state remains authoritative regardless of any 3DS surface notification",
-     "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230",
+     "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230-L231",
      "covered_by": []
     },
     {

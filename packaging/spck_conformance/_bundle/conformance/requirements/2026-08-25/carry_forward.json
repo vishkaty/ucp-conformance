@@ -1456,6 +1456,12 @@
    "disposition": "carried"
   },
   {
+   "id": "OVR-077",
+   "disposition": "reworded",
+   "to_id": "CAP-009",
+   "what": "same platform duty, materially different prose and a stronger keyword: `Platform MUST validate this binding and SHOULD reject capabilities where the spec origin does not match the namespace authority` becomes `the platform MUST NOT fetch it and MUST reject the entity`, and the home moves from the Capability Declaration section of overview.md to the Authority Binding section of capability-namespace-authority. Recorded 2026-12-07 when the 2026-04-08 row was renamed off OVR-056, which at 2026-08-25 is the separate Negotiation Protocol list item."
+  },
+  {
    "id": "PAY-001",
    "disposition": "carried"
   },

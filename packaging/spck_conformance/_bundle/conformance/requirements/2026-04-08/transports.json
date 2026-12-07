@@ -155,6 +155,32 @@
       "role": "business",
       "role_provenance": "review:role-adjudication-2026-09-11",
       "normative_basis": "sentence"
+    },
+    {
+      "id": "MCP-015",
+      "keyword": "MUST NOT",
+      "requirement": "For MCP cart operations on existing carts, the `cart` object in the request payload MUST NOT contain an `id` field; the target resource is identified by the top-level `id` parameter.",
+      "quote": "* **Requests:** For operations on existing carts (`get`, `update`, `cancel`),\n    a top-level `id` parameter identifies the target resource. The `cart`\n    object in the request payload **MUST NOT** contain an `id` field.",
+      "source": "ucp:docs/specification/cart-mcp.md#L100-L102",
+      "testability": "manual",
+      "transport": [
+        "mcp"
+      ],
+      "schema_enforced": false,
+      "official_oracle": false,
+      "browser_capable": false,
+      "versions": [
+        "2026-04-08"
+      ],
+      "notes": "Backported id-preserving from 2026-08-25 MCP-015 (D2-15 mechanism) under the waiver re-review of 2026-12-06: the 2026-04-08 waiver discharged this clause against MCP-002, which binds the `checkout` object, and a platform can satisfy one and break the other. Replaces register_completeness_waivers.json waivers[17]. Quote WIDENED on 2026-12-07 from L101 to L102 to the whole Requests bullet at L100 to L102, and the drift note dropped. The narrower quote carried only the prohibition sentence while the requirement asserted `on existing carts` and the top-level `id` parameter from the sentence above it, so the requirement claimed more than its quote supported. At the full bullet the quote is normalised identical to the 2026-08-25 row, so this is a clean id-preserving backport and needs no note.",
+      "_completeness_batch": "completeness-2026-12-07-waiver-review",
+      "normative_basis": "sentence",
+      "role": "platform",
+      "role_provenance": "backported",
+      "lineage": {
+        "disposition": "backported",
+        "from": "2026-08-25"
+      }
     }
   ],
   "notes": ""

@@ -5064,6 +5064,80 @@
    "batch": "role-adjudication-correction-2026-12-06",
    "reason": "integrated two-actor contract, widened from platform to both: the row registers two keywords of one contract, the Platform MUST NOT start a new Update Checkout during complete_in_progress AND the Business MUST leave the Checkout unchanged and return it with a recoverable error if it receives one anyway. The business half is response-side and server-observable, so with role platform it sat outside the merchant denominator (matrix.py counts business, both and handler) and the coverage_gate lane rule forbade a merchant check from citing it, which is how a testable duty had no lane. Same shape and same treatment as CAT-043 at this pin, an integrated Business rounding duty plus Platform non-recompute prohibition registered as both",
    "requirement": "During complete_in_progress, the Platform MUST NOT start a new Update Checkout operation; if the Business receives one anyway, it MUST leave the Checkout unchanged and return the current Checkout with a recoverable error Message"
+  },
+  {
+   "version": "2026-04-08",
+   "id": "MCP-015",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: the clause binds the caller that composes the MCP request payload, as the 2026-08-25 MCP-015 it is backported from does (role platform there, transport mcp)",
+   "requirement": "For MCP cart operations on existing carts, the `cart` object in the request payload MUST NOT contain an `id` field; the target resource is identified by the top-level `id` parameter."
+  },
+  {
+   "version": "2026-04-08",
+   "id": "OVR-077",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: 'Platform MUST validate this binding', a client-side validation duty, matching DISC-004 and NEG-007 at the two 01 pins and CAP-009 and OVR-056 at 2026-08-25, all role platform",
+   "requirement": "Platforms MUST validate the spec-origin/namespace binding of each capability before use."
+  },
+  {
+   "version": "2026-04-08",
+   "id": "OVR-032",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: 'Platforms MUST resolve schemas client-side', matching DISC-011 at both 01 pins and OVR-032 at 2026-08-25, all role platform",
+   "requirement": "Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas."
+  },
+  {
+   "version": "2026-04-08",
+   "id": "OVR-038",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: 'Platforms MUST resolve schemas following this sequence', matching OVR-038 at 2026-08-25, role platform",
+   "requirement": "Platforms MUST resolve schemas following the defined sequence (Discovery, Negotiation, Schema Fetch, Compose, Validate)."
+  },
+  {
+   "version": "2026-04-08",
+   "id": "OVR-055",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: the MCP meta object is sent BY the platform with each tool call, matching OVR-055 at 2026-08-25, role platform transport mcp",
+   "requirement": "Over MCP transport, Platforms MUST include a `meta` object containing request metadata with each tool call."
+  },
+  {
+   "version": "2026-04-08",
+   "id": "OVR-068",
+   "role": "both",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "both: 'All UCP communication MUST occur over HTTPS' binds both parties on every transport, matching NEG-018 and SEC-004 at the two 01 pins and OVR-068 at 2026-08-25, all role both",
+   "requirement": "All UCP communication MUST occur over HTTPS."
+  },
+  {
+   "version": "2026-01-23",
+   "id": "DISC-015",
+   "role": "spec-author",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "spec-author: an authoring convention on a composed extension schema document, matching its sibling author rules DISC-009 and DISC-010 at this same pin, both role spec-author and both noted as not protocol-observable",
+   "requirement": "Composed type names in an extension schema MUST use the pattern {capability-name}.{TypeName}."
+  },
+  {
+   "version": "2026-08-25",
+   "id": "IDL-086",
+   "role": "platform",
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "reason": "platform: the MUST NOT half binds the platform reading the error body, matching IDL-051 at this pin, role platform",
+   "requirement": "At the token endpoint, platforms MUST NOT treat `error_description` as machine-readable."
+  },
+  {
+   "version": "2026-01-23",
+   "id": "NEG-003",
+   "role": "platform",
+   "batch": "role-adjudication-correction-2026-12-07",
+   "reason": "platform: the quoted sentence begins `**MCP Transport:** Platforms **MUST** include a `meta` object containing request metadata`, so the subject is the platform, and the exemption on this id says the same thing in saying it binds the request author. CORRECTION of a prior role `business` with provenance `not-agent-bound`, which was never a ruling on this sentence: it was seeded by assign_roles rule 2 from agent_denominator_audit.json, whose NEG-003 line reads `overview.md#L697 profile_unreachable -> 424, a server-emitted error response`. That is the 2026-04-08 NEG-003; at dcf7eac7 L697 is `\"allowed_payment_methods\": [` inside an example. The override was keyed by id with no version, so a 2026-04-08 reading was applied to a 2026-01-23 row. The 2026-01-11 twin is already platform and does not change. Transport also corrected from `rest` to `mcp`, which the quote names and which the 2026-01-11 twin already carried.",
+   "requirement": "Over MCP transport, Platforms MUST include a `meta` object containing request metadata.",
+   "prior_role": "business",
+   "prior_role_provenance": "not-agent-bound"
   }
  ],
  "corrections": [
@@ -5111,6 +5185,51 @@
    "ids": [
     "2026-08-25 CHK-067"
    ]
+  },
+  {
+   "batch": "role-adjudication-waiver-review-2026-12-07",
+   "supersedes": "no prior batch: these eight rows are new on 2026-12-07",
+   "date": "2026-12-07",
+   "reviewer": "roles assigned in session for the eight rows added by the waiver re-review of 2026-12-06, each copied from the row that states the SAME obligation at a pin that already carries it, and each named in the reason; the heuristic queued all eight rather than guessing, which is the mechanism working",
+   "authority": "DECISIONS row 51 (the waiver re-review) and row 57 (these rows). FIVE are id-preserving backports whose role is read off the row they are backported from (MCP-015, OVR-032, OVR-038, OVR-055, OVR-068); the sixth 2026-04-08 row, filed as OVR-056 and renamed OVR-077 on 2026-12-07, is NOT a backport, and its role is read off DISC-004 at the two 01 pins, which quote the same sentence byte for byte; DISC-015 takes the role its two sibling author rules carry at the same pin; IDL-086 takes the role of the general rule it applies",
+   "sample": {
+    "of": 8,
+    "reviewed": 8,
+    "fraction": "100%",
+    "method": "each clause read at its own pin, and the role of the corresponding row at the pin that already carries the obligation read from the register"
+   },
+   "direction": "Seven platform or both, one spec-author. Six of the seven agent-lane rows are at 2026-04-08, where they enter the agent denominator, which is regenerated deliberately in the same change; the merchant lane gains OVR-068 (role both) at 2026-04-08 only.",
+   "scope_note": "The eight rows added on 2026-12-07 to replace waivers that did not survive review. No existing row changes role.",
+   "not_covered": "The twins named in each row's notes (waivers[56], [63], [104] and the 2026-08-25 MCP twin of CHK-067) are NOT addressed here.",
+   "ids": [
+    "2026-04-08 MCP-015",
+    "2026-04-08 OVR-077",
+    "2026-04-08 OVR-032",
+    "2026-04-08 OVR-038",
+    "2026-04-08 OVR-055",
+    "2026-04-08 OVR-068",
+    "2026-01-23 DISC-015",
+    "2026-08-25 IDL-086"
+   ]
+  },
+  {
+   "batch": "role-adjudication-correction-2026-12-07",
+   "supersedes": "no review batch: NEG-003 at 2026-01-23 carried role `business` with provenance `not-agent-bound`, which was never a ruling on the 2026-01-23 sentence. assign_roles rule 2 seeded it from agent_denominator_audit.json, whose NEG-003 line reads `overview.md#L697 profile_unreachable -> 424, a server-emitted error response`. That is the 2026-04-08 NEG-003; at dcf7eac7, L697 is inside a JSON example. The override was keyed by id with no version",
+   "date": "2026-12-07",
+   "reviewer": "Independent adversarial review of the ten new register rows (delegated 2026-12-07, no edit authority), which traced the seed; re-verified in session by reading the quote at dcf7eac7, regenerating the agent denominator lock and comparing the published role summary before and after",
+   "authority": "Owner delegated the call to that review on 2026-12-07. DECISIONS row 61. The quoted sentence begins `MCP Transport: Platforms MUST include a `meta` object containing request metadata`, so the subject is the platform, and the client-bound exemption on the id says the same",
+   "sample": {
+    "of": 1,
+    "reviewed": 1,
+    "fraction": "100%",
+    "method": "the clause read at its own pin, the seed line traced to the file that produced it, and the consequence regenerated rather than predicted: 2026-01-23 merchant 160 to 159, agent 55 to 56, lock 55 to 56, top level 190/129/40/21 unchanged, PIN_0123 unchanged because the row is manual"
+   },
+   "ids": [
+    "2026-01-23 NEG-003"
+   ],
+   "direction": "One platform. The row leaves the merchant lane and enters the agent lane at 2026-01-23.",
+   "scope_note": "Transport on the same row is also corrected from `rest` to `mcp`, which the quote names and which the 2026-01-11 twin already carried. The 2026-01-11 row itself does not change: it is already platform with valid provenance.",
+   "not_covered": "Thirteen further rows carry role `business` from the same id-keyed seed (NEG-001, NEG-002, NEG-004, ORD-018, ORD-019, PAY-038, MCP-001 at 2026-01-23 and all but PAY-038 at 2026-01-11). They are NOT addressed here and need their own batch and sample; recorded as an open row in docs/LIMITATIONS.md."
   }
  ]
 }

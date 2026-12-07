@@ -342,15 +342,15 @@
         "2026-01-23"
       ],
       "transport": [
-        "rest"
+        "mcp"
       ],
       "testability": "manual",
       "official_oracle": false,
       "browser_capable": true,
       "schema_enforced": false,
       "notes": "MCP-only transport mechanism; the REST conformance suite does not exercise it.",
-      "role": "business",
-      "role_provenance": "not-agent-bound",
+      "role": "platform",
+      "role_provenance": "review:role-adjudication-correction-2026-12-07",
       "normative_basis": "sentence"
     },
     {
@@ -728,6 +728,50 @@
       "role": "business",
       "role_provenance": "review:role-adjudication-2026-09-11",
       "normative_basis": "sentence"
+    },
+    {
+      "id": "DISC-015",
+      "keyword": "MUST",
+      "requirement": "Composed type names in an extension schema MUST use the pattern {capability-name}.{TypeName}.",
+      "quote": "Composed type names **MUST** use the pattern: `{capability-name}.{TypeName}`",
+      "source": "ucp:docs/specification/overview.md#L230",
+      "testability": "manual",
+      "transport": [
+        "rest"
+      ],
+      "schema_enforced": false,
+      "official_oracle": false,
+      "browser_capable": false,
+      "versions": [
+        "2026-01-23"
+      ],
+      "notes": "New row under the waiver re-review of 2026-12-06: the only statement of this authoring duty at this pin, while its sibling author rules at L198 and L199 ARE rows (DISC-009 and DISC-010, role spec-author, not protocol-observable). The waiver called it no requirement at all. Replaces waivers[49]; the 2026-01-11 twin (waivers[56]) carries the same defect and falls due later.",
+      "_completeness_batch": "completeness-2026-12-07-waiver-review",
+      "normative_basis": "sentence",
+      "role": "spec-author",
+      "role_provenance": "review:role-adjudication-waiver-review-2026-12-07"
+    },
+    {
+      "id": "NEG-022",
+      "keyword": "MUST",
+      "requirement": "Businesses MUST validate capability version compatibility using the protocol version-negotiation logic.",
+      "quote": "- Businesses **MUST** validate capability version compatibility using the same\n    logic as what's described above.",
+      "source": "ucp:docs/specification/overview.md#L1223-L1224",
+      "testability": "testable",
+      "transport": [
+        "rest"
+      ],
+      "schema_enforced": false,
+      "official_oracle": false,
+      "browser_capable": false,
+      "versions": [
+        "2026-01-23"
+      ],
+      "notes": "New row under the waiver re-review of 2026-12-06: per-CAPABILITY version compatibility, which the waiver discharged against NEG-014, the PROTOCOL version. A business that validates the protocol version and ignores capability versions passes every negotiation row and breaks this clause. Replaces waivers[55]; the 2026-01-11 twin (waivers[63]) carries the same defect.",
+      "_completeness_batch": "completeness-2026-12-07-waiver-review",
+      "normative_basis": "sentence",
+      "role": "business",
+      "role_provenance": "subject"
     }
   ],
   "notes": [

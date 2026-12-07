@@ -193,7 +193,9 @@
         "disposition": "carried"
       },
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "table",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Context at this pin: the quote is the `title` row (L396) of the table under `### Human-Readable Fields` (L392), inside `## Rendering` (L385). I checked that the reorganisation did not drop the column the class turns on: the header row at L394 reads `| Location | Field | Required | Purpose |`, the delimiter row is L395, the third column is still headed Required and the cell in this row still reads `Yes`. Table holds: a `Yes` cell in a column headed Required, the class exactly. Bullet is ruled out: a table row, and the table has no lead in sentence. Definition and inferred are not needed once the table class holds. Supporting text, with one move worth recording: the presence half is no longer where the earlier justification found it. `source/schemas/shopping/types/fulfillment_option.json` now requires only `totals` (L13) and composes `fulfillment_option_base.json` (L9), and the `title` requirement sits at `source/schemas/shopping/types/fulfillment_option_base.json` L7, `\"required\": [\"id\", \"title\"]` (was `fulfillment_option.json` L8, `[\"id\", \"title\", \"totals\"]`). The adequacy half is the keyworded item at L405, `* **MUST** distinguish this option from its siblings` (was L177), which is FUL-010, `sentence`. Requirement text matches the row. No check grades the row at this pin; the one check citing the id (`fulfillment.option_title_required`, `conformance/checks/schema_check_01_11_01_23.py:210`) belongs to the 2026-01 schema module. No flag."
     },
     {
       "id": "FUL-010",
@@ -380,7 +382,9 @@
         "disposition": "renamed"
       },
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "table",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Row L398 of the table under `### Human-Readable Fields` (L392) in `## Rendering` (L385) of `# Fulfillment Extension` (L17). The header row L394, read and not assumed, has the columns Location, Field, Required and Purpose, with a delimiter row at L395, outside any fence. The cell of this row in the column headed Required reads `Yes`. `table` holds on the class wording exactly, a `Yes` cell in a column headed Required. `sentence`, `schema` and `pseudocode` are ruled out: the cell word Yes and the header word Required are not all caps keywords, the source is under `docs/`, the line is not fenced; no queue defect. `bullet` is ruled out: a table row, not a list item. `definition` and `inferred` are not needed once the cell qualifies. For the record, the schema agrees at this pin: `source/schemas/shopping/types/fulfillment_option.json` L13 (`\"required\": [\"totals\"],`) and L33 to L40 (an array of `total.json`), so the divergence the three earlier rulings recorded, prose `total` against schema `totals`, is gone. FLAG REQUIREMENT: minor. The clause \"replacing the old prose name `total` (a nullable scalar)\" is lineage commentary; the quote at this pin says nothing about a predecessor. It belongs in the notes, where it already is."
     },
     {
       "id": "FUL-018",
