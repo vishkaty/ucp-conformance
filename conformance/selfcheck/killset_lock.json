@@ -2944,7 +2944,7 @@
    "n_kills_floor": 1
   },
   "struct_check_08_25:capability.authority_prefix_derivation": {
-   "hash": "16cb3e00657d0c41c77d99f7e6aa544d55b2c6105afd5f753e070c9a3fcf05e7",
+   "hash": "788d344e32a2d31dee7008fbf215443c8e0b4b48359231a403cf069916d466b2",
    "kind": "struct",
    "n_kills": 1,
    "n_kills_floor": 1
@@ -3304,7 +3304,7 @@
    "n_kills_floor": 2
   }
  },
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "pins": {
   "ap2_reference": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
   "reference_sample_server": "52319dffc1e4c521debc68fcc841e48c7a8bf80d",

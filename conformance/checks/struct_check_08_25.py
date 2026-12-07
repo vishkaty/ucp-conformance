@@ -159,6 +159,19 @@ def derive_authority_prefix(schema_url):
     if _is_ip_literal(host):
         return None, "host is an IP literal"
     host = host.lower().rstrip(".")
+    # Step 3 also requires internationalized domains in A-label (punycode) form
+    # ("normalize it (lowercase; strip a trailing `.`; internationalized domains in
+    # A-label / punycode form)", overview/index.md L889-L890). Without this a Unicode
+    # host derives a Unicode prefix, which then never matches the A-label capability
+    # name the spec pairs it with, so the binding check REJECTS a conformant business.
+    # It was latent only because no fixture carried an internationalized host. A host
+    # that will not encode is left as it is: it fails the comparison anyway, and
+    # raising here would turn a malformed URL into a crash.
+    if any(ord(ch) > 127 for ch in host):
+        try:
+            host = host.encode("idna").decode("ascii")
+        except (UnicodeError, UnicodeDecodeError):
+            pass
     labels = [lbl for lbl in host.split(".") if lbl]
     if len(labels) < 2:
         return None, "host is a single label"
@@ -262,7 +275,8 @@ CAP_CHECKS = [
           lambda url, want: derive_authority_prefix(url)[0] == want,
           [("https://ucp.dev/x.json", "dev.ucp"),
            ("https://shopping.ucp.dev/x.json", "dev.ucp.shopping"),
-           ("https://UCP.DEV./x.json", "dev.ucp")],      # normalize: lowercase + strip trailing dot
+           ("https://UCP.DEV./x.json", "dev.ucp"),       # normalize: lowercase + strip trailing dot
+           ("https://b\u00fccher.example/x.json", "example.xn--bcher-kva")],  # and A-label form
           [("https://ucp.dev/x.json", "ucp.dev")]),       # NOT reversed — must fail equality
     Check("capability.name_binds_exact_or_label_aligned_prefix", ["CAP-007"],
           _cap_authority_accepts,
