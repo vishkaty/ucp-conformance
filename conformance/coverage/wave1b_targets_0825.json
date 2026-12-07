@@ -1,9 +1,9 @@
 {
- "_about": "Wave 1b target list (D1-16a, PLAN-v3 §2.3): error envelope (ERR-*), discovery (DISC-001/003/005), NEG-001 and the idempotency trio (CHK-048/078/079) at 2026-08-25, graded on golden-0825 by merchant-0825. Same gate semantics as wave1_targets_0825.json.",
+ "_about": "Wave 1b target list (D1-16a, PLAN-v3 §2.3): error envelope (ERR-*), discovery (DISC-001/003/005), NEG-001 and the idempotency trio (CHK-048/078/079) at 2026-08-25, graded on golden-0825 by merchant-0825. Same gate semantics as wave1_targets_0825.json. RE-REVIEWED 2026-12-06: 14 of 19 ids are CHECK at 2026-08-25 and each of the five blocked entries was re-measured against the tree rather than carried forward. ERR-025 and ERR-026: golden-0825 still emits no info message on any route (enums.INFO is defined at server/enums.py L46 and appears nowhere as a message severity, 0 hits outside logging calls and one test), so the block stands on D3-28. DISC-001: the golden-0825 server configures no TLS (no ssl_keyfile, ssl_certfile or https in server/server.py), so a TLS probe still cannot run against it. CHK-078: the row still carries role platform with provenance agent-lock at this pin, so the coverage lane rule still forbids a merchant check on it. CHK-079: the row is still not CHECK and its conversion still waits on the W2 row of D1-16b, which DECISIONS row 48 records as PARKED, so this is a parked dependency and not a stale waiver. The spec_pin is unmoved at cd78fb38. Re-clocked from 2026-12-06 to 2027-03-06, the full pin-only horizon.",
  "wave": "1b",
  "version": "2026-08-25",
  "spec_pin": "cd78fb38",
- "review_by": "2026-12-06",
+ "review_by": "2027-03-06",
  "clock_tier": "pin-only",
  "ids": [
   "ERR-001",
