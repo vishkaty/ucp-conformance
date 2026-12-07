@@ -6,7 +6,7 @@
    "id": "IDL-001",
    "requirement": "Identity linking uses OAuth 2.0 as the v1 auth mechanism.",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/identity-linking.md#L34-L35",
+   "source": "ucp:docs/specification/identity-linking.md#L34-L36",
    "quote": "**This specification uses\n[OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749){ target=\"_blank\" }**\nas the v1 auth mechanism.",
    "versions": [
     "2026-04-08"
@@ -20,7 +20,9 @@
    "schema_enforced": false,
    "notes": "Capability dev.ucp.common.identity_linking. Identity-linking existed in 2026-01-23 but 04-08 reworked it to capability-driven scopes / RFC 8414 discovery. Converted from needs-oauth 2026-07-03: the OAuth harness (checks/oauth_harness.py) drives the authorization-code+PKCE flow as the platform; graded in merchant_checks_04_08_oauth.py.",
    "role": "both",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the first sentence of the paragraph at L34 to L40 in the section ``## Overview``, in bold from L34 to the end of L35 and finishing on L36, which reads ``as the v1 auth mechanism. The schema is designed for incremental extension:``. No keyword in the paragraph. NOT `bullet`: not a list item. NOT `table`: prose; the Participants table below it has no Required column. NOT `definition`: it names the mechanism but is not the only place that is stated; two keyworded bullets state it as an obligation. `inferred`: the obligation follows from nearby keyword bearing rules. For businesses, L159 to L160 under ``### For Businesses``: ``* **MUST** implement OAuth 2.0``. For platforms, L132 to L134 under ``### For Platforms``: ``* **MUST** implement the OAuth 2.0 Authorization Code flow``. A party that links identity by any other mechanism breaks one of those two. FLAG, overlap: both rules are already rows with basis sentence, IDL-015 (L159 to L160) and IDL-010 (L132 to L134), so this row restates them for role both and adds no conduct of its own. Prior art for the pattern: SIG-001 at 2026-08-25, a mechanism statement with no keyword, was ruled `inferred` from the operative MUSTs of its section. No 2026-01-11 twin."
   },
   {
    "id": "IDL-002",

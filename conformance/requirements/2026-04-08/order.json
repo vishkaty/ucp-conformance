@@ -132,7 +132,7 @@
       "id": "ORD-007",
       "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/order.md#L107",
+      "source": "ucp:docs/specification/order.md#L107-L108",
       "quote": "Quantities and amounts are signed\u2014negative for reductions (returns, refunds),\n  positive for additions (exchanges)",
       "versions": [
         "2026-04-08"
@@ -146,7 +146,9 @@
       "schema_enforced": false,
       "notes": "Sign-convention is prose; adjustment.json totals[] are signed_amount-capable but schema does not bind sign to type. Oracle: order_test.py test_order_adjustments asserts adjustment type=='refund' and amount==500 (suite spec-2026-01-23, version skew).",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the fourth item (L107 to L108) of the six item list under ``### Adjustments``, whose lead in at L99 to L100 reads ``**Adjustments** are post-order events that exist independently of`` and then ``fulfillment:``. The lead in carries no keyword and neither does any item of the list. NOT `bullet`: no mandatory keyword in the lead in. NOT `table`: a list item. NOT `definition`: the sign convention is stated in the schema too, so this is not the only place. `inferred`: the obligation follows from schema clauses plus the indicative item. source/schemas/shopping/types/adjustment.json L46 to L49 types the line item `quantity` as an integer with no lower bound and describes it at L48, ``\"description\": \"Signed quantity affected by this adjustment. Negative values represent reductions (e.g. returns); positive values represent additions (e.g. exchanges).\"``; L54 to L60 types `totals` as an array of total.json entries, whose amount is a signed integer, and describes it at L59, ``\"description\": \"Adjustment totals breakdown. Signed values - negative for money returned to buyer (refunds, credits), positive for additional charges (exchanges).\"`` Caveat: the validating part only permits a sign; the binding of sign to direction is in the description strings and in this item. The example at L258 to L260 shows both negative for a refund (``\"line_items\": [{ \"id\": \"li_shoes\", \"quantity\": -1 }],``). FLAG, overlap: the totals half is already rowed as ORD-009, anchored to adjustment.json L59 with basis schema, so this row overlaps it and adds the quantity half. The row note records an official test at an earlier suite version that asserts a positive refund amount; that is a version skew question for the oracle and not a basis question. No 2026-01-11 twin."
     },
     {
       "id": "ORD-008",

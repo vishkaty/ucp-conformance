@@ -61,7 +61,9 @@
       "schema_enforced": false,
       "notes": "Behavioral; schema description also states 'Replaces previously submitted codes' (discount.json#L91). MUST inferred from definitional statement",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 1 of the three item list under the bold label `**Request behavior:**` (L131), inside `## Operations` (L126). The lead in carries no keyword, the paragraph above it at L128 to L129 carries none, and none of the three items (L133 to L135) carries one. Bullet does not hold: there is no keyword in the lead in, and here there is none in the siblings either. Table is ruled out: no table is involved. Definition is ruled out on the only place test: the schema repeats the statement, `source/schemas/shopping/discount.json` L91, `\"description\": \"Discount codes to apply. Case-insensitive. Replaces previously submitted codes. Send empty array to clear.\"`. Inferred holds, from a keyword bearing rule plus this indicative item. L128 to L129 route the codes through the ordinary operations (`Discount codes are submitted via standard cart or checkout create/update operations. The same semantics apply to both resources.`), and the update operations are full replacements by keyword: `checkout.md` L585 to L588 (`The platform is **REQUIRED** to send the entire checkout resource`, and the resource sent `will replace the existing checkout session state on the business side`) and `cart.md` L176 to L178 (`The platform **MUST** send the entire cart resource.`). A codes array submitted in an update therefore replaces the earlier one as part of the resource it belongs to. The schema description at L91 says the same, with the caution that a description is an annotation and validates nothing. The same sentence was ruled inferred at 2026-01-11 and 2026-01-23 (DSC-001 there; ids are not stable across versions), citing the schema description alone; this agrees on class and adds the keyword rule. DSC-003, DSC-004 and DSC-005 are the three items of one list under one lead in and are ruled the same class; the strength of the inference differs, and DSC-005 is the weakest."
     },
     {
       "id": "DSC-004",
@@ -81,7 +83,9 @@
       "schema_enforced": false,
       "notes": "Behavioral; schema description restates 'Send empty array to clear' (discount.json#L91)",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 2 of the three item list under the bold label `**Request behavior:**` (L131), inside `## Operations` (L126). The lead in carries no keyword, the paragraph above it at L128 to L129 carries none, and none of the three items (L133 to L135) carries one. Bullet does not hold: there is no keyword in the lead in, and here there is none in the siblings either. Table is ruled out: no table is involved. Definition is ruled out on the only place test: the schema description at `source/schemas/shopping/discount.json` L91 ends with the same statement, `Send empty array to clear.` Inferred holds, by the same route as DSC-003: the codes travel in a full replacement update (`checkout.md` L585 to L588, REQUIRED; `cart.md` L176 to L178, MUST; both quoted under DSC-003), so an empty array replaces whatever codes were there with none. The schema admits the empty array: `discount.json` L86 to L90 type `codes` as an array of strings with no minItems. The item is phrased as an instruction to the sender (Send empty array), while the register row places the obligation on the business, which has to treat the empty array as a removal; that step is the inference. The same sentence was ruled inferred at 2026-01-11 and 2026-01-23 (DSC-002 there), citing the schema description; this agrees on class. Same list and lead in as DSC-003 and DSC-005, same class."
     },
     {
       "id": "DSC-005",
@@ -101,7 +105,9 @@
       "schema_enforced": false,
       "notes": "Schema description restates 'Case-insensitive' (discount.json#L91). MUST inferred from definitional statement",
       "role": "business",
-      "role_provenance": "subject"
+      "role_provenance": "subject",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 3 of the three item list under the bold label `**Request behavior:**` (L131), inside `## Operations` (L126). The lead in carries no keyword, the paragraph above it at L128 to L129 carries none, and none of the three items (L133 to L135) carries one. Bullet does not hold: there is no keyword in the lead in, and here there is none in the siblings either. Table is ruled out: no table is involved. Definition is ruled out on the only place test: the schema description at `source/schemas/shopping/discount.json` L91 carries the same statement, `Case-insensitive.` Inferred is the class that remains, and it is the weakest inference in this sheet. I found no keyword bearing rule at this pin that bears on letter case: a search for `case-insens` and `case insens` across `docs/specification` and `source` returns `discount.md` L135 and `discount.json` L91 only, and the full replacement rule that carries DSC-003 and DSC-004 says nothing about matching. The obligation therefore follows from the schema clause at `discount.json` L91 plus this indicative item, and that clause is a description, an annotation that validates nothing, not a validating constraint. If the owner reads schema constraint strictly, no one of the four classes survives for this row and it becomes a candidate for a downgrade; that is an owner decision. The nearest keyword in the document is the MUST at L144, in the separate paragraph that opens `**Cart-to-checkout continuity:**`, and it states a different requirement. The same sentence was ruled inferred at 2026-01-11 and 2026-01-23 (DSC-003 there), on the schema description; this agrees on class. FLAG: same class as DSC-003 and DSC-004, on weaker ground."
     },
     {
       "id": "DSC-006",
@@ -121,7 +127,9 @@
       "schema_enforced": false,
       "notes": "Oracle: business_logic_test.py test_discount_flow asserts applied present and applied[0].code (suite is spec-2026-01-23). applied is response-only (ucp_request:omit, discount.json#L99)",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the first item of a three item list at L139 to L141 whose lead in is the bold label at L137, quoted verbatim: ``**Response behavior:**``. The lead in carries no keyword and neither does any item of the list. NOT `bullet`: the class needs a mandatory keyword in the lead in and there is none anywhere in the list; the nearest mandatory keyword is the MUST at L144, which belongs to the separate paragraph that opens ``**Cart-to-checkout continuity:**`` and states a different requirement. NOT `table`: the quote is a list item, not a table cell. NOT `definition`: the item is not the only statement of what `applied` holds, the schema says the same at source/schemas/shopping/discount.json L98, ``\"description\": \"Discounts successfully applied (code-based and automatic).\",``. `inferred`: the obligation follows from the schema clause for `applied` at discount.json L93 to L99 (an array of applied_discount, described at L98 as above, response only through ``\"ucp_request\": \"omit\"`` at L99) plus the indicative list item. The same document also treats `applied` as the mandatory reporting place for one class of discount, at discount.md L198 to L200, where L199 reads ``choose to accept eligibility claims **MUST** surface their effect on pricing`` and L200 opens ``as provisional discounts in the `applied` array.`` Caveat for the reviewer: the supporting schema clause is a description string, which validates nothing, so the MUST rests on indicative text that the schema repeats and not on a validating constraint. Prior art: the identical sentence is DSC-004 at 2026-01-11 (L130 there) and DSC-006 at 2026-08-25, both ruled `inferred`; this proposal matches both. The 2026-01-11 row that shares this id, DSC-006, is a different sentence (see the twin tables at the top of the sheet)."
     },
     {
       "id": "DSC-007",
@@ -141,7 +149,9 @@
       "schema_enforced": false,
       "notes": "Restated at L151 'businesses communicate this via the messages[] array'. test_multiple_discounts_one_rejected asserts only valid code applied but does not assert the message itself",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the second item of the list at L139 to L141 (lead in L137, ``**Response behavior:**``, no keyword; no keyword in any item). NOT `bullet`: no mandatory keyword in the lead in or in any item. NOT `table`: a list item. NOT `definition`: it defines no shape, binding or term, it states conduct, and it is not the only statement of that conduct, which appears again at L29 (``- Rejected codes communicated via `messages[]` with detailed error codes``), at L151 to L152 (``When a submitted discount code cannot be applied, businesses communicate this``) and at L489 (``When a discount code cannot be applied, the rejection is communicated via the``). `inferred`, and weakly. Every statement of this conduct is in the indicative, no schema constraint requires a message for a rejected code, and the only keyword bearing sentences about the same conduct are of SHOULD strength: L145 to L147, where L146 reads ``time (e.g., expired, ineligible) SHOULD be communicated via `messages[]` using``, and the implementation guidance at L167 to L169, where L168 reads ``> user's expectation of the total, **SHOULD** use `type: \"warning\"` to ensure``. The section `## Rejected Codes` then lists the codes such a message carries (table at L175 to L182, columns Code and Description, no Required column). So the class is `inferred` by elimination, and the keyword bearing rule it can be said to follow from is a SHOULD and not a MUST; the MUST of the register is a reading of indicative restatements. The row is graded at this pin by the check discount.rejected_via_messages (conformance/checks/merchant_checks.py L1444, mapped to DSC-007 for 2026-04-08, gated on the config key discount.rejected_messages), whose predicate also deviates at L1033 when the rejected code is not echoed in `discounts.codes`, an assertion no text of this row supports (see DSC-030). FLAG, strength: a downgrade to SHOULD is arguable at this pin in a way it was not at 2026-01-11, because the continuity paragraph with its SHOULD (L143 to L147) does not exist in the 2026-01-11 text. Prior art: the 2026-01-11 ruling for this obligation is DSC-006 there, `inferred`, quoting the lead in sentence of Rejected Codes; that sentence survives unchanged here at L151 to L152, but this row quotes the list item at L140 instead (identical to 2026-01-11 L131, which no 2026-01-11 row quotes). Same obligation, different quoted sentence, same class, so this proposal matches. The 2026-01-11 row that shares this id, DSC-007, is the echo sentence, whose twin on this sheet is DSC-030. FINDING DISCHARGED 2026-12-06: the echo assertion named above was removed from the suite under decision 49 and AMB-014 (commit ec76989), so no check grades the echo now; the line numbers cited here are the ones before that change."
     },
     {
       "id": "DSC-008",
@@ -161,7 +171,9 @@
       "schema_enforced": false,
       "notes": "Oracle: business_logic_test.py asserts the discounted total amount decreases (test_discount_flow, test_fixed_amount_discount)",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the third item of the list at L139 to L141 (lead in L137, ``**Response behavior:**``, no keyword; no keyword in any item). NOT `bullet`: no mandatory keyword in the lead in. NOT `table`: a list item. NOT `definition`: where discount amounts are reflected is stated again and more fully at L290 to L291 (``Applied discounts are reflected in the core cart or checkout fields using two``) and in the two tables at L293 to L296 and L302 to L305, neither of which has a Required or Cond. column, so this item is a summary and not the only statement. `inferred`: the obligation follows from the schema and a keyword bearing rule plus indicative text. The schema names `items_discount` and `discount` among the known total types at source/schemas/shopping/types/total.json L14 and constrains entries of those two types at total.json L29 to L30 (``\"then\": { \"properties\": { \"amount\": { \"exclusiveMaximum\": 0 } } }``); the keyword bearing rule that goes with it is checkout.md L828 to L831, where L830 reads ``(discount, items_discount) MUST have negative amounts; additive types``. Caveat: those clauses fix what a discount entry in totals must look like; that an applied discount must produce one is the indicative part, stated in this item and at L290 to L291. Prior art: the 2026-01-11 twin is DSC-011 there (L132), ruled `inferred`; the sentence differs in one path, ``- Discount amounts reflected in `totals[]` and `line_items[].discount` `` at 2026-01-11 against `line_items[].totals[]` here. This proposal matches."
     },
     {
       "id": "DSC-009",
@@ -240,7 +252,9 @@
       "schema_enforced": false,
       "notes": "automatic boolean default false (discount.json#L46-50); code optional (discount.json#L34). Absence-of-code not structurally enforced",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the first item of the four item list at L189 to L192, under the heading ``## Automatic Discounts`` and the lead in sentence at L186 to L187, whose first line reads ``Businesses may apply discounts automatically based on cart contents, customer``. The lead in carries a lower case may, which is not a keyword in the all caps sense the register counts and would be permissive even if it were; no item of the list carries a keyword. NOT `bullet`: no mandatory keyword in the lead in. NOT `table`: a list item. NOT `definition`: both halves of the shape are stated in the schema as well, so this is not the only place. `inferred`: the obligation follows from the schema plus the indicative item. discount.json L46 to L50 types `automatic` as a boolean with default false and describes it at L49, ``\"description\": \"True if applied automatically by merchant rules (no code required).\"``; L34 to L36 describes `code` at L36, ``\"description\": \"The discount code. Omitted for automatic discounts.\"``. Caveat: only the boolean type is a validating constraint; the absence of `code` on an automatic discount is in a description string and in this item. The obligation is conditional: a business need not apply automatic discounts, but one it applies is reported this way. Prior art: the identical sentence is DSC-010 at 2026-01-11 (L174 there), ruled `inferred`. This proposal matches."
     },
     {
       "id": "DSC-013",
@@ -260,7 +274,9 @@
       "schema_enforced": false,
       "notes": "Listed behavior of automatic discounts; MUST NOT inferred from 'Cannot be removed'",
       "role": "both",
-      "role_provenance": "agent-lock"
+      "role_provenance": "agent-lock",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the third item of the four item list at L189 to L192 (heading ``## Automatic Discounts``, lead in at L186 to L187 with a lower case may and no keyword, no keyword in any item). NOT `bullet`: no mandatory keyword in the lead in. NOT `table`: a list item. NOT `definition`, though it is the closest alternative: the item states a property of automatic discounts and not a shape, a binding or a term, and that property is a consequence of the request schema, not something only this line establishes. `inferred`: the obligation follows from a schema constraint plus the indicative item. discount.json L99 marks `applied` with ``\"ucp_request\": \"omit\"``, so a platform cannot send `applied` and therefore cannot delete an entry from it; the only discount field a platform writes is `codes` (discount.json L86 to L91), and an automatic discount carries no code (discount.json L36). That constraint is already rowed as DSC-027, basis schema. FLAGS: (1) the quoted word is Cannot, a statement of what the protocol offers, and the register reads it as MUST NOT with role both; the row is `needs-receiver` and is graded on the business side by the check discount.automatic_not_removable (conformance/checks/merchant_checks_04_08_receiver.py L681, gated on the config key discount.automatic), which deviates unless an automatic entry is still in `applied` after an update that clears `codes`; that is a business conduct reading of a line whose grammatical subject is the platform. (2) At 2026-01-11 this item was not a row of its own: it was folded into the requirement text of DSC-010 there, and that ruling recorded items 2 and 3 of the list as platform facing and not graded. A reviewer who prefers `definition` gets the same sign off duty plus a downgrade flag, and the downgrade flag would be apt here."
     },
     {
       "id": "DSC-014",
@@ -350,7 +366,7 @@
       "id": "DSC-018",
       "requirement": "If a discount has allocations pointing to line items it contributes to items_discount; otherwise (no allocations, or shipping/fees allocations) it contributes to discount",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L298",
+      "source": "ucp:docs/specification/discount.md#L298-L300",
       "quote": "If a discount has `allocations` pointing to line\nitems, it contributes to `items_discount`. Discounts without allocations, or\nwith allocations to shipping/fees, contribute to `discount`.",
       "versions": [
         "2026-04-08"
@@ -364,13 +380,15 @@
       "schema_enforced": false,
       "notes": "Determines which total type is used; two distinct total types items_discount vs discount (L293-296)",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "definition",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the paragraph at L298 to L300, which opens with the bold label ``**Determining the type:**``; the register quote starts after the label, at the word If. It sits under the heading ``## Impact on Line Items and Totals`` between two tables. No keyword in the paragraph or anywhere in the section. NOT `bullet`: not a list item. NOT `table`: the quote is prose, and the tables beside it (L293 to L296, headed Total Type and When to Use; L302 to L305, headed Discount Type and Where Reflected) have no Required or Cond. column. NOT `inferred` under the test as given: no keyword bearing rule and no schema constraint yields the classification; total.json L14 only lists the two type names and total.json L29 to L30 constrains their sign, not which of the two a given discount goes to. `definition`: the paragraph defines the binding between a discount and the total type it contributes to, keyed on its `allocations`, and it is the only place that rule is stated as a rule, including the case of a discount without allocations; the table at L293 to L296 gives the same mapping in summary form inside the same block. Downgrade flag, live: core checkout describes the same type more loosely at checkout.md L820, ``| `discount`        | \u2212    | Discount         | Order or line-item level discount         |``, which on its face lets a discount at line item level sit under `discount`; a business that does so contradicts this paragraph but not that table. No 2026-01-11 or 2026-01-23 row quotes this paragraph (the text exists there, at L189 to L191 of the 2026-01-11 file), so there is no prior ruling to match."
     },
     {
       "id": "DSC-019",
       "requirement": "Invariant: totals[type=items_discount].amount equals sum of line_items[].totals[type=items_discount].amount",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L307",
+      "source": "ucp:docs/specification/discount.md#L307-L308",
       "quote": "**Invariant:** `totals[type=items_discount].amount` equals\n`sum(line_items[].totals[type=items_discount].amount)`.",
       "versions": [
         "2026-04-08"
@@ -384,13 +402,15 @@
       "schema_enforced": false,
       "notes": "Cross-total invariant; arithmetic check over response",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "definition",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the two line sentence at L307 to L308 that opens with the bold label ``**Invariant:**``, under the heading ``## Impact on Line Items and Totals``, directly after the table at L302 to L305. No keyword in the sentence or anywhere in the section. NOT `bullet`: not a list item. NOT `table`: prose; the adjacent table (headed Discount Type and Where Reflected) has no Required or Cond. column. NOT `inferred` under the test as given, because nothing can be named for it to follow from: the relation is a sum across fields, which JSON Schema cannot express, so there is no schema constraint (total.json L29 to L30 constrains the sign of an `items_discount` entry, not its sum), and no keyword bearing sentence states it. `definition`: the sentence defines the order level `items_discount` entry as the sum of the line level ones, and it is the only place the relation is stated exactly; the nearest restatement is a loose one, the cell ``Rollup of line-item discounts`` at checkout.md L821, in a table with no Required column. Contrast the reviewer should weigh: the same label carries the keyword elsewhere in this pin, at checkout.md L848, ``**Invariant:** `sum(lines[].amount)` MUST equal the parent entry's `amount`.``, so the authors keyworded one invariant and left this one in the indicative. FLAG, sibling and prior art: (1) DSC-022 has the identical form, a bold Invariant label and the verb equals, and is proposed `inferred`; the two differ only because DSC-022 has a schema clause that restates it (discount.json L78) and this row has none. (2) The 2026-01-11 text twin is DSC-018 there (L198 to L199, with `` `sum(line_items[].discount)`.`` as the right hand side), ruled `inferred` on the strength of the Invariant label and a table; that batch was sampled by a human but this row was not in the sample. If the reviewer accepts the Invariant label as a basis for `inferred`, as that batch did, relabel this row `inferred` and the pair is uniform; both classes need a sign off, so the control applies either way. The `definition` class carries a downgrade flag, which this sheet does not recommend taking here: the relation is arithmetic and can be graded from a single response. The 2026-01-11 row that shares this id, DSC-019, is the buyer consent sentence, whose twin on this sheet is DSC-032."
     },
     {
       "id": "DSC-020",
       "requirement": "Discount amounts in discounts.applied are positive integers (value of the discount)",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L313",
+      "source": "ucp:docs/specification/discount.md#L313-L314",
       "quote": "Discount amounts in `discounts.applied` are positive\nintegers (the value of the discount).",
       "versions": [
         "2026-04-08"
@@ -404,13 +424,15 @@
       "schema_enforced": false,
       "notes": "applied[].amount magnitude is positive; schema types amount but does not enforce positivity here",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the first sentence of the paragraph at L313 to L315 that opens with the bold label ``**Amount convention:**``; the register quote starts after the label. No keyword in the paragraph. NOT `bullet`: not a list item. NOT `table`: prose. NOT `definition`: the paragraph reads like one, but it is not the only place the convention is stated at this pin. L83 to L84 says the same (``The `applied[].amount` describes the magnitude of the applied discount (always``, continued on L84 by ``positive); the corresponding `totals[]` entry amount represents its signed``), and the schema fixes most of it. `inferred`: the obligation follows from a schema constraint plus indicative text. `applied_discount.amount` is a reference to types/amount.json (discount.json L42 to L44), which constrains it with ``\"type\": \"integer\",`` and ``\"minimum\": 0`` (amount.json L6 to L7). The schema therefore enforces integer and not negative; the strictly positive part, that zero is not a discount amount, is the indicative part and nothing enforces it. FLAGS: (1) sibling DSC-021 is the second sentence of the same paragraph and is also proposed `inferred`, on a stronger footing (a MUST sentence and a strict schema bound). (2) Prior art differs in class: the nearest 2026-01-11 row is DSC-017 there, ruled `definition`, on the sentence that opens ``**Amount convention:** All discount amounts are positive integers in minor``. The difference is in the text: the 2026-01-11 paragraph was the only prose statement of the convention, while this pin restates it at L83 to L85 and rewrites the paragraph into the two sentences rowed here as DSC-020 and DSC-021. That 2026-01-11 ruling was not in the human sample."
     },
     {
       "id": "DSC-021",
       "requirement": "Discount entries in totals[] are negative (strictly < 0); the sign is schema-enforced",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L314",
+      "source": "ucp:docs/specification/discount.md#L314-L315",
       "quote": "Discount entries in `totals[]` are\nnegative (the effect on the receipt) \u2014 the sign is schema-enforced.",
       "versions": [
         "2026-04-08"
@@ -424,7 +446,9 @@
       "schema_enforced": true,
       "notes": "Strictly-negative enforced by total.json#L29-30 if/then exclusiveMaximum:0 for type in {discount, items_discount} (totals area cross-ref); cited from discount source per area scope",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the second sentence of the paragraph at L313 to L315 (bold label ``**Amount convention:**`` at L313). No keyword in the paragraph. NOT `bullet`: not a list item. NOT `table`: prose. NOT `definition`: the rule is stated elsewhere, with a keyword and in the schema, and the sentence itself says so on L315, ``negative (the effect on the receipt) \u2014 the sign is schema-enforced.``. `inferred`: the obligation follows from a keyword bearing rule and from a schema constraint. The rule is checkout.md L828 to L831, where L830 reads ``(discount, items_discount) MUST have negative amounts; additive types``. The constraint is total.json L29 to L30: for a `type` in the enum discount, items_discount the schema applies ``\"then\": { \"properties\": { \"amount\": { \"exclusiveMaximum\": 0 } } }``. Both give strictly less than zero, which is what the requirement text says. FLAGS: (1) this is the same obligation as TOT-014 (checkout.md L829, basis sentence); the row adds nothing TOT-014 does not already carry, and anchored to total.json L29 to L30 the mechanical classifier would call it schema. (2) No 2026-01-11 twin: the 2026-01-11 paragraph had no sentence about negative entries in totals."
     },
     {
       "id": "DSC-022",
@@ -444,7 +468,9 @@
       "schema_enforced": false,
       "notes": "Schema description restates 'Sum of allocation amounts equals total amount' (discount.json#L78)",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the single line sentence at L124 that opens with the bold label ``**Invariant:**``, the last line of the subsection ``### Allocations Array``. No keyword in the sentence or the subsection. NOT `bullet`: not a list item. NOT `table`: prose; the table above it (L115 to L119, headed Path Pattern and Target) has no Required or Cond. column. NOT `definition`: it is not the only place the relation is stated, the schema repeats it. `inferred`: the obligation follows from a schema clause plus the indicative sentence. discount.json L73 to L79 defines `allocations`, and its description at L78 reads ``\"description\": \"Breakdown of where this discount was allocated. Sum of allocation amounts equals total amount.\"`` Caveat: that clause is a description string; a sum across array items cannot be written as a validating keyword, so nothing enforces it mechanically. Contrast: checkout.md L848 writes its own invariant with the keyword, ``**Invariant:** `sum(lines[].amount)` MUST equal the parent entry's `amount`.`` Prior art: the identical sentence is DSC-016 at 2026-01-11 (L116 there), ruled `inferred`. This proposal matches. FLAG: sibling DSC-019 has the same form and is proposed `definition`; see that row. The 2026-01-11 row that shares this id, DSC-022, is a different sentence in a different file (buyer-consent.md, item 1 of the Security and Privacy Considerations list, ruled `definition` and deferred as a downgrade candidate); its twin at this pin is DSC-035, keyword MAY, which is not mandatory, not queued and not on this sheet. Nothing in this proposal touches that deferral."
     },
     {
       "id": "DSC-023",
@@ -596,7 +622,7 @@
       "id": "DSC-030",
       "requirement": "When multiple codes are submitted and one is invalid, only the valid discount is applied (accept-one-reject-one); rejected appears in messages[] not applied",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L490",
+      "source": "ucp:docs/specification/discount.md#L490-L491",
       "quote": "The code still appears in `discounts.codes` (echoed back)\nbut not in `discounts.applied`.",
       "versions": [
         "2026-04-08"
@@ -610,7 +636,9 @@
       "schema_enforced": false,
       "notes": "Oracle: test_multiple_discounts_one_rejected asserts len(applied)==1 and applied[0].code=='10OFF'. Rejected codes echoed in codes[] but excluded from applied[]",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the second sentence of the narrative paragraph at L489 to L491 that introduces the example under ``### Rejected discount code``, inside ``## Examples``. No keyword in the paragraph. NOT `bullet`: not a list item. NOT `table`: prose. NOT `definition`: it defines nothing; it narrates what the example shows. `inferred`, and for part of the row only. The requirement text has three parts: only the valid discount is applied, the rejected code is not in `applied`, and the rejection appears in `messages[]`. The first two follow from the schema clause for `applied`, discount.json L26 to L28 (applied_discount, ``\"description\": \"A discount that was successfully applied.\",``) and L98, plus the indicative item at L139 (DSC-006): a rejected code is not an applied discount. The third is DSC-007 and carries the weakness recorded there. The quote also carries an echo clause, on L490: ``The code still appears in `discounts.codes` (echoed back)``. That echo rests on this example narrative alone: discount.json L86 to L91 describes `codes` as input, nothing requires a business to return it, and the requirement text of this row does not claim it. It must stay ungraded. FINDING outside the basis question, for the reviewer: it is graded today. The check mapped to this row at 2026-04-08 is discount.accept_one_reject_one (conformance/checks/merchant_checks.py L1249), and its predicate p_disc_reject_one returns a deviation at L1021 when the rejected code is absent from `discounts.codes`; the same predicate serves the 2026-01-11 twin. Prior art: this is the identical sentence to DSC-007 at 2026-01-11 (L313 to L314 there), ruled `inferred` for the graded clause only with the echo recorded as not graded, and the human review of 2026-12-04 confirmed that no test may assert the echo. This proposal matches, with the same limit. FINDING DISCHARGED 2026-12-06: the echo assertion named above was removed from the suite under decision 49 and AMB-014 (commit ec76989), so no check grades the echo now; the line numbers cited here are the ones before that change."
     },
     {
       "id": "DSC-031",
@@ -634,7 +662,7 @@
       "id": "DSC-032",
       "requirement": "When the consent extension is supported, the buyer object in checkout is extended with a consent field containing boolean consent states",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/buyer-consent.md#L27",
+      "source": "ucp:docs/specification/buyer-consent.md#L27-L28",
       "quote": "When this extension is supported, the `buyer` object in checkout is extended\nwith a `consent` field containing boolean consent states.",
       "versions": [
         "2026-04-08"
@@ -648,7 +676,9 @@
       "schema_enforced": true,
       "notes": "consent located at checkout.buyer.consent; all consent fields are booleans (buyer_consent.json#L8-28)",
       "role": "both",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the two line paragraph at L27 to L28 in the section ``## Overview`` of the Buyer Consent Extension. It is a standalone paragraph with no lead in and no keyword. NOT `bullet`: not a list item. NOT `table`: prose. `definition` is the obvious candidate, since the sentence states the shape the extension adds, conditional on support, and it is what the identical sentence was ruled at 2026-01-11. Under the test as given it does not hold, because this sentence is not the only place the shape is stated: the section ``## Schema Composition`` restates it at L52 to L56 (``- **Path**: `checkout.buyer.consent` ``) and the schema states it as constraints. `inferred`: the obligation follows from schema constraints plus indicative text. source/schemas/shopping/buyer_consent.json L8 to L28 defines `consent` with four properties, each constrained by ``\"type\": \"boolean\",`` (L13, L17, L21, L25); L30 to L46 adds `consent` to the buyer object; L48 to L70 places that buyer on checkout. The boolean part is already rowed as DSC-033, basis schema, and this row is itself marked `schema_enforced`. The next paragraph (L30 to L31, ``This extension can be included in `create_checkout` and `update_checkout` ``) is permissive and is DSC-031, keyword MAY. FLAG, prior art: this is the same sentence, in the same surrounding text and with the same schema, as DSC-019 at 2026-01-11 (L29 to L30 there; that register quote begins at the words the `buyer` object, this one includes the leading conditional clause). DSC-019 there was ruled `definition`, was in the human sample, and was accepted on 2026-12-04. This proposal therefore does NOT match the 2026-01-11 ruling, and the reason is the test and not the text: the 2026-01-11 justification itself records that the shape is schema enforced, and under the taxonomy given for this sheet that fact is what separates `inferred` from `definition`. The reviewer has two clean options: keep `definition` here for consistency across versions, accepting that the only place clause is not met, or accept `inferred` here and carry the relabel back to DSC-019 at both 01 versions. Both classes need a sign off; the practical difference is the downgrade flag that `definition` carries, which nothing about this row calls for, since the shape is schema enforced and graded. OWNER RULING 2026-12-06: the literal reading stands and this row is `inferred` at 2026-04-08, while its identical 01 era sentence (DSC-019 there) keeps the `definition` it was signed with on 2026-12-04. DECISIONS row 50 records the divergence and its reason."
     },
     {
       "id": "DSC-033",

@@ -78,14 +78,24 @@ text and carry no basis at all, since only mandatory rows get one; and IDM-005 d
 exist at those pins.
 
 And `bullet` does NOT mean "the quote is a list item". Counting the quotes that BEGIN,
-after optional indent, with a list marker, 172 rows qualify and 107 of them carry a
-basis: 98 are `sentence`, 6 are `bullet` and 3 are `definition`. The six `bullet` rows
-are IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins. What matters is
+after optional indent, with a list marker, 172 rows qualify and 111 of them carry a
+basis: 98 are `sentence`, 9 are `bullet` and 4 are `definition`. The nine `bullet` rows
+are IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins, and CAT-024, CAT-025
+and CAT-026 at 2026-04-08 (ruled 2026-12-06). What matters is
 whether the lead-in carries the keyword, not whether the quote is a bullet. The counts
 name their detector because a count with an unstated one is not reproducible, and the
 six are enumerated as well because a bare count goes stale on the next relabel, as one
 did here when CHK-017 left this class. Widening either class to key on construct would
 move rows into a class that needs no sign-off, routing them around decision 29.
+
+And a `Cond.` CELL in a column headed Required DOES qualify as `table`, ruled by the
+owner on 2026-12-06. The class wording names Cond. as a marker, and across the four
+vendored trees no table has a column headed Cond. at all (496 tables counted), so the
+marker can only refer to a cell value. Six rows rest on this reading: SIG-012, SIG-015,
+SIG-016, SIG-017, SIG-018 and SIG-021, each a row of a signatures header table whose
+Required cell reads `Cond.*` with a footnote that resolves the condition in the word
+Required. A weaker cell, `Optional` or a bare `SHOULD`, does not qualify, and neither
+does a table with no Required column, which stays `definition` or `inferred`.
 
 ## Verdict rule reminder
 A MUST row → `deviation` when violated (blocks aggregate green). SHOULD → `advisory`.

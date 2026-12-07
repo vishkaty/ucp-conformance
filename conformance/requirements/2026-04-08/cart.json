@@ -326,7 +326,7 @@
       "id": "CART-017",
       "requirement": "For Update Cart (full replacement), the platform MUST send the entire cart resource",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/cart.md#L176",
+      "source": "ucp:docs/specification/cart.md#L177",
       "quote": "the entire cart resource. The provided resource replaces the existing cart",
       "versions": [
         "2026-04-08"
@@ -340,7 +340,9 @@
       "schema_enforced": false,
       "notes": "Sender-side full-replacement obligation on PUT /carts/{id}; not enforceable by JSON-Schema. Quote spans the MUST sentence across L176-L177. Suite pinned to 2026-01-23 has no cart oracle. Un-exempted 2026-07-03 (adversarial-review F10): the quote's second clause \u2014 'the provided resource replaces the existing cart state on the business side' \u2014 IS merchant-observable (PUT a smaller cart, GET shows replaced-not-merged state). The requester-bound first clause is satisfied by the suite's own probes. Needs fixture PUT /carts/{id} (wave-2 backlog).",
       "role": "both",
-      "role_provenance": "agent-lock"
+      "role_provenance": "agent-lock",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is paragraph prose directly under the heading `### Update Cart` (L174), with no lead in sentence and no list or table around it. Table is ruled out: no table is involved. Bullet is ruled out: the text is not a list item (the only list in the section is the pair of binding links at L180 to L181). Definition is ruled out: the requirement the row states is an instruction to a party (the platform sends the entire cart resource), not the definition of a shape, a binding or a term. Inferred holds, and the keyword bearing rule is the same sentence one line up: L176 reads `Performs a full replacement of the cart session. The platform **MUST** send` and L177 continues `the entire cart resource.` The register quote begins at the words that follow the keyword, which is the only reason the mechanical classifier found no keyword and queued the row. Measurement for the reviewer: a quote widened to start at L176 would classify mechanically as `sentence` and would need no review basis at all; widening a register quote is an owner decision and is not made here. The second sentence in the quote, `The provided resource replaces the existing cart state on the business side.` (L177 to L178), is indicative with no keyword of its own; the row notes treat it as the half a business can be observed on, and it follows from the L176 keyword sentence read with its opening words about full replacement. Sibling operation sections for comparison: Cancel Cart carries its own inline keyword at L185 (`Business MUST return the cart state before deletion.`), and Get Cart at L168 to L169 carries none. The checkout twin of this rule is `checkout.md` L585 to L588 (REQUIRED), which CHK-024 below leans on, and the two rows are ruled the same class."
     },
     {
       "id": "CART-018",

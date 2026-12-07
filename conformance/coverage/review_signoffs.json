@@ -1628,6 +1628,96 @@
      "findings": "The one sampled row accepted as ruled. The relabel from bullet to definition stands: the keyword sits in the siblings at L1019 to L1027 and not in the bare Business heading at L1017, so bullet cannot hold, and definition is the value that requires a sign off, which brings the row under decision 29 rather than around it. MUST retained. Noted and NOT closed here: the 2026-04-08 twin of this sentence is still unruled in the 66 row normative_basis_review_queue, so the same sentence is ruled at the two 01 pins and at 2026-08-25 and unruled at 2026-04-08; queued item E-24 is logged as closing the remaining CHK-017 sign off gap."
     }
    }
+  },
+  {
+   "batch": "normative-basis-adjudication-2026-12-06",
+   "kind": "sample",
+   "covers": [
+    "normative_basis"
+   ],
+   "date": "2026-12-06",
+   "reviewer": "machine assisted adversarial re read, 2026-12-06, of the 66 nokw rows queued at 2026-04-08, every anchor re read in the vendored tree at a25a4a24 by three independent sweeps of 22 rows each; the human sample below is the review of the owner and is PENDING",
+   "spec_reverified": true,
+   "notes": "normative_basis adjudications for 65 of the 66 nokw rows queued at 2026-04-08 (D2-11b). Labels: table FUL-009 FUL-017 SIG-012 SIG-013 SIG-014 SIG-015 SIG-016 SIG-017 SIG-018 SIG-020 SIG-021 (a Yes or MUST cell in a column headed Required, which under the owner ruling of 2026-12-06 includes a Cond. CELL in that column: SIG-012, SIG-015, SIG-016, SIG-017, SIG-018 and SIG-021 rest on that reading and the other five are Yes cells); bullet CAT-024 CAT-025 CAT-026 (items under a lead in that carries the keyword); definition CHK-017 CHK-025 DSC-018 DSC-019 SIG-006 SIG-022; inferred the remaining 45. `ids` names the 51 definition and inferred rulings, the ones the register gate requires a sign off for; the 14 table and bullet rulings are review outcomes that need none. Reading: every anchor was re read in the vendored 2026-04-08 tree at a25a4a24 by one of three independent sweeps of 22 rows, none of which saw the work of another, and the justification on each row is the text of its sweep verbatim with any owner ruling appended and dated. No row came back as a quote that could not be found; two sweeps flagged an anchor off by a line (CART-017 and CHK-024) and both agree with the span the gate computes. Spans: every cited span was recomputed with verify_register.quote_line_span and 21 anchors were corrected in the same change so the SPAN_OFF gate holds (CART-017 LL176 to LL177; CAT-019 LL464 to LL464-L467; CAT-020 LL513 to LL513-L514; CAT-038 LL168 to LL168-L169; CHK-017 LL540 to LL540-L541; CHK-024 LL197 to LL196-L197; CHK-025 LL595 to LL595-L598; CHK-050 LL1273 to LL1273-L1274; CHK-053 LL141 to LL141-L144; DSC-018 LL298 to LL298-L300; DSC-019 LL307 to LL307-L308; DSC-020 LL313 to LL313-L314; DSC-021 LL314 to LL314-L315; DSC-030 LL490 to LL490-L491; DSC-032 LL27 to LL27-L28; ERR-034 LL120 to LL120-L122; IDL-001 LL34-L35 to LL34-L36; ORD-007 LL107 to LL107-L108; SIG-001 LL42 to LL42-L43; SIG-006 LL97 to LL97-L98; SIG-008 LL135 to LL135-L136). Each correction moves the citation onto the span its quote occupies; no quote text was changed. Three points were the decision of the owner on 2026-12-06 rather than the sweep, each recorded on its row and in DECISIONS row 50. (1) CHK-018 to CHK-022, the five Operations table rows of checkout-rest.md, are inferred at this pin because source/services/shopping/rest.openapi.json declares the same verb and path, so the only place test of definition fails here, while CHK-001 to CHK-005 keep the definition signed at the two 01 pins on 2026-12-04: the same five rows are ruled differently at the two eras, which is recorded rather than smoothed, and nothing is routed around review, since both classes need this sign off. (2) DSC-032 follows the same reading against the definition its identical 01 era sentence DSC-019 carries. (3) DSC-029 is HELD, not ruled, and stays queued with the queue re-clocked to 2027-03-06 for that one row, because its register requirement (two valid codes are both applied) is not what its quote says and discount.md L180 defines discount_code_combination_disallowed for the opposite outcome; its 01 era twin DSC-005 was held on 2026-11-18 for the same reason. Downgrade candidates the classes flag for the owner, none taken here: CHK-017, DSC-018, SIG-006 and SIG-022 on the definition side, each an item whose siblings carry a keyword and which does not; CHK-050, DSC-007, DSC-013, SIG-009 and SIG-024 on the inferred side. Each is a separate decision. This closes queued item E-24: CHK-017 now carries a ruling at 2026-04-08 as well as at the two 01 pins and 2026-08-25, so the same sentence is no longer ruled at three pins and unruled at the fourth. Sample = 10 of the 51 signed rulings (decision 13, max of 10 percent and 10), drawn with random.Random(20261206).sample over the sorted `<version> <id>` pairs of `ids`, which is the population `sample.of` records; PENDING until the owner records it, due 2026-12-20.",
+   "ids": {
+    "2026-04-08": [
+     "CART-017",
+     "CAT-012",
+     "CAT-019",
+     "CAT-020",
+     "CAT-038",
+     "CHK-017",
+     "CHK-018",
+     "CHK-019",
+     "CHK-020",
+     "CHK-021",
+     "CHK-022",
+     "CHK-024",
+     "CHK-025",
+     "CHK-050",
+     "CHK-051",
+     "CHK-053",
+     "DSC-003",
+     "DSC-004",
+     "DSC-005",
+     "DSC-006",
+     "DSC-007",
+     "DSC-008",
+     "DSC-012",
+     "DSC-013",
+     "DSC-018",
+     "DSC-019",
+     "DSC-020",
+     "DSC-021",
+     "DSC-022",
+     "DSC-030",
+     "DSC-032",
+     "ERR-034",
+     "IDL-001",
+     "NEG-003",
+     "NEG-004",
+     "NEG-005",
+     "ORD-007",
+     "PAY-014",
+     "SIG-001",
+     "SIG-006",
+     "SIG-008",
+     "SIG-009",
+     "SIG-022",
+     "SIG-023",
+     "SIG-024",
+     "SIG-025",
+     "SIG-031",
+     "SIG-032",
+     "SIG-033",
+     "SIG-034",
+     "SIG-035"
+    ]
+   },
+   "sample": {
+    "seed": 20261206,
+    "of": 51,
+    "size": 10,
+    "ids": [
+     "2026-04-08 SIG-001",
+     "2026-04-08 CAT-038",
+     "2026-04-08 SIG-033",
+     "2026-04-08 DSC-004",
+     "2026-04-08 SIG-009",
+     "2026-04-08 DSC-007",
+     "2026-04-08 NEG-004",
+     "2026-04-08 DSC-012",
+     "2026-04-08 DSC-018",
+     "2026-04-08 CHK-053"
+    ],
+    "human_review": {
+     "status": "pending",
+     "by": null,
+     "on": null,
+     "due": "2026-12-20",
+     "note": "the 10 sampled rulings are drawn and await a row by row read by the owner, the same form the 2026-11-18 sample was recorded in on 2026-12-04: each entry presented with its requirement, keyword, role, anchor, quote, the vendored text at those lines and its full recorded justification, answered one row at a time"
+    }
+   }
   }
  ]
 }
