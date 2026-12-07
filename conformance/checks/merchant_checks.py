@@ -1027,15 +1027,18 @@ def p_disc_reject_one(r, ctx):
 
 def p_disc_rejected_msg(r, ctx):
     """DSC-006@01-era / DSC-007@04-08: a rejected code is COMMUNICATED via messages[]
-    (discount.md 'Rejected discount code': warning naming the offending code), while
-    still echoed in codes[] and absent from applied[]. Config-gated: the official
-    Flower Shop golden does NOT emit these messages, so it skips there (same pattern
-    as case-insensitive codes) and gates on the controlled fixtures."""
+    (discount.md 'Rejected discount code': warning naming the offending code) and is
+    absent from applied[]. The echo in discounts.codes is NOT graded (see
+    p_disc_reject_one). Config-gated: the official Flower Shop golden does NOT emit
+    these messages, so it skips there (same pattern as case-insensitive codes) and
+    gates on the controlled fixtures."""
     if r.status != 200:
         return DEVIATION
     d = _discounts(r)
-    # the echo in discounts.codes is NOT graded (see p_disc_reject_one); discounts itself
-    # may be absent from a conformant response, so only what IS present is inspected
+    # `discounts` may be ABSENT from a conformant response, so only what is present is
+    # inspected; present and not an object is a deviation, not a free pass
+    if d is not None and not isinstance(d, dict):
+        return DEVIATION
     if isinstance(d, dict) and any(isinstance(a, dict) and a.get("code") == _dinvalid(ctx)
                                    for a in d.get("applied") or []):
         return DEVIATION
@@ -1056,6 +1059,8 @@ def p_disc_unknown(r, ctx):
     if not (r.json.get("id") and r.json.get("status")):
         return DEVIATION
     d = _discounts(r)
+    if d is not None and not isinstance(d, dict):
+        return DEVIATION                               # present and not the typed object
     if isinstance(d, dict) and d.get("applied"):
         return DEVIATION                               # bogus code wrongly applied
     return DEVIATION if _has_discount_total(r) else CLEAN
@@ -1455,6 +1460,7 @@ CHECKS = [
            ["status:500", "drop:messages", "set:messages=[]",
             "set:messages=[{\"type\":\"warning\",\"code\":\"x\",\"content\":\"unrelated\"}]",
             "set:discounts={\"applied\":[{\"code\":$DVALID},{\"code\":$DINVALID}]}",   # "rejected" code applied
+            "set:discounts=[{\"code\":$DINVALID}]",            # discounts present, not the typed object
             "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount.rejected_messages",), transport="rest",
@@ -1463,6 +1469,8 @@ CHECKS = [
            ["status:500", "drop:id",
             "set:discounts={\"codes\":[$DINVALID],\"applied\":[{\"code\":$DINVALID,\"amount\":100}]}",
             "set:totals=[{\"type\":\"discount\",\"amount\":-100}]",          # priced as if applied
+            "set:discounts=[{\"code\":$DINVALID,\"amount\":100}]",   # present, not the typed object
+            "drop:status",                                      # not a checkout body at all
             "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount",), transport="rest",

@@ -316,10 +316,10 @@
    "n_kills_floor": 8
   },
   "area_discount:discount.unknown_code_rejected": {
-   "hash": "6ad33b6ddd947922c7b254441a043230428d25dc27949ef987c97032f8f1d419",
+   "hash": "511acf0e172e2d52e6dbe592e6d10a22103dbfefbb283ec6951026972803d2b9",
    "kind": "engine",
-   "n_kills": 6,
-   "n_kills_floor": 6
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "area_lifecycle2:checkout.canceled_not_cancelable": {
    "hash": "6259c6c4981f1c4ab5bfa25968eb9a8785d65db8200ce9c7f8e488a909ba369f",
@@ -910,10 +910,10 @@
    "n_kills_floor": 5
   },
   "merchant_checks:discount.rejected_via_messages": {
-   "hash": "36ef80af61ca2abe2e6d32d6f496570fbe944735b03424ba488d154b12502cc8",
+   "hash": "77a80a03d7fadc28110a6aff9a1a7f4586df44803f226e8d3c01da4aa1c02b3e",
    "kind": "MCheck",
-   "n_kills": 7,
-   "n_kills_floor": 7
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "merchant_checks:discount.single_applied": {
    "hash": "73419218cea2646fe27b0c948d9c9cc8f7e5e0dd6dacba95f97ef506a7edff63",
@@ -922,10 +922,10 @@
    "n_kills_floor": 8
   },
   "merchant_checks:discount.unknown_code_rejected": {
-   "hash": "bc8dd8f8c13dff1f3cbab1f66cbd131d04c964aea3d004dfe998be5292d7ba74",
+   "hash": "25b5ded0571ab46cc5d7f520edbad7dc545a8ccd409a53bba2b3ad89ac7887b6",
    "kind": "MCheck",
-   "n_kills": 6,
-   "n_kills_floor": 6
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "merchant_checks:discovery.profile_schema": {
    "hash": "f0de5a27b3c98445dde1b2bd88de099d36c09ba873b932538346013bbdf39759",

@@ -706,19 +706,27 @@ def _rejected_messages(body):
 
 
 def p_rejected_code_surfaced(status, body):
-    """DSC-007: INVALID_CODE -> 201; echoed in discounts.codes, absent from
-    discounts.applied, and one messages[] entry names it with a path."""
+    """DSC-007: INVALID_CODE -> 201; absent from discounts.applied, and one
+    messages[] entry names it.
+
+    The echo of the rejected code in `discounts.codes` is NOT graded, here or
+    anywhere (decision 49, AMB-014): it rests on example narrative alone. Nor is
+    the message `path` required to name `codes`, which would grade the echo by
+    another route: 2026-08-25 constrains the FORM of `path` (an RFC 9535 JSONPath
+    relative to the response root) and leaves the field optional, so the code is
+    looked for where the register row puts it, in the message itself.
+    """
     if status != 201 or not isinstance(body, dict):
         return False, f"create was not 201: {status} {str(body)[:120]!r}"
     disc = body.get("discounts") or {}
-    if "INVALID_CODE" not in (disc.get("codes") or []):
-        return False, "rejected code not echoed in discounts.codes"
     if any(a.get("code") == "INVALID_CODE" for a in (disc.get("applied") or [])):
         return False, "rejected code appears in discounts.applied"
     msgs = _rejected_messages(body)
-    if not msgs or "codes" not in str(msgs[0].get("path", "")):
-        return False, f"no discount_code_rejected message with a path: {body.get('messages')!r}"
-    return True, f"rejected code surfaced: {msgs[0]}"
+    named = [m for m in msgs if "INVALID_CODE" in str(m.get("content", ""))
+             or "INVALID_CODE" in str(m.get("path", ""))]
+    if not named:
+        return False, f"no discount_code_rejected message naming the code: {body.get('messages')!r}"
+    return True, f"rejected code surfaced: {named[0]}"
 
 
 def p_accept_one_reject_one(status, body):

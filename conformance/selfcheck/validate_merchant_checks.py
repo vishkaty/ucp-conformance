@@ -877,6 +877,118 @@ def _advisory_not_must_failure_case():
     return ok
 
 
+def _echo_not_graded_case():
+    """The echo of a rejected discount code must stay UNGRADED, in both directions.
+
+    Decision 49 and AMB-014 rule that no check may assert that `discounts.codes`
+    echoes a rejected code, and none may assert that it does not: the sentence that
+    states the echo is example narrative inside the Examples part of discount.md,
+    `codes` is typed as the input field, and the owner sign-off of 2026-12-04 on the
+    2026-11-18 basis batch says no test may assert it. Five predicates asserted it
+    anyway and three MUST checks deviated on a conformant server.
+
+    This case is the CONTROL for that fix, and it exists because the fix had none:
+    every fixture in the tree echoes, so putting the assertion back left the whole
+    gate table green. Each predicate that reads a discount response is fed the two
+    conformant shapes (accepted codes only, and no `codes` member at all) and must
+    be CLEAN, and then the shapes that ARE graded, which must still deviate, so the
+    case cannot pass by a predicate going vacuous.
+    """
+    import json as _json, sys as _sys, pathlib as _pathlib
+    from types import SimpleNamespace
+    _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "checks"))
+    import engine as _e
+    import area_discount as _ad
+    import merchant_checks_01_11_01_23 as _m01
+    import merchant_checks_04_08 as _m48
+    import golden_check_08_25 as _g
+
+    CLEAN, DEV = _e.CLEAN, _e.DEVIATION
+    ctx = SimpleNamespace(config={"discount": {"valid_code": "10OFF",
+                                               "invalid_code": "INVALID_CODE",
+                                               "second_valid_code": "TEA5"}})
+    def R(body, status=200):
+        return _e.Resp(status, {"Content-Type": "application/json"},
+                       _json.dumps(body).encode())
+    base = {"id": "chk_1", "status": "incomplete",
+            "totals": [{"type": "subtotal", "amount": 1000}, {"type": "total", "amount": 1000}]}
+    def b(**kw):
+        return {**base, **kw}
+    msg = [{"type": "warning", "code": "discount_code_rejected",
+            "content": "Discount code 'INVALID_CODE' could not be applied."}]
+    A = {"code": "10OFF", "amount": 100}
+
+    # (predicate, label, body, want) — `want` is the verdict the ruling requires
+    cases = [
+        # --- the two conformant shapes: no echo, and no `codes` member at all ---
+        (lambda r: merchant_checks.p_disc_reject_one(r, ctx), "p_disc_reject_one accepted-codes-only",
+         b(discounts={"codes": ["10OFF"], "applied": [A]}), CLEAN),
+        (lambda r: merchant_checks.p_disc_reject_one(r, ctx), "p_disc_reject_one no codes member",
+         b(discounts={"applied": [A]}), CLEAN),
+        (lambda r: merchant_checks.p_disc_rejected_msg(r, ctx), "p_disc_rejected_msg no codes member",
+         b(discounts={"applied": [A]}, messages=msg), CLEAN),
+        (lambda r: merchant_checks.p_disc_rejected_msg(r, ctx), "p_disc_rejected_msg no discounts member",
+         b(messages=msg), CLEAN),
+        (lambda r: merchant_checks.p_disc_unknown(r, ctx), "p_disc_unknown no discounts member",
+         b(), CLEAN),
+        (lambda r: merchant_checks.p_disc_unknown(r, ctx), "p_disc_unknown empty applied, no codes",
+         b(discounts={"applied": []}), CLEAN),
+        (_ad.chk_reject_one, "chk_reject_one accepted-codes-only",
+         b(discounts={"codes": ["10OFF"], "applied": [A]}), CLEAN),
+        (_ad.chk_unknown_ignored, "chk_unknown_ignored no discounts member", b(), CLEAN),
+        (lambda r: _m01.p_codes_replaced(r, ctx), "p_codes_replaced no codes member",
+         b(discounts={"applied": [{"code": "TEA5", "amount": 50}]}), CLEAN),
+        (lambda r: _m48.p_replacement(r, ctx), "p_replacement no codes member",
+         b(discounts={"applied": [{"code": "TEA5", "amount": 50}]}), CLEAN),
+        # --- the shapes that ARE graded: the case must not pass on vacuous predicates ---
+        (lambda r: merchant_checks.p_disc_reject_one(r, ctx), "p_disc_reject_one rejected code APPLIED",
+         b(discounts={"applied": [A, {"code": "INVALID_CODE"}]}), DEV),
+        (lambda r: merchant_checks.p_disc_rejected_msg(r, ctx), "p_disc_rejected_msg no message at all",
+         b(discounts={"applied": [A]}), DEV),
+        (lambda r: merchant_checks.p_disc_rejected_msg(r, ctx), "p_disc_rejected_msg discounts mistyped",
+         b(discounts=[{"code": "INVALID_CODE"}], messages=msg), DEV),
+        (lambda r: merchant_checks.p_disc_unknown(r, ctx), "p_disc_unknown bogus code applied",
+         b(discounts={"applied": [{"code": "INVALID_CODE", "amount": 100}]}), DEV),
+        (lambda r: merchant_checks.p_disc_unknown(r, ctx), "p_disc_unknown discount total present",
+         b(discounts={"applied": []}, totals=[{"type": "discount", "amount": -100}]), DEV),
+        (lambda r: merchant_checks.p_disc_unknown(r, ctx), "p_disc_unknown discounts mistyped",
+         b(discounts=[{"code": "INVALID_CODE", "amount": 100}]), DEV),
+        (_ad.chk_unknown_ignored, "chk_unknown_ignored discounts mistyped",
+         b(discounts=[{"code": "TOTALLY_BOGUS", "amount": 100}]), DEV),
+        (lambda r: _m01.p_codes_replaced(r, ctx), "p_codes_replaced replaced code still applied",
+         b(discounts={"applied": [{"code": "10OFF"}, {"code": "TEA5"}]}), DEV),
+        (lambda r: _m48.p_replacement(r, ctx), "p_replacement replaced code still in codes",
+         b(discounts={"codes": ["10OFF", "TEA5"], "applied": [{"code": "TEA5"}]}), DEV),
+        (lambda r: _m48.p_replacement(r, ctx), "p_replacement codes holding a non-string (no raise)",
+         b(discounts={"codes": [{"nested": 1}], "applied": [{"code": "TEA5"}]}), CLEAN),
+    ]
+    ok = True
+    for fn, label, body, want in cases:
+        try:
+            got = fn(R(body))
+        except Exception as exc:                                  # noqa: BLE001
+            got = f"RAISED {type(exc).__name__}: {exc}"
+        good = got == want
+        ok &= good
+        if not good:
+            print(f"  ✗ echo-not-graded: {label} -> {got!r}, want {want!r}")
+    # the golden-0825 row predicate took the same assertion and is fixed with them
+    gstat, gbody = 201, {"discounts": {"applied": []},
+                         "messages": [{"type": "warning", "code": "discount_code_rejected",
+                                       "content": "Discount code 'INVALID_CODE' could not be applied.",
+                                       "path": "$.discounts.applied"}]}
+    gok, gdetail = _g.p_rejected_code_surfaced(gstat, gbody)
+    if not gok:
+        print(f"  ✗ echo-not-graded: golden p_rejected_code_surfaced on a no-codes body -> {gdetail}")
+    silent = _g.p_rejected_code_surfaced(201, {"discounts": {"applied": []}})[0]
+    if silent:
+        print("  ✗ echo-not-graded: golden p_rejected_code_surfaced passes a SILENT rejection")
+    ok &= gok and not silent
+    print(f"  {'✓' if ok else '✗'} echo-not-graded: {len(cases) + 2} predicate verdicts pinned "
+          f"(the echo ungraded both ways, the graded clauses still deviating)")
+    return bool(ok)
+
+
 def selftest():
     """Hermetic structural cases (no server). D2-02 `unique_check_ids`: every MCheck
     id across the whole merchant check set must be unique — the reach report
@@ -906,6 +1018,7 @@ def selftest():
     ok &= _ungraded_deviation_case()
     ok &= _blank_citation_case()
     ok &= _advisory_not_must_failure_case()
+    ok &= _echo_not_graded_case()
     print(f"\nvalidate_merchant_checks selftest: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 

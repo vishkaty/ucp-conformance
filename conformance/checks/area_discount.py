@@ -103,11 +103,12 @@ def chk_fixed(r):
     return CLEAN if (first.get("code") == "FIXED500" and first.get("amount") == 500) else DEVIATION
 
 def chk_unknown_ignored(r):
-    # DSC-007 (surfacing): an unknown-only code is rejected/ignored — echoed in
-    # codes but produces no applied discount and no discount total.
+    # DSC-007 (surfacing): an unknown-only code is rejected/ignored — it produces no
+    # applied discount and no discount total. The echo in codes is NOT graded.
     if r.status != 200 or not isinstance(r.json, dict): return DEVIATION
     if not (r.json.get("id") and r.json.get("status")): return DEVIATION   # a real checkout body
     d = _discounts(r)
+    if d is not None and not isinstance(d, dict): return DEVIATION   # present, not the typed object
     if isinstance(d, dict) and d.get("applied"):  # the bogus code was (wrongly) applied
         return DEVIATION
     return DEVIATION if _has_discount_total(r) else CLEAN   # echo NOT graded (DSC-007 ruling)
@@ -127,7 +128,7 @@ CHECKS = [
            "set:discounts={\"applied\":[{\"code\":\"10OFF\"}]}",
            "corrupt-json", "empty"]),
 
-    # Accept-one-reject-one: valid applied, invalid echoed in codes but not applied.
+    # Accept-one-reject-one: valid applied, invalid NOT applied (the echo is not graded).
     Check("discount.accept_one_reject_one", ["DSC-006", "DSC-007"], "MUST", f_reject_one, chk_reject_one,
           ["status:500", "drop:discounts", "drop:discounts.applied",
            "set:discounts.applied=[]",
@@ -142,9 +143,11 @@ CHECKS = [
            "set:discounts={\"applied\":[{\"code\":\"FIXED500\",\"amount\":999}]}",
            "corrupt-json", "empty"]),
 
-    # Unknown-only code rejected/ignored: echoed in codes, nothing applied, no discount total.
+    # Unknown-only code rejected/ignored: nothing applied, no discount total.
     Check("discount.unknown_code_rejected", ["DSC-007"], "MUST", f_unknown_only, chk_unknown_ignored,
-          ["status:500", "drop:id", "set:totals=[{\"type\":\"discount\",\"amount\":-100}]",
+          ["status:500", "drop:id", "drop:status",
+           "set:totals=[{\"type\":\"discount\",\"amount\":-100}]",
            "set:discounts={\"codes\":[\"TOTALLY_BOGUS\"],\"applied\":[{\"code\":\"TOTALLY_BOGUS\",\"amount\":100}]}",
+           "set:discounts=[{\"code\":\"TOTALLY_BOGUS\",\"amount\":100}]",
            "corrupt-json", "empty"]),
 ]

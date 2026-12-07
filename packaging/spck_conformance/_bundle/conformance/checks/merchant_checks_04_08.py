@@ -89,7 +89,7 @@ def p_replacement(r, ctx):
         return DEVIATION                          # replaced code still applied
     # discounts.codes is input; a business need not return it, so its absence is not
     # graded. Where it IS returned, the replaced code must be gone from it too.
-    if isinstance(codes, list) and up(a) in {up(c) for c in codes}:
+    if isinstance(codes, list) and up(a) in {up(c) for c in codes if isinstance(c, str)}:
         return DEVIATION
     return CLEAN if up(b) in applied_codes else DEVIATION
 

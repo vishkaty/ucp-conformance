@@ -6265,9 +6265,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "sentence",
      "requirement": "For Update Cart (full replacement), the platform MUST send the entire cart resource",
-     "source": "ucp:docs/specification/cart.md#L176",
+     "source": "ucp:docs/specification/cart.md#L176-L178",
      "covered_by": [
       "merchant_checks_04_08_cartupdate.py"
      ],
@@ -6568,7 +6568,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Empty search returns products:[] with no messages (not an error)",
      "source": "ucp:docs/specification/catalog/index.md#L191",
      "covered_by": [
@@ -6682,9 +6682,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "For get_product / catalog/product, an unknown identifier (NOT_FOUND) returns HTTP 200 with ucp.status:\"error\" and a descriptive message",
-     "source": "ucp:docs/specification/catalog/rest.md#L464",
+     "source": "ucp:docs/specification/catalog/rest.md#L464-L467",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -6698,9 +6698,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "All application-level outcomes (incl. not-found) return HTTP 200 with the UCP envelope and optional messages array",
-     "source": "ucp:docs/specification/catalog/rest.md#L513",
+     "source": "ucp:docs/specification/catalog/rest.md#L513-L514",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -6746,7 +6746,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST support cursor-based pagination with default limit of 10",
      "source": "ucp:docs/specification/catalog/rest.md#L574",
      "covered_by": [
@@ -6762,7 +6762,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 200 for lookup requests; unknown identifiers result in fewer products returned",
      "source": "ucp:docs/specification/catalog/rest.md#L575",
      "covered_by": [
@@ -6778,7 +6778,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 400 with request_too_large error for requests exceeding batch size limits",
      "source": "ucp:docs/specification/catalog/rest.md#L576",
      "covered_by": [
@@ -6944,9 +6944,9 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Disclosure warnings (presentation:\"disclosure\") carry notices that platforms must not hide or dismiss",
-     "source": "ucp:docs/specification/catalog/index.md#L168",
+     "source": "ucp:docs/specification/catalog/index.md#L168-L169",
      "covered_by": [],
      "exempt_reason": "Binds platform rendering of disclosure-presentation catalog warnings (index.md L168): hiding or dismissing a notice happens in the platform's UI after the protocol exchange ends, leaving no wire trace the suite could observe."
     },
@@ -7066,9 +7066,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "After a checkout session reaches state completed it is considered immutable",
-     "source": "ucp:docs/specification/checkout.md#L540",
+     "source": "ucp:docs/specification/checkout.md#L540-L541",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -7085,7 +7085,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Create Checkout initiates a new checkout session via POST /checkout-sessions",
      "source": "ucp:docs/specification/checkout-rest.md#L48",
      "covered_by": [
@@ -7104,7 +7104,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Get Checkout retrieves current state via GET /checkout-sessions/{id}",
      "source": "ucp:docs/specification/checkout-rest.md#L49",
      "covered_by": [
@@ -7123,7 +7123,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Update Checkout updates a session via PUT /checkout-sessions/{id}",
      "source": "ucp:docs/specification/checkout-rest.md#L50",
      "covered_by": [
@@ -7142,7 +7142,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Complete Checkout places the order via POST /checkout-sessions/{id}/complete",
      "source": "ucp:docs/specification/checkout-rest.md#L51",
      "covered_by": [
@@ -7161,7 +7161,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Cancel Checkout cancels a session via POST /checkout-sessions/{id}/cancel",
      "source": "ucp:docs/specification/checkout-rest.md#L52",
      "covered_by": [
@@ -7193,9 +7193,9 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Each PUT replaces the entire session; clients must include all previously set fields they wish to retain",
-     "source": "ucp:docs/specification/checkout-rest.md#L197",
+     "source": "ucp:docs/specification/checkout-rest.md#L196-L197",
      "covered_by": [],
      "exempt_reason": "Client obligation: clients MUST include all previously set fields on PUT. Not observable on a business response."
     },
@@ -7206,9 +7206,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Complete Checkout response is the checkout object with the order field populated",
-     "source": "ucp:docs/specification/checkout.md#L595",
+     "source": "ucp:docs/specification/checkout.md#L595-L598",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -7422,9 +7422,9 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Protocol errors return appropriate HTTP status (401/403/409/429/503) with JSON body containing code and content",
-     "source": "ucp:docs/specification/checkout-rest.md#L1273",
+     "source": "ucp:docs/specification/checkout-rest.md#L1273-L1274",
      "covered_by": [
       "merchant_checks_04_08_receiver.py"
      ],
@@ -7441,7 +7441,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Business outcomes (including unavailable merchandise) return HTTP 200 with the UCP envelope and messages array",
      "source": "ucp:docs/specification/checkout-rest.md#L1275",
      "covered_by": [
@@ -7457,9 +7457,9 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On create with all items unavailable, response carries ucp.status:error with messages and no resource body",
-     "source": "ucp:docs/specification/checkout.md#L141",
+     "source": "ucp:docs/specification/checkout.md#L141-L144",
      "covered_by": [
       "merchant_checks_04_08_receiver.py"
      ],
@@ -7608,7 +7608,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Submitting discounts.codes replaces any previously submitted codes (replacement semantics)",
      "source": "ucp:docs/specification/discount.md#L133",
      "covered_by": [
@@ -7627,7 +7627,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Sending an empty array codes:[] removes all discount codes",
      "source": "ucp:docs/specification/discount.md#L134",
      "covered_by": [
@@ -7646,7 +7646,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount codes are matched case-insensitively by the business",
      "source": "ucp:docs/specification/discount.md#L135",
      "covered_by": [
@@ -7665,7 +7665,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "discounts.applied contains all active discounts (code-based + automatic)",
      "source": "ucp:docs/specification/discount.md#L139",
      "covered_by": [
@@ -7684,7 +7684,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Rejected codes are communicated via the messages[] array",
      "source": "ucp:docs/specification/discount.md#L140",
      "covered_by": [
@@ -7700,7 +7700,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts are reflected in totals[] and line_items[].totals[]",
      "source": "ucp:docs/specification/discount.md#L141",
      "covered_by": [
@@ -7734,7 +7734,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts appear in discounts.applied with automatic:true and no code field",
      "source": "ucp:docs/specification/discount.md#L189",
      "covered_by": [
@@ -7750,7 +7750,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts cannot be removed by the platform",
      "source": "ucp:docs/specification/discount.md#L191",
      "covered_by": [
@@ -7827,9 +7827,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "If a discount has allocations pointing to line items it contributes to items_discount; otherwise (no allocations, or shipping/fees allocations) it contributes to discount",
-     "source": "ucp:docs/specification/discount.md#L298",
+     "source": "ucp:docs/specification/discount.md#L298-L300",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7843,9 +7843,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invariant: totals[type=items_discount].amount equals sum of line_items[].totals[type=items_discount].amount",
-     "source": "ucp:docs/specification/discount.md#L307",
+     "source": "ucp:docs/specification/discount.md#L307-L308",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7859,9 +7859,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts in discounts.applied are positive integers (value of the discount)",
-     "source": "ucp:docs/specification/discount.md#L313",
+     "source": "ucp:docs/specification/discount.md#L313-L314",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7875,9 +7875,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount entries in totals[] are negative (strictly < 0); the sign is schema-enforced",
-     "source": "ucp:docs/specification/discount.md#L314",
+     "source": "ucp:docs/specification/discount.md#L314-L315",
      "covered_by": [
       "area_04_08_discount.py"
      ],
@@ -7891,7 +7891,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Invariant: sum of allocations[].amount equals applied_discount.amount",
      "source": "ucp:docs/specification/discount.md#L124",
      "covered_by": [
@@ -8026,9 +8026,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When multiple codes are submitted and one is invalid, only the valid discount is applied (accept-one-reject-one); rejected appears in messages[] not applied",
-     "source": "ucp:docs/specification/discount.md#L490",
+     "source": "ucp:docs/specification/discount.md#L490-L491",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -8045,9 +8045,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When the consent extension is supported, the buyer object in checkout is extended with a consent field containing boolean consent states",
-     "source": "ucp:docs/specification/buyer-consent.md#L27",
+     "source": "ucp:docs/specification/buyer-consent.md#L27-L28",
      "covered_by": [
       "area_04_08_discount.py"
      ],
@@ -8443,9 +8443,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "ucp.status is the shape discriminator: 'success' carries the expected payload, 'error' carries error information instead.",
-     "source": "ucp:docs/specification/checkout.md#L120",
+     "source": "ucp:docs/specification/checkout.md#L120-L122",
      "covered_by": []
     },
     {
@@ -8538,7 +8538,7 @@
      "testability": "manual",
      "status": "exempt",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].title is the required primary label that distinguishes the option from its siblings",
      "source": "ucp:docs/specification/fulfillment.md#L168",
      "covered_by": [],
@@ -8590,7 +8590,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].total is the required price in minor units and may be null if not yet available",
      "source": "ucp:docs/specification/fulfillment.md#L170",
      "covered_by": []
@@ -8667,9 +8667,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Identity linking uses OAuth 2.0 as the v1 auth mechanism.",
-     "source": "ucp:docs/specification/identity-linking.md#L34-L35",
+     "source": "ucp:docs/specification/identity-linking.md#L34-L36",
      "covered_by": [
       "merchant_checks_04_08_oauth.py"
      ],
@@ -9890,7 +9890,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A resolved-but-unfetchable profile (timeout/non-2xx) maps to profile_unreachable, HTTP 424.",
      "source": "ucp:docs/specification/overview.md#L697",
      "covered_by": [
@@ -9906,7 +9906,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A fetched profile that is not valid JSON or violates schema maps to profile_malformed, HTTP 422.",
      "source": "ucp:docs/specification/overview.md#L698",
      "covered_by": [
@@ -9923,7 +9923,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A request whose platform profile URL is malformed, MISSING, or unresolvable is rejected with invalid_profile_url (REST 400 / MCP -32001)",
      "source": "ucp:docs/specification/overview.md#L696",
      "covered_by": [
@@ -10043,9 +10043,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
-     "source": "ucp:docs/specification/order.md#L107",
+     "source": "ucp:docs/specification/order.md#L107-L108",
      "covered_by": [
       "merchant_checks_04_08_order.py"
      ],
@@ -10841,7 +10841,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses MUST validate handler_id before processing (ensure handler is in the advertised set)",
      "source": "ucp:docs/specification/overview.md#L1513",
      "covered_by": [
@@ -11566,9 +11566,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "UCP signs and verifies HTTP messages using RFC 9421 HTTP Message Signatures across all HTTP-based transports.",
-     "source": "ucp:docs/specification/signatures.md#L42",
+     "source": "ucp:docs/specification/signatures.md#L42-L43",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11598,9 +11598,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The algorithm is derived from the key's crv field in the JWK; alg is NOT included in Signature-Input parameters.",
-     "source": "ucp:docs/specification/signatures.md#L97",
+     "source": "ucp:docs/specification/signatures.md#L97-L98",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11630,9 +11630,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Public keys are published in the signing_keys array of the party's UCP profile at /.well-known/ucp.",
-     "source": "ucp:docs/specification/signatures.md#L135",
+     "source": "ucp:docs/specification/signatures.md#L135-L136",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11646,7 +11646,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "During key rotation, continue accepting signatures from old keys for a grace period of minimum 7 days.",
      "source": "ucp:docs/specification/signatures.md#L146",
      "covered_by": [
@@ -11691,7 +11691,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Content-Digest header is required when a request/response has a body.",
      "source": "ucp:docs/specification/signatures.md#L172",
      "covered_by": [
@@ -11707,7 +11707,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Signature-Input and Signature headers are required on requests and responses.",
      "source": "ucp:docs/specification/signatures.md#L170",
      "covered_by": [
@@ -11723,7 +11723,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include @method, @authority, and @path (all Required).",
      "source": "ucp:docs/specification/signatures.md#L193",
      "covered_by": [
@@ -11742,7 +11742,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include content-digest and content-type when the request has a body.",
      "source": "ucp:docs/specification/signatures.md#L199",
      "covered_by": [
@@ -11761,7 +11761,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "idempotency-key MUST be a signed component for POST, PUT, DELETE, PATCH requests.",
      "source": "ucp:docs/specification/signatures.md#L198",
      "covered_by": [
@@ -11780,7 +11780,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "@query MUST be a signed component if the request has query parameters.",
      "source": "ucp:docs/specification/signatures.md#L196",
      "covered_by": [
@@ -11799,7 +11799,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "ucp-agent MUST be a signed component if the UCP-Agent header is present.",
      "source": "ucp:docs/specification/signatures.md#L197",
      "covered_by": [
@@ -11834,7 +11834,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components use @status instead of @method (Required).",
      "source": "ucp:docs/specification/signatures.md#L285",
      "covered_by": [
@@ -11850,7 +11850,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components MUST include content-digest and content-type if the response has a body.",
      "source": "ucp:docs/specification/signatures.md#L292",
      "covered_by": [
@@ -11866,7 +11866,7 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Idempotency-Key must have minimum 128 bits of entropy (e.g., UUID v4, 22+ char alphanumeric).",
      "source": "ucp:docs/specification/signatures.md#L482",
      "covered_by": [],
@@ -11879,7 +11879,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Server storage of idempotency keys must be a minimum of 24 hours, recommended 48 hours.",
      "source": "ucp:docs/specification/signatures.md#L484",
      "covered_by": [
@@ -11895,7 +11895,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On idempotency storage failure, fail closed (reject request with 503).",
      "source": "ucp:docs/specification/signatures.md#L486",
      "covered_by": [
@@ -11911,7 +11911,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On duplicate idempotency key, return cached response and do not re-execute.",
      "source": "ucp:docs/specification/signatures.md#L485",
      "covered_by": [
@@ -11949,7 +11949,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_missing maps to HTTP 401 (required signature header/field not present).",
      "source": "ucp:docs/specification/signatures.md#L551",
      "covered_by": [
@@ -11965,7 +11965,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_invalid maps to HTTP 401 (signature verification failed).",
      "source": "ucp:docs/specification/signatures.md#L552",
      "covered_by": [
@@ -11981,7 +11981,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "key_not_found maps to HTTP 401 (key ID not found in signer's signing_keys).",
      "source": "ucp:docs/specification/signatures.md#L553",
      "covered_by": [
@@ -11997,7 +11997,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "digest_mismatch maps to HTTP 400 (body digest doesn't match Content-Digest header).",
      "source": "ucp:docs/specification/signatures.md#L554",
      "covered_by": [
@@ -12013,7 +12013,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "algorithm_unsupported maps to HTTP 400 (signature algorithm not supported).",
      "source": "ucp:docs/specification/signatures.md#L555",
      "covered_by": [

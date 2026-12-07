@@ -11,7 +11,7 @@ Classes (row.normative_basis):
   sentence    a MANDATORY keyword (MUST / MUST NOT / SHALL / SHALL NOT / REQUIRED) is in
               the quote itself (emphasis stripped)
   pseudocode  every cited line sits inside a code fence (an algorithm the prose specifies)
-  table       a "Yes" / "MUST" cell in a column headed Required / Cond. (review outcome)
+  table       a "Yes" / "MUST" / "Cond." cell in a column headed Required (review outcome)
   bullet      a list item under a keyword lead-in (review outcome)
   definition  a definitional sentence — downgrade candidate (review outcome; sign-off)
   inferred    a MUST inferred from context — kept only with a written justification

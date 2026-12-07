@@ -62,7 +62,7 @@ easy to get backwards, so it is written out here rather than left in the tool:
 | `sentence` | a mandatory keyword (MUST / MUST NOT / SHALL / SHALL NOT / REQUIRED) in the quote itself | mechanically |
 | `schema` | the quote is a schema constraint, source under `source/` | mechanically |
 | `pseudocode` | every cited line sits inside a code fence, an algorithm the prose specifies | mechanically |
-| `table` | a `Yes` or `MUST` cell in a column headed Required or Cond. | review outcome |
+| `table` | a `Yes`, `MUST` or `Cond.` cell in a column headed Required | review outcome |
 | `bullet` | a list item under a keyword bearing lead-in | review outcome |
 | `definition` | a definitional sentence; a downgrade candidate | review outcome, needs a sign-off |
 | `inferred` | a MUST inferred from context, kept only with a written justification | review outcome, needs a sign-off |
@@ -78,14 +78,42 @@ text and carry no basis at all, since only mandatory rows get one; and IDM-005 d
 exist at those pins.
 
 And `bullet` does NOT mean "the quote is a list item". Counting the quotes that BEGIN,
-after optional indent, with a list marker, 172 rows qualify and 107 of them carry a
-basis: 98 are `sentence`, 6 are `bullet` and 3 are `definition`. The six `bullet` rows
-are IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins. What matters is
+after optional indent, with a list marker, 172 rows qualify and 111 of them carry a
+basis: 98 are `sentence`, 9 are `bullet` and 4 are `definition`. The nine `bullet` rows
+are IDM-002, IDM-003 and IDM-004 at each of the two 2026-01 pins, and CAT-024, CAT-025
+and CAT-026 at 2026-04-08 (ruled 2026-12-06). What matters is
 whether the lead-in carries the keyword, not whether the quote is a bullet. The counts
 name their detector because a count with an unstated one is not reproducible, and the
-six are enumerated as well because a bare count goes stale on the next relabel, as one
-did here when CHK-017 left this class. Widening either class to key on construct would
+nine are enumerated as well because a bare count goes stale on the next relabel, as one
+did here when CHK-017 left this class and again when the three CAT rows joined it. Widening either class to key on construct would
 move rows into a class that needs no sign-off, routing them around decision 29.
+
+And a `Cond.` CELL in a column headed Required DOES qualify as `table`, ruled by the
+owner on 2026-12-06. The class wording named Cond. as a marker, and across the four
+vendored trees no table has a column headed Cond. at all, so the marker can only refer
+to a cell value: counting pipe tables that carry a delimiter row, outside code fences,
+in every `.md` of the four vendored trees gives 496 tables (75 at 2026-01-11, 91 at
+2026-01-23, 149 at 2026-04-08, 181 at 2026-08-25) and zero header rows containing
+"cond"; it occurs only as a cell value, on 10 lines at 2026-04-08 and 12 at 2026-08-25.
+Narrower and wider detectors (`docs/` only, 490; fenced tables included, 504) agree on
+the zero. Six rows rest on this reading, in three different tables of `signatures.md`,
+each with a column headed Required: SIG-012 is the `Content-Digest` row of the Headers
+table (L168), reading `Cond.*`; SIG-017, SIG-018, SIG-016 and SIG-015 are component
+rows of the REST Request Signing table (L191), reading `Cond.\*`, `Cond.\**`,
+`Cond.\***` and `Cond.†`; SIG-021 is a component row of the REST Response Signing
+table (L289), reading `Cond.*`. In each the footnote that resolves the condition uses
+the word Required. A weaker cell, `Optional` or a bare `SHOULD`, does not qualify, and
+neither does a table with no Required column, which stays `definition` or `inferred`.
+
+And `definition` carries a second condition that is as load bearing as the first and was
+not written down here until 2026-12-06: the sentence must be the ONLY place the shape,
+binding or term is stated at that pin. Read literally, a statement that also appears in
+a file under `source/` is not a `definition`, which is why CHK-018 to CHK-022 and DSC-032
+are `inferred` at 2026-04-08 while the same five table rows and the same consent sentence
+are `definition` at the two 2026-01 pins: `rest.openapi.json` declares those verbs and
+paths. The divergence is a change of reading and not a difference between the pins (the
+01 era OpenAPI files declare them too), it is recorded in `DECISIONS.md` row 50, and it
+routes nothing around review, because `definition` and `inferred` need the same sign-off.
 
 ## Verdict rule reminder
 A MUST row → `deviation` when violated (blocks aggregate green). SHOULD → `advisory`.
