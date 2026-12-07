@@ -1,5 +1,5 @@
 {
- "_about": "Carry-forward ledger 2026-04-08 -> 2026-08-25 (D2-09 / PLAN-v3 §2.4, D2 design §A15): every 2026-04-08 row accounted exactly once. Generated once from the 2026-08-25 rows' `lineage` (P1-REPORT dispositions) + the D2-02 merges + P1's DEAD table with mechanical search terms; maintained by hand from here (a new disposition is a reviewed edit). Verified by conformance/selfcheck/verify_carry_forward.py (gate `carry-forward`). Reverse direction (D2-15): 2026-04-08 rows with lineage.disposition `backported` from 2026-08-25 are checked against their 2026-08-25 source row and are NOT part of the 482.",
+ "_about": "Carry-forward ledger 2026-04-08 -> 2026-08-25 (D2-09 / PLAN-v3 §2.4, D2 design §A15): every 2026-04-08 row accounted exactly once. Generated once from the 2026-08-25 rows' `lineage` (P1-REPORT dispositions) + the D2-02 merges + P1's DEAD table with mechanical search terms; maintained by hand from here (a new disposition is a reviewed edit). Verified by conformance/selfcheck/verify_carry_forward.py (gate `carry-forward`). Reverse direction (D2-15): 2026-04-08 rows with lineage.disposition `backported` from 2026-08-25 are checked against their 2026-08-25 source row and are NOT part of the 482. CORRECTED 2026-12-06 (decision 52): the DSC-029 entry is removed, because DSC-029 is no longer a 2026-04-08 row. It was merged into DSC-006 AT 2026-04-08 on that date, the same dedupe this ledger already recorded for the 08-25 transition, so nothing is left for this ledger to account, and a disposition for a row that does not exist is exactly what verify_carry_forward reds on. The merge is recorded in coverage/retirements.json and on the DSC-006 row.",
  "from": "2026-04-08",
  "to": "2026-08-25",
  "spec_pins": {
@@ -676,13 +676,6 @@
   {
    "id": "DSC-028",
    "disposition": "carried"
-  },
-  {
-   "id": "DSC-029",
-   "disposition": "merged",
-   "into": "DSC-006",
-   "on": "2026-09-10",
-   "reason": "D2-02 (A2) register dedupe: same normalized quote + source + keyword as the surviving row"
   },
   {
    "id": "DSC-030",

@@ -125,7 +125,7 @@
       "official_oracle": true,
       "browser_capable": true,
       "schema_enforced": false,
-      "notes": "Oracle: business_logic_test.py test_discount_flow asserts applied present and applied[0].code (suite is spec-2026-01-23). applied is response-only (ucp_request:omit, discount.json#L99)",
+      "notes": "Oracle: business_logic_test.py test_discount_flow asserts applied present and applied[0].code (suite is spec-2026-01-23). applied is response-only (ucp_request:omit, discount.json#L99) [2026-12-06 decision 52] DSC-029 merged here, the same dedupe 2026-08-25 applied on 2026-09-10: the two rows carried the same quote, source and keyword (discount.md L139), and DSC-029 stated it as accept-both, which the text does not require (AMB-015: discount.md L180 defines discount_code_combination_disallowed for refusing to combine). This row keeps the clause the quote supports, that applied contains all ACTIVE discounts. The check that cited DSC-029, discount.multiple_accept_both, now cites this row and grades the sound property: every code the business applied appears in applied, and a code it did not apply is accounted for by a message.",
       "role": "business",
       "role_provenance": "review:role-adjudication-2026-09-11",
       "normative_basis": "inferred",
@@ -597,26 +597,6 @@
       "role": "both",
       "role_provenance": "agent-lock",
       "normative_basis": "schema"
-    },
-    {
-      "id": "DSC-029",
-      "requirement": "Multiple valid discount codes are both applied (accept-both)",
-      "keyword": "MUST",
-      "source": "ucp:docs/specification/discount.md#L139",
-      "quote": "`discounts.applied` contains all active discounts (code-based + automatic)",
-      "versions": [
-        "2026-04-08"
-      ],
-      "transport": [
-        "rest"
-      ],
-      "testability": "testable",
-      "official_oracle": true,
-      "browser_capable": true,
-      "schema_enforced": false,
-      "notes": "Oracle: test_multiple_discounts_accepted asserts len(applied)==2 and both codes present. Quote cites the applied-contains-all-active rule (suite is spec-2026-01-23)",
-      "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
     },
     {
       "id": "DSC-030",

@@ -704,11 +704,12 @@
       "version": "2026-04-08",
       "file": "docs/specification/overview.md",
       "line": 1995,
-      "class": "non-normative",
-      "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance describing how the protocol itself may change across versions, not a runtime obligation on a conforming implementation. FAILED REVIEW 2026-12-06, label only, no implementation duty hidden: the substance holds, since the line binds whoever revises the protocol rather than any implementation, and the 2026-08-25 rewrite says the same of itself. But it sits in a normative Versioning section and IS a requirement, so `non-normative` is the wrong claim, and no honest class exists for it: `spec-authoring` is refused by the gate because VALID_AUTHORED_DOCS has no protocol or capability spec value. 2026-08-25 rows the comparable governance MUST as OVR-074 with role spec-author. Two ways out, both owner decisions: add an authored_doc value such as protocol-spec, or row it as role spec-author and exempt it. NOT re-clocked, so the choice is not deferred silently.",
-      "review_by": "2026-12-07",
+      "class": "spec-authoring",
+      "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance describing how the protocol itself may change across versions, not a runtime obligation on a conforming implementation. FAILED REVIEW 2026-12-06, label only, no implementation duty hidden: the substance holds, since the line binds whoever revises the protocol rather than any implementation, and the 2026-08-25 rewrite says the same of itself. But it sits in a normative Versioning section and IS a requirement, so `non-normative` is the wrong claim, and no honest class exists for it: `spec-authoring` is refused by the gate because VALID_AUTHORED_DOCS has no protocol or capability spec value. 2026-08-25 rows the comparable governance MUST as OVR-074 with role spec-author. Two ways out, both owner decisions: add an authored_doc value such as protocol-spec, or row it as role spec-author and exempt it. NOT re-clocked, so the choice is not deferred silently. RESOLVED 2026-12-06 under owner decision 54: re-classed to `spec-authoring` with authored_doc protocol-spec, a value added to the closed vocabulary for exactly this case, since the line IS a requirement (so `non-normative` is false) and binds whoever revises the protocol rather than any implementation. The vocabulary stays closed: validate_completeness_matcher still reds an unknown value, and the new case reds if protocol-spec is removed again (kill tested 2026-12-06). 2026-08-25 rows the comparable governance MUST as OVR-074, role spec-author. Re-clocked to 2027-03-06.",
+      "review_by": "2027-03-06",
       "spec_pin": "a25a4a24",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "authored_doc": "protocol-spec"
     },
     {
       "version": "2026-04-08",
@@ -862,11 +863,12 @@
       "version": "2026-01-11",
       "file": "docs/specification/overview.md",
       "line": 1124,
-      "class": "non-normative",
-      "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance, not a runtime obligation. FAILED REVIEW 2026-12-06: the 2026-01-11 twin of waivers[46], same finding, same two owner options. NOT re-clocked.",
-      "review_by": "2026-12-07",
+      "class": "spec-authoring",
+      "reason": "'The following changes MUST NOT be introduced without a new version:' (breaking-changes list) is spec-evolution governance, not a runtime obligation. FAILED REVIEW 2026-12-06: the 2026-01-11 twin of waivers[46], same finding, same two owner options. NOT re-clocked. RESOLVED 2026-12-06 under owner decision 54: re-classed to `spec-authoring` with authored_doc protocol-spec, a value added to the closed vocabulary for exactly this case, since the line IS a requirement (so `non-normative` is false) and binds whoever revises the protocol rather than any implementation. The vocabulary stays closed: validate_completeness_matcher still reds an unknown value, and the new case reds if protocol-spec is removed again (kill tested 2026-12-06). 2026-08-25 rows the comparable governance MUST as OVR-074, role spec-author. Re-clocked to 2027-03-06.",
+      "review_by": "2027-03-06",
       "spec_pin": "806a5b74",
-      "clock_tier": "pin-only"
+      "clock_tier": "pin-only",
+      "authored_doc": "protocol-spec"
     },
     {
       "version": "2026-01-11",
@@ -1844,8 +1846,8 @@
       "line": 237,
       "class": "duplicate",
       "duplicate_of": "CHK-067",
-      "reason": "'new Update Checkout request in that state, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.' is the same clause CHK-067 already quotes verbatim ('If the Business receives a new Update Checkout request, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.'), restated in the REST binding's own prose paragraph rather than a second rule. FAILED REVIEW 2026-12-06, and the worst of the set: this is a BUSINESS duty discharged against a PLATFORM row. The textual claim is true, CHK-067 quotes the sentence verbatim, but CHK-067 is role platform with provenance agent-lock, and matrix.py counts the merchant lane for business, both and handler only, so this testable, server-observable duty sits outside the 2026-08-25 merchant denominator and the lane rule forbids a merchant check from citing it. Measured: no other row at 2026-08-25 carries the clause. The precedent for the right treatment is CAT-043, an integrated Business MUST plus Platform MUST NOT registered role both. The MCP twin at checkout/mcp.md L395 (idx 153) has the same defect. NOT re-clocked; whether CHK-067 becomes role both or is split is an owner decision, since its role was set by a signed adjudication and it sits in the agent lock.",
-      "review_by": "2026-12-07",
+      "reason": "'new Update Checkout request in that state, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.' is the same clause CHK-067 already quotes verbatim ('If the Business receives a new Update Checkout request, it **MUST** leave the Checkout unchanged and return the current Checkout with a recoverable error Message.'), restated in the REST binding's own prose paragraph rather than a second rule. FAILED REVIEW 2026-12-06, and the worst of the set: this is a BUSINESS duty discharged against a PLATFORM row. The textual claim is true, CHK-067 quotes the sentence verbatim, but CHK-067 is role platform with provenance agent-lock, and matrix.py counts the merchant lane for business, both and handler only, so this testable, server-observable duty sits outside the 2026-08-25 merchant denominator and the lane rule forbids a merchant check from citing it. Measured: no other row at 2026-08-25 carries the clause. The precedent for the right treatment is CAT-043, an integrated Business MUST plus Platform MUST NOT registered role both. The MCP twin at checkout/mcp.md L395 (idx 153) has the same defect. NOT re-clocked; whether CHK-067 becomes role both or is split is an owner decision, since its role was set by a signed adjudication and it sits in the agent lock. RESOLVED 2026-12-06 under owner decision 53: CHK-067 is now role `both` with provenance review:role-adjudication-correction-2026-12-06, on the CAT-043 precedent at this same pin (an integrated Business duty plus Platform prohibition registered as one row with role both). The duplicate claim now holds in lane as well as in text: the business half is inside the 2026-08-25 merchant denominator and a merchant check may cite it. The agent denominator is unchanged, since `both` is an agent-lane role and the lock entry stands. The MCP twin (idx 153, due 2027-02-12) still carries the defect and is named in the correction record. Re-clocked to 2027-03-06.",
+      "review_by": "2027-03-06",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only"
     },

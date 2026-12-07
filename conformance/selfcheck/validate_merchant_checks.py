@@ -736,10 +736,16 @@ def _blank_citation_case():
     reached only through all_checks(), not merchant_checks.CHECKS, which is why a
     count taken from CHECKS said 8 instead of 9. (3) the graded id is real but has
     NO register row at this version: 45 pairs, 23 at 2026-01-11, 21 at 2026-01-23
-    and discount.multiple_accept_both at 2026-08-25, which remaps to DSC-029, a row
-    carry_forward.json records as merged into DSC-006 on 2026-09-10. Shape 3 DOES
-    append results and rc goes to 2, so <failure> is correct there; what was wrong
-    is that the citation printed as `expected  DSC-029:` with nothing after it.
+    and (until 2026-12-06) discount.multiple_accept_both at 2026-08-25, which remapped
+    to DSC-029, a row merged into DSC-006 on 2026-09-10. Shape 3 DOES append results
+    and rc goes to 2, so <failure> is correct there; what was wrong is that the
+    citation printed as `expected  DSC-029:` with nothing after it.
+
+    The shape-3 vehicle is now SYNTHETIC. It used to be that live defect, so fixing the
+    dangling DSC-029 attribution under decision 52 broke this case and the gate redded
+    on its own fixture rather than on a defect. A control for "an unregistered id must
+    say so" must not depend on one existing: the check below carries an id no register
+    carries at any version, so the case holds whether or not a real one is left.
     """
     import sys as _sys, pathlib as _pathlib, io as _io, contextlib as _ctx
     _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "checks"))
@@ -758,9 +764,18 @@ def _blank_citation_case():
     meta = _mrep.req_meta("2026-08-25")
     allc = {c.id: c for c in merchant_checks.all_checks()}
 
-    # shape 3: real id, no row here -> honest text AND still a <failure> (rc is 2)
-    chk = allc.get("discount.multiple_accept_both")
-    graded = list(merchant_checks._rids(chk, "2026-08-25")) if chk else []
+    # shape 3: a graded id with no row HERE -> honest text AND still a <failure> (rc is 2).
+    # Synthetic on purpose (see the docstring): ZZQ-404 is in no register at any version.
+    import engine as _engine
+    def _fetch(_ctx):
+        return _engine.Resp(200, {"Content-Type": "application/json"}, b'{"a": 1}')
+    def _pred(r, _ctx):
+        return _engine.CLEAN if (r.json or {}).get("a") == 1 else _engine.DEVIATION
+    chk = merchant_checks.MCheck("zz.unregistered_citation", ["ZZQ-404"], "MUST", _fetch, _pred,
+                                 ["set:a=9"], capability="dev.ucp.shopping.discount",
+                                 transport="rest")
+    graded = list(merchant_checks._rids(chk, "2026-08-25"))
+    assert graded == ["ZZQ-404"], graded
     blank = [x for x in _mrep._citations(graded, meta) if x.get("unregistered")]
     marked = bool(graded) and len(blank) == len(graded)
     print(f"  {'✓' if marked else '✗'} blank_cite: {chk.id if chk else '?'} grades {graded} "

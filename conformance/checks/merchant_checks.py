@@ -996,14 +996,35 @@ def p_disc_applied_fields(r, ctx):
     return CLEAN
 
 def p_disc_multiple(r, ctx):
-    """DSC-005: multiple valid codes are ALL applied (accept-both)."""
+    """DSC-006@04-08+ / DSC-005@01-era: two valid codes submitted together are either BOTH
+    applied, or the one not applied is REJECTED IN THE OPEN.
+
+    Accept-both on its own is not a requirement (AMB-015, owner decision 52): the quote
+    behind these rows says `discounts.applied` contains all ACTIVE discounts, which is
+    about what a response reports and not about what a business must accept, and
+    discount.md defines `discount_code_combination_disallowed` for exactly the opposite
+    outcome. So a business that applies one code and refuses the other with that code
+    conforms, and a check that demands both deviates on a conformant server.
+
+    What IS graded, and what this predicate holds to: every code the business did apply
+    appears in `applied` (the rowed clause), and a code it did NOT apply is accounted for
+    by a message, so silently swallowing the second code is still a deviation."""
     if r.status != 200:
         return DEVIATION
     ap = _applied(r)
     if not isinstance(ap, list):
         return DEVIATION
-    codes = {d.get("code") for d in ap if isinstance(d, dict)}
-    return CLEAN if {_dvalid(ctx), _dsecond(ctx)} <= codes else DEVIATION
+    applied = {d.get("code") for d in ap if isinstance(d, dict)}
+    first, second = _dvalid(ctx), _dsecond(ctx)
+    if first not in applied:
+        return DEVIATION                 # the single-code case already works; this is a regression
+    if second in applied:
+        return CLEAN                     # both applied: the accept-both outcome, still conformant
+    msgs = (r.json or {}).get("messages")
+    if not isinstance(msgs, list):
+        return DEVIATION                 # second code neither applied nor accounted for
+    return CLEAN if any(isinstance(m, dict) and second in (m.get("content") or "")
+                        for m in msgs) else DEVIATION
 
 def p_disc_reject_one(r, ctx):
     """DSC-007@01-era / DSC-030@04-08+: accept-one-reject-one — the valid code is applied
@@ -1253,12 +1274,18 @@ CHECKS = [
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount",), transport="rest",
            req_ids_map={"2026-04-08": ["DSC-023"], "2026-08-25": ["DSC-023"]}, versions=V_0825),
+    # Renamed in substance, not in id (AMB-015, decision 52): the check no longer requires
+    # accept-both, which the text does not require, but still refuses a silently swallowed
+    # code. Re-mapped off DSC-029, which is retired at 2026-04-08 as a duplicate of DSC-006
+    # and never existed at 2026-08-25, so that attribution dangled.
     MCheck("discount.multiple_accept_both", ["DSC-005"], "MUST", disc_multiple_resp, p_disc_multiple,
            ["status:500", "drop:discounts", "drop:discounts.applied",
-            "set:discounts={\"applied\":[{\"code\":$DVALID}]}", "corrupt-json"],
+            "set:discounts={\"applied\":[{\"code\":$DSECOND}]}",      # the FIRST code vanished
+            "set:discounts={\"applied\":[{\"code\":$DVALID}]}",       # second code swallowed, no message
+            "corrupt-json"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount.second_valid_code",), transport="rest",
-           req_ids_map={"2026-04-08": ["DSC-029"], "2026-08-25": ["DSC-029"]}),
+           req_ids_map={"2026-04-08": ["DSC-006"], "2026-08-25": ["DSC-006"]}),
     MCheck("discount.accept_one_reject_one", ["DSC-007"], "MUST", disc_reject_resp,
            p_disc_reject_one,
            ["status:500", "drop:discounts", "drop:discounts.applied",

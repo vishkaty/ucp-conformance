@@ -60,7 +60,12 @@ PIN_0825_6CAPS = 256        # pinned 2026-09-10 (D1-03 first run: 248); re-pinne
                             # D2-02 merged 3 away (CART-036, DSC-029, PAY-018) -> 248 + 10 - 3 = 255.
                             # Was 353 before the capability map.
 PIN_0123 = 108              # today's value for CAPS_0123 over REST — frozen
-PIN_0408 = 125              # today's value for CAPS6 over REST — frozen
+PIN_0408 = 124              # today's value for CAPS6 over REST — frozen. 125 -> 124 on
+                            # 2026-12-06 (decision 52): DSC-029 was merged into DSC-006 at
+                            # 2026-04-08, the same dedupe 2026-08-25 applied on 2026-09-10 on
+                            # rows sharing quote, source and keyword. The pin moves because one
+                            # mandatory row left the register, never to quiet a gate: the check
+                            # that cited it now cites DSC-006 and still kills.
 PIN_MCP_ONLY_NA = {"transport": 54, "version_scoped": 187, "capability": 2}   # transport 43 -> 53 at D1-16a
                             # (10 REST-only 08-25 MChecks); 53 -> 54 on 2026-09-22 with
                             # discovery.profile_no_redirect_0825, DISC-002's live 08-25 grader;

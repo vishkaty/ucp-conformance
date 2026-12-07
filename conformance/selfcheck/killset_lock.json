@@ -904,10 +904,10 @@
    "n_kills_floor": 3
   },
   "merchant_checks:discount.multiple_accept_both": {
-   "hash": "652d82751fff86e3f0326a54237da10ca8482169105e70f6511fe054f6450f65",
+   "hash": "31788e6c1266d5b3a21b538a704321504329a5975397f9b3919562c5bf862583",
    "kind": "MCheck",
-   "n_kills": 5,
-   "n_kills_floor": 5
+   "n_kills": 6,
+   "n_kills_floor": 6
   },
   "merchant_checks:discount.rejected_via_messages": {
    "hash": "77a80a03d7fadc28110a6aff9a1a7f4586df44803f226e8d3c01da4aa1c02b3e",

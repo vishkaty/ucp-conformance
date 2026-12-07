@@ -99,8 +99,8 @@
      "scope_excluded": 90,
      "waived": {
       "duplicate": 8,
-      "non-normative": 4,
-      "spec-authoring": 3
+      "non-normative": 3,
+      "spec-authoring": 4
      },
      "missed": 0,
      "census_mode": "gate"
@@ -886,7 +886,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "A rejected discount code still appears in discounts.codes (echoed back) but not in discounts.applied.",
+     "requirement": "A rejected discount code does not appear in discounts.applied",
      "source": "ucp:docs/specification/discount.md#L313-L314",
      "covered_by": [
       "area_discount.py",
@@ -3845,7 +3845,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "A rejected discount code still appears in discounts.codes (echoed back) but not in discounts.applied.",
+     "requirement": "A rejected discount code does not appear in discounts.applied",
      "source": "ucp:docs/specification/discount.md#L314-L315",
      "covered_by": [
       "area_discount.py",
@@ -5960,21 +5960,21 @@
   "2026-04-08": {
    "state": "converting",
    "no_further_work": false,
-   "musts": 390,
-   "check": 279,
+   "musts": 389,
+   "check": 278,
    "exempt": 103,
    "gap": 8,
    "accounted_pct": 98,
    "roles": {
     "summary": {
-     "merchant": 316,
+     "merchant": 315,
      "agent": 137,
      "both": 67,
      "other": 4
     },
     "merchant": {
-     "musts": 316,
-     "check": 279,
+     "musts": 315,
+     "check": 278,
      "exempt": 30,
      "gap": 7,
      "gap_by_testability": {
@@ -6001,8 +6001,8 @@
    },
    "by_transport": {
     "rest": {
-     "musts": 364,
-     "check": 272,
+     "musts": 363,
+     "check": 271,
      "exempt": 84,
      "gap": 8
     },
@@ -6039,9 +6039,9 @@
      "scope_excluded": 173,
      "waived": {
       "duplicate": 41,
-      "non-normative": 14,
+      "non-normative": 13,
       "schema-enforced": 1,
-      "spec-authoring": 9
+      "spec-authoring": 10
      },
      "missed": 0,
      "census_mode": "gate"
@@ -6079,7 +6079,7 @@
     "reference-impl"
    ],
    "evidence_breakdown": {
-    "live-wire": 68,
+    "live-wire": 67,
     "discovery-live": 0,
     "fixture-schema": 68,
     "fixture-crypto": 4,
@@ -6088,7 +6088,7 @@
     "reference-impl": 0
    },
    "integrity": {
-    "target_facing": 279,
+    "target_facing": 278,
     "corpus": 0,
     "algorithm": 0
    },
@@ -6119,9 +6119,9 @@
     },
     {
      "area": "discounts-consent",
-     "check": 28,
+     "check": 27,
      "exempt": 1,
-     "musts": 29
+     "musts": 28
     },
     {
      "area": "discovery-and-profile",
@@ -8000,25 +8000,6 @@
      ],
      "evidence": "fixture-schema",
      "reach": []
-    },
-    {
-     "id": "DSC-029",
-     "area": "discounts-consent",
-     "keyword": "MUST",
-     "testability": "testable",
-     "status": "check",
-     "role": "business",
-     "normative_basis": null,
-     "requirement": "Multiple valid discount codes are both applied (accept-both)",
-     "source": "ucp:docs/specification/discount.md#L139",
-     "covered_by": [
-      "merchant_checks.py"
-     ],
-     "evidence": "live-wire",
-     "reach": [
-      "flower-shop-official-sample",
-      "nodejs-reference-sample"
-     ]
     },
     {
      "id": "DSC-030",
@@ -12353,21 +12334,21 @@
    "accounted_pct": 14,
    "roles": {
     "summary": {
-     "merchant": 527,
+     "merchant": 528,
      "agent": 305,
-     "both": 70,
+     "both": 71,
      "other": 19
     },
     "merchant": {
-     "musts": 527,
+     "musts": 528,
      "check": 106,
      "exempt": 0,
-     "gap": 421,
+     "gap": 422,
      "gap_by_testability": {
       "manual": 52,
       "needs-oauth": 12,
       "needs-receiver": 98,
-      "testable": 259
+      "testable": 260
      }
     },
     "agent": {
@@ -14364,7 +14345,7 @@
      "keyword": "MUST",
      "testability": "testable",
      "status": "gap",
-     "role": "platform",
+     "role": "both",
      "normative_basis": "sentence",
      "requirement": "During complete_in_progress, the Platform MUST NOT start a new Update Checkout operation; if the Business receives one anyway, it MUST leave the Checkout unchanged and return the current Checkout with a recoverable error Message.",
      "source": "ucp:docs/specification/shopping/checkout/index.md#L451",
@@ -15050,7 +15031,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "discounts.applied contains all active discounts (code-based + automatic); multiple valid codes are all applied",
+     "requirement": "discounts.applied contains all active discounts (code-based + automatic)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L140",
      "covered_by": [
       "merchant_checks.py"

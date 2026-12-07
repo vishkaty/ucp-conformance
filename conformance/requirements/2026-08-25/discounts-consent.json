@@ -124,7 +124,7 @@
     },
     {
       "id": "DSC-006",
-      "requirement": "discounts.applied contains all active discounts (code-based + automatic); multiple valid codes are all applied",
+      "requirement": "discounts.applied contains all active discounts (code-based + automatic)",
       "keyword": "MUST",
       "source": "ucp:docs/specification/shopping/extensions/discount.md#L140",
       "quote": "`discounts.applied` contains all active discounts (code-based + automatic)",
@@ -138,7 +138,7 @@
       "official_oracle": true,
       "browser_capable": true,
       "schema_enforced": false,
-      "notes": "Carried from 2026-04-08 DSC-006; doc reorganized, text unchanged. official_oracle carried forward per business_logic_test.py test_discount_flow (that suite targets spec-2026-01-23, so it remains only a partial/approximate oracle, now further removed in time from 2026-08-25). [2026-09-10 D2-02/A2] DSC-029 (identical source/quote; 'multiple valid discount codes are both applied') merged here. Oracle carried from DSC-029: business_logic_test.py test_multiple_discounts_accepted (same suite-vintage caveat).",
+      "notes": "Carried from 2026-04-08 DSC-006; doc reorganized, text unchanged. official_oracle carried forward per business_logic_test.py test_discount_flow (that suite targets spec-2026-01-23, so it remains only a partial/approximate oracle, now further removed in time from 2026-08-25). [2026-09-10 D2-02/A2] DSC-029 (identical source/quote; 'multiple valid discount codes are both applied') merged here. Oracle carried from DSC-029: business_logic_test.py test_multiple_discounts_accepted (same suite-vintage caveat). [2026-12-06 owner decision 52, with AMB-015] The clause `multiple valid codes are all applied`, folded into this requirement text when DSC-029 was merged here on 2026-09-10, is REMOVED. The pinned text does not require it: L140 says `discounts.applied` contains all ACTIVE discounts, which is about what a response reports, and the rejection table defines `discount_code_combination_disallowed` for a business that refuses to combine, so a business that applies one valid code and rejects the other with that code conforms. The quote is unchanged, so the row still says what it cites; the check that grades it, discount.multiple_accept_both, was narrowed the same day to the clause the quote supports while still deviating on a code the business neither applies nor reports.",
       "lineage": {
         "from": "2026-04-08",
         "disposition": "carried"

@@ -257,6 +257,16 @@ def check_waiver_class_spec_authoring():
     if not any("authored_doc" in e for e in bad):
         failures.append(f"waiver_class_spec_authoring: an unknown authored_doc value was "
                         f"accepted (errors: {bad})")
+    # protocol-spec (owner decision 54, 2026-12-06): the Versioning / Breaking Changes MUST
+    # binds whoever revises the protocol. Without this value the only labels available were
+    # `non-normative`, which asserts the line is not a requirement at all and is false of a
+    # normative Versioning section, and `spec-authoring` with no fitting document class,
+    # which the gate refuses. The vocabulary stays CLOSED: carrier-pigeon above still reds.
+    proto = validate_waiver({**base, "class": "spec-authoring", "authored_doc": "protocol-spec"})
+    if proto:
+        failures.append(f"waiver_class_spec_authoring: authored_doc protocol-spec was "
+                        f"rejected: {proto} — a governance MUST that binds the specification "
+                        f"itself has no other honest class")
     # the evidence is required ONLY of this class: a duplicate waiver must not start
     # demanding authored_doc (the fix may only add strictness where it belongs)
     other = validate_waiver({**base, "class": "duplicate", "duplicate_of": "OVR-003"})

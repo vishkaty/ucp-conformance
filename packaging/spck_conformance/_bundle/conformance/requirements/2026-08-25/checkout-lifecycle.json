@@ -1522,8 +1522,8 @@
       "browser_capable": true,
       "schema_enforced": false,
       "notes": "NEW at v2026-08-25 (P2b wave 2): row 2 of the same table; two keywords (Platform-side MUST NOT, Business-side MUST) of one integrated contract registered as a single row.",
-      "role": "platform",
-      "role_provenance": "agent-lock",
+      "role": "both",
+      "role_provenance": "review:role-adjudication-correction-2026-12-06",
       "normative_basis": "sentence"
     },
     {

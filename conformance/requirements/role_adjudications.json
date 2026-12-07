@@ -5056,6 +5056,14 @@
    "role": "business",
    "reason": "response-side shape or behaviour: the Business emits this object, computes this value or serves this endpoint; a Platform can only observe it — merchant lane",
    "requirement": "Price requires a non-negative integer amount and an ISO 4217 currency code"
+  },
+  {
+   "version": "2026-08-25",
+   "id": "CHK-067",
+   "role": "both",
+   "batch": "role-adjudication-correction-2026-12-06",
+   "reason": "integrated two-actor contract, widened from platform to both: the row registers two keywords of one contract, the Platform MUST NOT start a new Update Checkout during complete_in_progress AND the Business MUST leave the Checkout unchanged and return it with a recoverable error if it receives one anyway. The business half is response-side and server-observable, so with role platform it sat outside the merchant denominator (matrix.py counts business, both and handler) and the coverage_gate lane rule forbade a merchant check from citing it, which is how a testable duty had no lane. Same shape and same treatment as CAT-043 at this pin, an integrated Business rounding duty plus Platform non-recompute prohibition registered as both",
+   "requirement": "During complete_in_progress, the Platform MUST NOT start a new Update Checkout operation; if the Business receives one anyway, it MUST leave the Checkout unchanged and return the current Checkout with a recoverable error Message"
   }
  ],
  "corrections": [
@@ -5083,6 +5091,25 @@
     "2026-08-25 CNST-009",
     "2026-08-25 PAY-026",
     "2026-08-25 PAY-027"
+   ]
+  },
+  {
+   "batch": "role-adjudication-correction-2026-12-06",
+   "supersedes": "no review batch: CHK-067 carried role_provenance `agent-lock`, so its role came from the agent denominator lock and was never adjudicated",
+   "date": "2026-12-06",
+   "reviewer": "Adversarial review of the register-completeness waiver ledger (delegated, 2026-12-06, no edit authority), which found the defect while re-reviewing waiver idx 151; re-verified in session against the clause read at the 2026-08-25 lock cd78fb38 and against the row fields, the agent denominator lock and matrix.py lane arithmetic before the change",
+   "authority": "owner decision 53, 2026-12-06: the owner chose the CAT-043 precedent (role both) over splitting the row, on the measurement that the waived clause is a Business duty and CHK-067 is the only row at this pin that carries it",
+   "sample": {
+    "of": 1,
+    "reviewed": 1,
+    "fraction": "100%",
+    "method": "the clause and its table read at shopping/checkout/index.md L444-L455 in the vendored 2026-08-25 tree at cd78fb38, with CAT-043 read as the precedent and the CHK-067 row fields, agent_denominator_lock.json membership and the coverage_gate lane rule checked"
+   },
+   "direction": "The one row WIDENS from platform to both. No row is narrowed and none leaves a lane, so the agent denominator is unchanged (both is an agent-lane role, so the existing lock entry stands) and the 2026-08-25 merchant denominator grows by one.",
+   "scope_note": "One row. It is the row waiver idx 151 of register_completeness_waivers.json pointed at, which is how the defect surfaced: the waiver's textual claim was true (CHK-067 quotes the sentence verbatim) while its lane claim was not.",
+   "not_covered": "The MCP twin of the same contract at shopping/checkout/mcp.md L395 (waiver idx 153, due 2027-02-12) carries the identical defect and is NOT corrected here; it is named so the next wave finds it. The 643 unreviewed rows of the 2026-09-11 batch remain unreviewed, as its own correction records.",
+   "ids": [
+    "2026-08-25 CHK-067"
    ]
   }
  ]
