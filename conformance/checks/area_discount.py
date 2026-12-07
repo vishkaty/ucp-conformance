@@ -86,13 +86,12 @@ def chk_reject_one(r):
     if r.status != 200: return DEVIATION
     d = _discounts(r)
     if not isinstance(d, dict): return DEVIATION
-    ap = d.get("applied"); codes = d.get("codes")
-    if not isinstance(ap, list) or not isinstance(codes, list): return DEVIATION
+    ap = d.get("applied")
+    if not isinstance(ap, list): return DEVIATION
     applied_codes = {x.get("code") for x in ap if isinstance(x, dict)}
     if "10OFF" not in applied_codes: return DEVIATION           # valid one applied
     if "INVALID_CODE" in applied_codes: return DEVIATION        # rejected NOT applied
-    if "INVALID_CODE" not in codes: return DEVIATION            # rejected echoed back
-    return CLEAN
+    return CLEAN                    # the echo in discounts.codes is NOT graded (DSC-007 ruling)
 
 def chk_fixed(r):
     # DSC-011: fixed-amount code surfaces code + exact amount (500 minor units).
@@ -106,14 +105,12 @@ def chk_fixed(r):
 def chk_unknown_ignored(r):
     # DSC-007 (surfacing): an unknown-only code is rejected/ignored — echoed in
     # codes but produces no applied discount and no discount total.
-    if r.status != 200: return DEVIATION
+    if r.status != 200 or not isinstance(r.json, dict): return DEVIATION
+    if not (r.json.get("id") and r.json.get("status")): return DEVIATION   # a real checkout body
     d = _discounts(r)
-    if not isinstance(d, dict): return DEVIATION
-    ap = d.get("applied")
-    if ap:  # non-empty applied means the bogus code was (wrongly) applied
+    if isinstance(d, dict) and d.get("applied"):  # the bogus code was (wrongly) applied
         return DEVIATION
-    if _has_discount_total(r): return DEVIATION
-    return CLEAN if isinstance(d.get("codes"), list) and "TOTALLY_BOGUS" in d["codes"] else DEVIATION
+    return DEVIATION if _has_discount_total(r) else CLEAN   # echo NOT graded (DSC-007 ruling)
 
 
 CHECKS = [
@@ -133,9 +130,9 @@ CHECKS = [
     # Accept-one-reject-one: valid applied, invalid echoed in codes but not applied.
     Check("discount.accept_one_reject_one", ["DSC-006", "DSC-007"], "MUST", f_reject_one, chk_reject_one,
           ["status:500", "drop:discounts", "drop:discounts.applied",
-           "drop:discounts.codes",
+           "set:discounts.applied=[]",
            "set:discounts={\"codes\":[\"10OFF\",\"INVALID_CODE\"],\"applied\":[{\"code\":\"10OFF\"},{\"code\":\"INVALID_CODE\"}]}",
-           "set:discounts={\"codes\":[\"10OFF\"],\"applied\":[{\"code\":\"10OFF\"}]}",
+           "set:discounts={\"applied\":[{\"code\":\"INVALID_CODE\"}]}",
            "corrupt-json", "empty"]),
 
     # Fixed-amount discount surfaces exact code + amount.
@@ -147,7 +144,7 @@ CHECKS = [
 
     # Unknown-only code rejected/ignored: echoed in codes, nothing applied, no discount total.
     Check("discount.unknown_code_rejected", ["DSC-007"], "MUST", f_unknown_only, chk_unknown_ignored,
-          ["status:500", "drop:discounts", "drop:discounts.codes",
+          ["status:500", "drop:id", "set:totals=[{\"type\":\"discount\",\"amount\":-100}]",
            "set:discounts={\"codes\":[\"TOTALLY_BOGUS\"],\"applied\":[{\"code\":\"TOTALLY_BOGUS\",\"amount\":100}]}",
            "corrupt-json", "empty"]),
 ]

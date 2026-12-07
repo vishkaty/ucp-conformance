@@ -81,12 +81,17 @@ def p_replacement(r, ctx):
     if r.status != 200:
         return DEVIATION
     codes, ap = _codes(r), _applied(r)
-    if not isinstance(codes, list) or not isinstance(ap, list):
+    if not isinstance(ap, list):
         return DEVIATION
-    if a in codes or any(x.get("code") == a for x in ap if isinstance(x, dict)):
-        return DEVIATION                          # replaced code survived
-    applied_codes = {x.get("code") for x in ap if isinstance(x, dict)}
-    return CLEAN if b in codes and b in applied_codes else DEVIATION
+    up = lambda s: s.upper() if isinstance(s, str) else s      # codes are case-insensitive
+    applied_codes = {up(x.get("code")) for x in ap if isinstance(x, dict)}
+    if up(a) in applied_codes:
+        return DEVIATION                          # replaced code still applied
+    # discounts.codes is input; a business need not return it, so its absence is not
+    # graded. Where it IS returned, the replaced code must be gone from it too.
+    if isinstance(codes, list) and up(a) in {up(c) for c in codes}:
+        return DEVIATION
+    return CLEAN if up(b) in applied_codes else DEVIATION
 
 # ---- DSC-005: codes are matched case-insensitively -----------------------------
 def f_lowercase(ctx):
@@ -208,6 +213,9 @@ CHECKS_04_08 = [
     MCheck("discount.codes_replacement_0408", ["DSC-003"], "MUST", f_replacement, p_replacement,
            ["status:500",
             "set:discounts={\"codes\":[$DVALID,$DSECOND],\"applied\":[{\"code\":$DVALID,\"amount\":100},{\"code\":$DSECOND,\"amount\":100}]}",
+            "set:discounts.applied=[{\"code\":$DVALID,\"title\":\"t\",\"amount\":100},{\"code\":$DSECOND,\"title\":\"t\",\"amount\":100}]",  # old code still applied
+            "set:discounts.applied=[]",                                   # new code NOT applied
+            "set:discounts.codes=[$DVALID,$DSECOND]",                     # where echoed, old code kept
             "drop:discounts", "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount.second_valid_code",), transport="rest", versions=V0408),

@@ -1006,19 +1006,23 @@ def p_disc_multiple(r, ctx):
     return CLEAN if {_dvalid(ctx), _dsecond(ctx)} <= codes else DEVIATION
 
 def p_disc_reject_one(r, ctx):
-    """DSC-006/007: accept-one-reject-one — valid applied; invalid echoed in codes, not applied."""
+    """DSC-007@01-era / DSC-030@04-08+: accept-one-reject-one — the valid code is applied
+    and the rejected code is NOT applied. The echo of the rejected code in discounts.codes
+    is NOT graded: it rests on example narrative alone (discount.md "Rejected discount
+    code"), discount.json types `codes` as optional input, and the register ruling on
+    DSC-007 (normative-basis-adjudication-2026-11-18, owner sample 2026-12-04) says no
+    test may assert it. A response without discounts.codes is conformant."""
     if r.status != 200:
         return DEVIATION
     d = _discounts(r)
     if not isinstance(d, dict):
         return DEVIATION
-    ap, codes = d.get("applied"), d.get("codes")
-    if not isinstance(ap, list) or not isinstance(codes, list):
+    ap = d.get("applied")
+    if not isinstance(ap, list):
         return DEVIATION
     applied_codes = {x.get("code") for x in ap if isinstance(x, dict)}
     if _dvalid(ctx) not in applied_codes:        return DEVIATION   # valid one applied
     if _dinvalid(ctx) in applied_codes:          return DEVIATION   # rejected NOT applied
-    if _dinvalid(ctx) not in codes:              return DEVIATION   # rejected echoed back
     return CLEAN
 
 def p_disc_rejected_msg(r, ctx):
@@ -1030,9 +1034,10 @@ def p_disc_rejected_msg(r, ctx):
     if r.status != 200:
         return DEVIATION
     d = _discounts(r)
-    if not isinstance(d, dict) or _dinvalid(ctx) not in (d.get("codes") or []):
-        return DEVIATION
-    if any(a.get("code") == _dinvalid(ctx) for a in d.get("applied") or []):
+    # the echo in discounts.codes is NOT graded (see p_disc_reject_one); discounts itself
+    # may be absent from a conformant response, so only what IS present is inspected
+    if isinstance(d, dict) and any(isinstance(a, dict) and a.get("code") == _dinvalid(ctx)
+                                   for a in d.get("applied") or []):
         return DEVIATION
     msgs = (r.json or {}).get("messages")
     if not isinstance(msgs, list) or not msgs:
@@ -1041,16 +1046,19 @@ def p_disc_rejected_msg(r, ctx):
                         if isinstance(m, dict)) else DEVIATION
 
 def p_disc_unknown(r, ctx):
-    """DSC-007: an unknown-only code is rejected — echoed in codes, nothing applied, no total."""
-    if r.status != 200:
+    """DSC-007@01-era (the graded clause): an unknown-only code is rejected — nothing
+    applied, no discount total. The echo in discounts.codes is NOT graded (see
+    p_disc_reject_one), and with nothing applied a conformant response may carry no
+    `discounts` member at all, so its presence is not graded either."""
+    # a real checkout body (distinguishes "nothing applied" from a corrupt/error response)
+    if r.status != 200 or not isinstance(r.json, dict):
+        return DEVIATION
+    if not (r.json.get("id") and r.json.get("status")):
         return DEVIATION
     d = _discounts(r)
-    if not isinstance(d, dict):
-        return DEVIATION
-    if d.get("applied"):            return DEVIATION   # bogus code wrongly applied
-    if _has_discount_total(r):      return DEVIATION
-    codes = d.get("codes")
-    return CLEAN if isinstance(codes, list) and _dinvalid(ctx) in codes else DEVIATION
+    if isinstance(d, dict) and d.get("applied"):
+        return DEVIATION                               # bogus code wrongly applied
+    return DEVIATION if _has_discount_total(r) else CLEAN
 
 # ---- the merchant-agnostic check set (2026-01-23 / 2026-04-08 shared core) ---
 CHECKS = [
@@ -1248,7 +1256,8 @@ CHECKS = [
            req_ids_map={"2026-04-08": ["DSC-029"], "2026-08-25": ["DSC-029"]}),
     MCheck("discount.accept_one_reject_one", ["DSC-007"], "MUST", disc_reject_resp,
            p_disc_reject_one,
-           ["status:500", "drop:discounts", "drop:discounts.applied", "drop:discounts.codes",
+           ["status:500", "drop:discounts", "drop:discounts.applied",
+            "set:discounts.applied=[]",                                     # valid code NOT applied
             "set:discounts={\"codes\":[$DVALID,$DINVALID],\"applied\":[{\"code\":$DVALID},{\"code\":$DINVALID}]}",
             "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
@@ -1445,14 +1454,15 @@ CHECKS = [
            p_disc_rejected_msg,
            ["status:500", "drop:messages", "set:messages=[]",
             "set:messages=[{\"type\":\"warning\",\"code\":\"x\",\"content\":\"unrelated\"}]",
-            "set:discounts={\"codes\":[$DVALID],\"applied\":[{\"code\":$DVALID}]}",
+            "set:discounts={\"applied\":[{\"code\":$DVALID},{\"code\":$DINVALID}]}",   # "rejected" code applied
             "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount.rejected_messages",), transport="rest",
            req_ids_map={"2026-04-08": ["DSC-007"], "2026-08-25": ["DSC-007"]}, versions=V_0825),
     MCheck("discount.unknown_code_rejected", ["DSC-007"], "MUST", disc_unknown_resp, p_disc_unknown,
-           ["status:500", "drop:discounts", "drop:discounts.codes",
+           ["status:500", "drop:id",
             "set:discounts={\"codes\":[$DINVALID],\"applied\":[{\"code\":$DINVALID,\"amount\":100}]}",
+            "set:totals=[{\"type\":\"discount\",\"amount\":-100}]",          # priced as if applied
             "corrupt-json", "empty"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount",), transport="rest",
