@@ -1856,6 +1856,35 @@
      "why": "RC-008 and RC-025 were HELD on 2026-12-07 after an adversarial read found each ruling was recorded for a CORRECTED requirement and not for the text as it stands, so the population fell from 65 to 63 and the draw was taken again on the same seed. Nobody had read the first draw, so no human judgement is lost."
     }
    }
+  },
+  {
+   "batch": "coverage-conversion-2026-12-07",
+   "date": "2026-12-07",
+   "reviewer": "Independent adversarial review of the ten new register rows (delegated 2026-12-07, no edit authority), which read OVR-068 against the pin and MEASURED both grounds for its `manual` label as false: DISC-005 `discovery.endpoints_https` has 4 kills and walks every declared service endpoint of every transport, and of the 13 check ids containing https or tls, 6 are on the `never_kill_tested` list and 7 are kill tested. That review named this conversion as the exit. Re-verified in session before recording: the two predicates were read, the kill counts and floors taken from killset_lock.json (4 and 4), and the published figures regenerated rather than predicted (check 278 to 279, gap 9 to 8, manual gap 8 to 7, live-wire 67 to 68).",
+   "spec_reverified": true,
+   "commit": "pending",
+   "notes": "OVR-068 (`All UCP communication MUST occur over HTTPS`, overview.md L1678) converts from GAP to CHECK by attribution to the two KILL TESTED HTTPS checks at this pin, `discovery.endpoints_https` and `discovery.reject_http_profile_url`, 4 kills each. Testability also moves from `manual` to `testable`, because `manual` asserts that no check can observe the obligation and that is false. WHAT THIS SIGN OFF DOES NOT CLAIM, recorded because the quote is a blanket rule and the two checks are not: both grade URL VALUES and not the connection. The checks that grade the connection at this pin carry 0 kills (`transport.https_tls12_minimum`) or sit on the never-kill list with kills (`discovery.profile_https`, 3), so attributing to them would buy a CHECK with no kill. Ungraded: the TLS connection itself, webhook delivery, the platform side of a row whose role is `both`, and any transport whose endpoints the profile does not declare. The residue is a row in docs/LIMITATIONS.md. HISTORY, because the first attempt failed instructively: on 2026-12-07 the row was instead made a pinned testable GAP, which required the `--require testable` branch of matrix.py to subtract the pinned ids; a later independent review measured that this collapses two independent controls into one editable list, so it was reverted and the gate is untouched here. DECISIONS row 60.",
+   "ids": {
+    "2026-04-08": [
+     "OVR-068"
+    ]
+   },
+   "sample": {
+    "of": 1,
+    "size": 1,
+    "fraction": "100%",
+    "method": "the clause read at its own pin, both predicates read, the kill counts taken from the lock rather than from the checks, and every published figure regenerated and compared",
+    "ids": [
+     "2026-04-08 OVR-068"
+    ],
+    "human_review": {
+     "status": "recorded",
+     "by": "owner",
+     "on": "2026-12-07",
+     "note": "the owner gave an explicit go for option c on 2026-12-07 after being shown that option a weakens a gate and that the honest attribution is partial"
+    },
+    "seed": 20261207
+   }
   }
  ]
 }

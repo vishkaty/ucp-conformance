@@ -64,12 +64,18 @@ PIN_0123 = 109              # today's value for CAPS_0123 over REST — frozen. 
                             # for per-capability version compatibility, a keyword occurrence
                             # the old waiver discharged against NEG-014, the protocol version.
                             # The pin moves because a mandatory row entered the register.
-PIN_0408 = 124              # today's value for CAPS6 over REST — frozen. 125 -> 124 on
+PIN_0408 = 125              # today's value for CAPS6 over REST — frozen. 125 -> 124 on
                             # 2026-12-06 (decision 52): DSC-029 was merged into DSC-006 at
                             # 2026-04-08, the same dedupe 2026-08-25 applied on 2026-09-10 on
                             # rows sharing quote, source and keyword. The pin moves because one
                             # mandatory row left the register, never to quiet a gate: the check
                             # that cited it now cites DSC-006 and still kills.
+                            # 124 -> 125 on 2026-12-07 (decision 60, option c): OVR-068 became
+                            # `testable` when it was attributed to two kill tested HTTPS checks,
+                            # so a mandatory row ENTERED this REST denominator. Same shape as
+                            # PIN_0123 108 -> 109 the same day. Unlike the reverted option a, the
+                            # row enters as a CHECK and not as a pinned GAP, so no gate was
+                            # edited and OPEN_TESTABLE_TIER_PINNED still names SIG-039 alone.
 PIN_MCP_ONLY_NA = {"transport": 54, "version_scoped": 187, "capability": 2}   # transport 43 -> 53 at D1-16a
                             # (10 REST-only 08-25 MChecks); 53 -> 54 on 2026-09-22 with
                             # discovery.profile_no_redirect_0825, DISC-002's live 08-25 grader;

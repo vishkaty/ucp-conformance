@@ -21,7 +21,7 @@
       "now": "merged",
       "class": "superseded",
       "date": "2026-12-06",
-      "commit": "pending",
+      "commit": "cd877ec",
       "reason": "Merged into DSC-006 under owner decision 52, the same dedupe 2026-08-25 applied on 2026-09-10 (D2-02 A2): the two rows carried the same normalized quote, source and keyword (discount.md L139), and requirements/2026-08-25/carry_forward.json already recorded DSC-029 as merged into DSC-006 at the 08-25 transition for exactly that reason. The id stated the clause as accept-both, which the pinned text does not require: L139 says `discounts.applied` contains all ACTIVE discounts, which is about what a response reports, and L180 defines `discount_code_combination_disallowed` for a business that refuses to combine, so a business applying one code and rejecting the other with that code conforms (AMB-015). No coverage is lost: the check that cited DSC-029, discount.multiple_accept_both, now cites DSC-006, which is CHECK at this pin, and the same change narrowed it to grade the clause the quote supports while still deviating on a code the business neither applies nor reports.",
       "spec_source": "ucp:docs/specification/discount.md#L139 (applied contains all ACTIVE discounts) with #L180 (discount_code_combination_disallowed)"
     }

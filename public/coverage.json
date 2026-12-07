@@ -6002,9 +6002,9 @@
    "state": "converting",
    "no_further_work": false,
    "musts": 395,
-   "check": 278,
+   "check": 279,
    "exempt": 108,
-   "gap": 9,
+   "gap": 8,
    "accounted_pct": 98,
    "roles": {
     "summary": {
@@ -6015,11 +6015,11 @@
     },
     "merchant": {
      "musts": 316,
-     "check": 278,
+     "check": 279,
      "exempt": 30,
-     "gap": 8,
+     "gap": 7,
      "gap_by_testability": {
-      "manual": 7,
+      "manual": 6,
       "needs-receiver": 1
      }
     },
@@ -6043,9 +6043,9 @@
    "by_transport": {
     "rest": {
      "musts": 367,
-     "check": 271,
+     "check": 272,
      "exempt": 87,
-     "gap": 9
+     "gap": 8
     },
     "mcp": {
      "musts": 10,
@@ -6120,7 +6120,7 @@
     "reference-impl"
    ],
    "evidence_breakdown": {
-    "live-wire": 67,
+    "live-wire": 68,
     "discovery-live": 0,
     "fixture-schema": 68,
     "fixture-crypto": 4,
@@ -6129,12 +6129,12 @@
     "reference-impl": 0
    },
    "integrity": {
-    "target_facing": 278,
+    "target_facing": 279,
     "corpus": 0,
     "algorithm": 0
    },
    "gap_by_testability": {
-    "manual": 8,
+    "manual": 7,
     "needs-receiver": 1
    },
    "areas": [
@@ -6207,10 +6207,10 @@
     },
     {
      "area": "overview",
-     "check": 12,
+     "check": 13,
      "exempt": 9,
-     "gap": 3,
-     "gap_manual": 3,
+     "gap": 2,
+     "gap_manual": 2,
      "musts": 24
     },
     {
@@ -10730,13 +10730,20 @@
      "id": "OVR-068",
      "area": "overview",
      "keyword": "MUST",
-     "testability": "manual",
-     "status": "gap",
+     "testability": "testable",
+     "status": "check",
      "role": "both",
      "normative_basis": "sentence",
      "requirement": "All UCP communication MUST occur over HTTPS.",
      "source": "ucp:docs/specification/overview.md#L1678",
-     "covered_by": []
+     "covered_by": [
+      "merchant_checks_04_08_discovery.py"
+     ],
+     "evidence": "live-wire",
+     "reach": [
+      "flower-shop-official-sample",
+      "nodejs-reference-sample"
+     ]
     },
     {
      "id": "OVR-077",

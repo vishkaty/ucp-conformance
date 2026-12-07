@@ -18,10 +18,10 @@ _CHECK is split by EVIDENCE CLASS — live-wire (kill-tested against an independ
 - GAP/needs-receiver: A2A-001, CHK-015, CHK-039, MCP-002, MCP-003, NEG-009, ORD-011, ORD-017, PAY-018, PAY-022, PAY-024, PAY-025, PAY-028, PAY-030, PAY-031, PAY-032, PAY-033, PAY-034
 - GAP/testable: NEG-022
 
-## 2026-04-08 — 98% accounted (278 check · 108 exempt · 9 gap of 395 MUSTs)
+## 2026-04-08 — 98% accounted (279 check · 108 exempt · 8 gap of 395 MUSTs)
 
-- CHECK by evidence: live-wire 67 · discovery-live 0 · fixture-schema 68 · fixture-crypto 4 · self-referenced 139 · register-selfcheck 0 · reference-impl 0
-- GAP/manual: CAT-035, ERR-006, ERR-034, FUL-017, IDL-062, OVR-013, OVR-014, OVR-068
+- CHECK by evidence: live-wire 68 · discovery-live 0 · fixture-schema 68 · fixture-crypto 4 · self-referenced 139 · register-selfcheck 0 · reference-impl 0
+- GAP/manual: CAT-035, ERR-006, ERR-034, FUL-017, IDL-062, OVR-013, OVR-014
 - GAP/needs-receiver: SIG-039
 
 ## 2026-08-25 — 14% accounted (106 check · 0 exempt · 676 gap of 782 MUSTs)
