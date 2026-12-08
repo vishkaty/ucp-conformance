@@ -812,36 +812,36 @@
       "text": "#741 ), capability names adopted a dotted namespace, request constraints arrived as a first-class negotiation mechanism (",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "ucp PRs #736/#741 (payments + primitives into common/), #655/#744 (request constraints), all merged before tag v2026-08-25 = cd78fb38 (conformance/SOURCES.lock.json spec pin); dotted capability names visible in the vendored tree conformance/.vendor/ucp-2026-08-25/source/schemas/common/payment_terms.json ($id dev.ucp.common.payment.terms). Schema-tree counts on the same page verified against the vendored pin 2026-09-10: shopping/ 42 files, common/ 64 files.",
+      "evidence": "ucp PRs #736/#741 (payments + primitives into common/), #655/#744 (request constraints), all merged before tag v2026-08-25 = cd78fb38 (conformance/SOURCES.lock.json spec pin); dotted capability names visible in the vendored tree conformance/.vendor/ucp-2026-08-25/source/schemas/common/payment_terms.json ($id dev.ucp.common.payment.terms). Schema-tree counts on the same page verified against the vendored pin 2026-09-10: shopping/ 42 files, common/ 64 files. RE-READ 2026-12-08: every cited PR re-checked against the tag commit, which is dated 2026-08-25T13:47:10Z. ucp#736 merged 2026-08-21, #741 2026-08-25T03:29, #655 2026-08-20, #744 2026-08-20, #723 2026-08-20, so all five precede the tag as this evidence says.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-23"
     },
     {
       "id": "LAU-002",
       "text": "Every deep link, bookmark, and doc-anchored citation 404s.",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "ucp#723 docs reorg by vertical: at pin cd78fb38 docs/specification/checkout.md does not exist and docs/specification/shopping/checkout/index.md does (verified in conformance/.vendor/ucp-2026-08-25, 2026-09-10); the register's own citations were re-anchored to the new paths (conformance/requirements/2026-08-25/*.json source fields).",
+      "evidence": "ucp#723 docs reorg by vertical: at pin cd78fb38 docs/specification/checkout.md does not exist and docs/specification/shopping/checkout/index.md does (verified in conformance/.vendor/ucp-2026-08-25, 2026-09-10); the register's own citations were re-anchored to the new paths (conformance/requirements/2026-08-25/*.json source fields). RE-READ 2026-12-08: re-verified in the vendored tree at the pin. docs/specification/checkout.md is ABSENT and docs/specification/shopping/checkout/index.md is PRESENT, so the reorg statement still holds.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-24"
     },
     {
       "id": "LAU-003",
       "text": "Payloads that leaned on loose models: fractional or zero quantities, response-shaped objects passed where a request variant belongs.",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "Generated SDK models at js-sdk 0.4.5+ / ucp-sdk 0.4.5+ enforce integer quantity minimum 1 and split request/update/response classes (python-sdk release 0.4.6, samples#194 quantity-bounds issue -> samples#199); the golden-0825 request-side models re-validate the same shapes (conformance/testbed/golden-0825, R15 in the private gap ledger, not published).",
+      "evidence": "Generated SDK models at js-sdk 0.4.5+ / ucp-sdk 0.4.5+ enforce integer quantity minimum 1 and split request/update/response classes (python-sdk release 0.4.6, samples#194 quantity-bounds issue -> samples#199); the golden-0825 request-side models re-validate the same shapes (conformance/testbed/golden-0825, R15 in the private gap ledger, not published). RE-READ 2026-12-08: still true, and re-measured against the NEW published cuts of 2026-12-04 rather than assumed. ucp-sdk 20260825.0.0 types LineItem.quantity as int with Ge(ge=1), json schema {minimum 1, type integer}, identical to the 0.5.0 control; the @ucp-js/sdk 20260825.0.0 openapi.json carries LineItem.quantity {type integer, minimum 1}. Worth stating because the same regeneration DID drop the conditional constraint families that keep KI-001 open: simple per-field bounds survived, validator-based rules did not.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-25"
     },
     {
       "id": "LAU-004",
       "text": "7 A version-skew window is open.",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "Hazard row 7 of the migration table: at publish (2026-08-27) the reference samples pin 00333a80 (conformance/SOURCES.lock.json reference_sample_server) serves version 2026-04-08 and the published SDK lines are 0.4.x \u2014 the private gap ledger (not published) G8 (version literals) and G12 (no supported_versions negotiation) hold this open; the row's '7' is the table index, not a count.",
+      "evidence": "Hazard row 7 of the migration table: at publish (2026-08-27) the reference samples pin 00333a80 (conformance/SOURCES.lock.json reference_sample_server) serves version 2026-04-08 and the published SDK lines are 0.4.x \u2014 the private gap ledger (not published) G8 (version literals) and G12 (no supported_versions negotiation) hold this open; the row's '7' is the table index, not a count. RE-READ 2026-12-08: the statement is dated to publish (2026-08-27) and stays true as history. Note for a future reader: the reference_sample_server pin named in this evidence has since moved from 00333a80 to 52319dff, so the pin here is the one that was current at publish, not the current one.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-26"
     },
     {
       "id": "LAU-005",
@@ -857,27 +857,27 @@
       "text": "The reference implementations went through a fast hardening cycle in the days around the cut, all in public threads.",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "Every item in the paragraph is a public GitHub thread: samples#193, samples#196, python-sdk#83 (released in ucp-sdk 0.4.6), samples#199, samples#192, conformance#97 \u2014 all linked inline on the page; 'all in public threads' asserts nothing beyond those links.",
+      "evidence": "Every item in the paragraph is a public GitHub thread: samples#193, samples#196, python-sdk#83 (released in ucp-sdk 0.4.6), samples#199, samples#192, conformance#97 \u2014 all linked inline on the page; 'all in public threads' asserts nothing beyond those links. RE-READ 2026-12-08: all six threads still resolve and are closed, with titles matching the hardening cycle described: samples#193, #196, #199, #192, python-sdk#83 and conformance#97.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-03-01"
     },
     {
       "id": "LAU-007",
       "text": "The live tracker pins every requirement it checks to spec lines and re-verifies against the released artifacts; the v2026-08-25 requirement register is being rebuilt against the released text now, and the next edition will carry the numbers.",
       "page": "state-of-ucp/launch-2026-08-25.html",
       "class": "REG",
-      "evidence": "Every register row carries a spec source (path#line at the pinned SHA) verified verbatim by conformance/selfcheck/verify_register.py (run_suite gate register) and cited in public/coverage.json; the 2026-08-25 register is state=converting under rule R-a (D2-06/D5-03) \u2014 'being rebuilt' holds while the version is not live; the 2026-09-01 edition (public/state-of-ucp/history/2026-09-01.json) carried the first numbers.",
+      "evidence": "Every register row carries a spec source (path#line at the pinned SHA) verified verbatim by conformance/selfcheck/verify_register.py (run_suite gate register) and cited in public/coverage.json; the 2026-08-25 register is state=converting under rule R-a (D2-06/D5-03) \u2014 'being rebuilt' holds while the version is not live; the 2026-09-01 edition (public/state-of-ucp/history/2026-09-01.json) carried the first numbers. RE-READ 2026-12-08: the mechanism still holds. verify_register.py, the run_suite `register` gate, passed in the 153 gate run of 2026-12-08, so every register row still carries a spec source verified verbatim at its pinned SHA.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-03-02"
     },
     {
       "id": "CLAIM-COV-005",
       "text": "converting \u2014 no further work planned",
       "page": "coverage.html",
       "class": "REG",
-      "evidence": "Decision 25 (PLAN-v3 \u00a74, CLOSED 2026-09-10): the legacy versions 2026-01-11 (17 needs-receiver GAPs) and 2026-01-23 (18) read `converting` under rule R-a with a data-driven line; the receiver count renders from public/coverage.json $.versions[v].gap_by_testability['needs-receiver'] and the line shows only where the export marks no_further_work (D2-06) \u2014 fallback: only webhook-receiver rows remain open. Pinned by tests/web/unit/coverage_page.test.mjs. review_by = decision 25 re-review at the Wave 1 exit.",
+      "evidence": "Decision 25 (PLAN-v3 \u00a74, CLOSED 2026-09-10): the legacy versions 2026-01-11 (17 needs-receiver GAPs) and 2026-01-23 (18) read `converting` under rule R-a with a data-driven line; the receiver count renders from public/coverage.json $.versions[v].gap_by_testability['needs-receiver'] and the line shows only where the export marks no_further_work (D2-06) \u2014 fallback: only webhook-receiver rows remain open. Pinned by tests/web/unit/coverage_page.test.mjs. review_by = decision 25 re-review at the Wave 1 exit. RE-READ 2026-12-08: re-measured from the export. public/coverage.json still reads state `converting` for both 2026-01-11 and 2026-01-23, so the sentence still matches the data it describes.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-03-03"
     },
     {
       "id": "CLAIM-COV-007",

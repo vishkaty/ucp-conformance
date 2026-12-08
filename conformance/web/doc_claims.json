@@ -7,9 +7,9 @@
       "must_match": "message = `preview \\$\\{passed\\}/\\$\\{total\\}`",
       "must_not_match": "message = \"conformant\"",
       "text": "preview N/M",
-      "evidence": "tests/web/unit/badge.test.mjs 'preview badge message never contains conformant' (web-unit gate) renders an all-clean and a deviating stub profile through functions/api/badge.js and asserts the word never appears; N/M = passed/total of runPreviewChecks. CORRECTED 2026-10-16: this said 4 structural checks until D5-11's id map, and that id map has landed, so the number is no longer fixed here. badge.js documents the real rule at its own print site: M is the COUNTED discovery-stage ids of conformance/web/preview_parity.json, which is the source of truth rather than a count copied into this row",
+      "evidence": "tests/web/unit/badge.test.mjs 'preview badge message never contains conformant' (web-unit gate) renders an all-clean and a deviating stub profile through functions/api/badge.js and asserts the word never appears; N/M = passed/total of runPreviewChecks. CORRECTED 2026-10-16: this said 4 structural checks until D5-11's id map, and that id map has landed, so the number is no longer fixed here. badge.js documents the real rule at its own print site: M is the COUNTED discovery-stage ids of conformance/web/preview_parity.json, which is the source of truth rather than a count copied into this row RE-READ 2026-12-08: still CORRECT. tests/web/unit/badge.test.mjs:130 carries the named test, which renders an all-clean and a deviating stub through functions/api/badge.js and asserts both that /\\bconformant\\b/i never matches and that the message reads preview M/M and preview 0/M, with M taken from the id map.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-17"
     },
     {
       "id": "DOC-ROADMAP-001",
@@ -36,9 +36,9 @@
       "must_not_match": "ucp-conformance@main",
       "bind": "pyproject_base_version",
       "text": "uses: vishkaty/ucp-conformance@v<release>",
-      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims.",
+      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims. RE-READ 2026-12-08: the binding still holds. packaging/pyproject.toml version is 0.4.0, so the snippet must pin @v0.4.0, and README.md does; no @main remains.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-18"
     },
     {
       "id": "DOC-ACTION-002",
@@ -47,9 +47,9 @@
       "must_not_match": "ucp-conformance@main",
       "bind": "pyproject_base_version",
       "text": "uses: vishkaty/ucp-conformance@v<release>",
-      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims.",
+      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims. RE-READ 2026-12-08: the binding still holds. pyproject version 0.4.0 and packaging/README.md pins @v0.4.0; no @main remains.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-19"
     },
     {
       "id": "DOC-ACTION-003",
@@ -58,9 +58,9 @@
       "must_not_match": "ucp-conformance@main",
       "bind": "pyproject_base_version",
       "text": "uses: vishkaty/ucp-conformance@v<release>",
-      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims.",
+      "evidence": "Decision 17/28 (CLOSED 2026-09-10): the Action installs from its own checkout, so the snippet must name the release tag the engine ships as — v + the PEP 440 base of packaging/pyproject.toml's version (0.4.0rc1 and 0.4.0 both pin @v0.4.0). Kill-tested: restoring @main reds docclaims. RE-READ 2026-12-08: the binding still holds. pyproject version 0.4.0 and docs/merchant-conformance.md pins @v0.4.0; no @main remains.",
       "added": "2026-09-10",
-      "review_by": "2026-12-09"
+      "review_by": "2027-02-22"
     }
   ]
 }
