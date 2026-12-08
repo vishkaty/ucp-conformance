@@ -1,17 +1,17 @@
 {
  "_about": "spck.dev KNOWN ISSUES — the single source (PLAN-v3 §2.13, D5-07): every known upstream/program defect we publish, with a reproduction, per-cut status, origin, ledger anchor and clocks. Validated by conformance/ci/validate_known_issues.py (run_suite gate known-issues; ledger cross-ref when ops/ is mounted). Rendered by D5-12's generator in Wave 1; `refuted` rows never exist here (S8d stays in the ledger only). Per-cut status is re-verified by D4-05/D4-06 runs, never hand-edited.",
- "generated": "2026-11-17",
+ "generated": "2026-12-08",
  "spec_pin": "cd78fb38e819de77d9b527d110476eccb876f1bd",
  "issues": [
   {
    "id": "KI-001",
    "artifact": "python-sdk",
    "component": "generated pydantic models (schema constraints)",
-   "symptom": "ucp-sdk 0.5.0 drops four constraint families the pinned 08-25 schemas carry: JWK conditional rules (5), C62 scale, the maxProperties family, discriminator array-retyping. Every published cut predates the fixes.",
+   "symptom": "Every published ucp-sdk cut drops four constraint families the pinned 08-25 schemas carry: JWK conditional rules (5), C62 scale, the maxProperties family, discriminator array-retyping. 20260825.0.0 post-dates the fixes and still drops all seven probes.",
    "repro": {
     "command": "python3 conformance/selfcheck/validate_dual_oracle.py --version 2026-08-25 --pydantic",
     "expected": "each pinned constraint rejects its negative payload",
-    "observed": "Re-run 2026-11-17: 'pydantic-tag 0.5.0: agree 13, acknowledged drops 7, NEW 0, stale 0, expired 0', PASS; python-sdk main shows one report-only divergence. PyPI latest is still ucp-sdk 0.5.0. The command published here previously invoked conformance/.sdk-venvs/ucp-sdk-tag/bin/python, which exits 2 with 'referee unavailable' because that venv has no jsonschema; the script resolves the tag venv itself, so plain python3 is the working form."
+    "observed": "Re-probed 2026-12-08 against the NEW published cut. PyPI latest moved 0.5.0 -> 20260825.0.0 (uploaded 2026-12-04T10:00:15Z), so the earlier clause that PyPI latest is still 0.5.0 is superseded. In an isolated venv at ucp-sdk==20260825.0.0 all 7 known_sdk_drops payloads are ACCEPTED and all 5 controls accept; the control run at 0.5.0 reproduces the documented 7/7 baseline, so the instrument is sound. The models are not inert: a JwkPublicKey missing kty rejects, Unit.scale as a string rejects and a bogus Version format rejects. Validator census in the new package: 0 model_validator, 0 field_validator, 0 extra=forbid, against 274 BaseModel, 218 Field(, 14 pattern=, 53 ge=, 80 le=. So the simple per-field constraints survive and every conditional family is gone. Unit.unit accepting an unknown code is NOT a defect: unit.json at the pin types it as an unconstrained string and expressly permits custom identifiers."
    },
    "status_by_cut": [
     {
@@ -27,6 +27,11 @@
      "cut": "python-sdk main aaf223f (0.0.0.dev0, draft channel, 2026-11-19)",
      "status": "open",
      "evidence": "python-sdk#103 (merged 2026-11-18) regenerated the models as plain DTOs: _generated.py at aaf223f carries 0 model_validator, 0 field_validator and 0 extra=forbid, so all 7 known_sdk_drops payloads are accepted again; 7 of 7 known drops recur and 5 of 5 controls accept, measured 2026-11-25 in a venv installed from aaf223f."
+    },
+    {
+     "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
+     "status": "open",
+     "evidence": "The first published cut that post-dates #89/#91/#93/#96, and it still drops all seven: python-sdk#103 regenerated the models with datamodel-codegen, which removed the validators again, so the reason changed from predating the fixes to the regeneration dropping them. Measured 2026-12-08 in a venv installed from PyPI. The package also collapsed ucp_sdk/models/schemas/ from per-schema modules into one flat _generated.py (333 names re-exported flat, BusinessSchema absent), so pydantic_leg.MODEL_MAP cannot resolve this cut without a map update, and FulfillmentMethod is now a TypeAliasType over a union needing TypeAdapter rather than model_validate."
     }
    ],
    "origin": "theirs",
@@ -35,21 +40,21 @@
     "https://github.com/Universal-Commerce-Protocol/python-sdk/pull/91",
     "https://github.com/Universal-Commerce-Protocol/python-sdk/pull/93"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "G1",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-05",
    "refuted": false
   },
   {
    "id": "KI-002",
    "artifact": "js-sdk",
    "component": "writeCompatibilityDiscoverySchemas / declarations generator",
-   "symptom": "npm @ucp-js/sdk 0.5.1 ships the discovery projection with the extends stub that #55 replaced on the response schema: CapabilityDiscoverySchema.extends is an unconstrained optional string, so a conformant array is rejected and any string accepted. CapabilityResponseSchema rejects it.",
+   "symptom": "npm @ucp-js/sdk 0.5.1 shipped the discovery projection with the extends stub that #55 replaced on the response schema: CapabilityDiscoverySchema.extends was an unconstrained optional string, so a conformant array was rejected and any string accepted.",
    "repro": {
     "command": "npm install @ucp-js/sdk@0.5.1 && npm view @ucp-js/sdk version && node -e 'const s=require(\"@ucp-js/sdk\");const b={name:\"dev.ucp.shopping.checkout\",version:\"2026-08-25\",spec:\"https://ucp.dev/specification/checkout\",schema:\"https://ucp.dev/schemas/shopping/checkout.json\"};console.log(s.CapabilityDiscoverySchema.safeParse({...b,extends:[\"dev.ucp.shopping.checkout\"]}).success,s.CapabilityDiscoverySchema.safeParse({...b,extends:\"NOT A REVERSE DOMAIN\"}).success)'",
     "expected": "true false",
-    "observed": "false true at npm 0.5.1, re-run 2026-11-17; CapabilityResponseSchema rejects the same bogus string, so only the discovery leg is unfixed. The command published here previously grepped dist/schemas/*.d.ts, a path the package does not contain (dist holds cjs, esm, index.d.ts and src)."
+    "observed": "Re-probed 2026-12-08. npm dist-tag latest moved 0.5.1 -> 20260825.0.0 (published 2026-12-04T09:53:49Z), so the repro can no longer run on the latest cut: that package ships no runtime validators at all. Evidenced four ways: dist/cjs/src/spec_generated.js is 183 bytes with 0 exports and the ESM leg 117 bytes; require() yields 0 keys; dependencies and peerDependencies are both empty and zod is absent from the whole install tree; and the 416 KB .d.ts is openapi-typescript output with 0 hits for zod. CapabilityDiscoverySchema has 0 hits in that .d.ts and is absent from the 270 components.schemas of the shipped openapi.json, so the surface this row is about no longer exists. The shipped openapi.json does carry the constraint the row wanted: CapabilityResponseSchema.extends is anyOf[ReverseDomainName, array of ReverseDomainName minItems 1] and ReverseDomainName carries a real pattern."
    },
    "status_by_cut": [
     {
@@ -75,6 +80,11 @@
      "cut": "main fbd8e74d (package.json 0.0.0-draft, 2026-11-20)",
      "status": "not-applicable",
      "evidence": "CapabilityDiscoverySchema and UcpDiscoveryProfileSchema no longer exist at this cut (src/spec_generated.ts was regenerated by js-sdk#87 and #95), so the repro cannot walk them; CapabilityResponseSchema.extends is a union of a reverse domain name and a non empty array of them, read from the file at fbd8e74d on 2026-11-25. No npm cut carries any of this."
+    },
+    {
+     "cut": "npm 20260825.0.0 (2026-12-04)",
+     "status": "not-applicable",
+     "evidence": "The published package became types-only, so neither the defect nor any runtime validator is present and the safeParse repro cannot execute. Read from the installed package on 2026-12-08. Nuance kept: ReverseDomainName is a bare string alias in the .d.ts because TypeScript cannot carry a regex, so the format is enforced only in the shipped openapi.json and nothing in the package validates at runtime."
     }
    ],
    "origin": "theirs",
@@ -82,10 +92,10 @@
     "https://github.com/Universal-Commerce-Protocol/js-sdk/pull/55",
     "https://github.com/Universal-Commerce-Protocol/js-sdk/pull/63"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "G3",
-   "review_by": "2026-12-08",
+   "review_by": "2026-12-28",
    "refuted": false
   },
   {
@@ -96,7 +106,7 @@
    "repro": {
     "command": "npm install @ucp-js/sdk@0.5.1 && node -e \"const s=require('@ucp-js/sdk');console.log(JSON.stringify(s.UcpDiscoveryProfileSchema.shape.ucp.shape.capabilities._def.typeName))\"",
     "expected": "ZodRecord (object keyed by capability name)",
-    "observed": "Re-run 2026-11-17 at npm 0.5.1: typeName is ZodArray, so the defect reproduces on the published cut; this supersedes the 2026-10-11 execution noted in the open cut."
+    "observed": "Re-probed 2026-12-08. The ZodArray observation still stands for npm 0.5.1, but 0.5.1 is no longer the dist-tag latest: 20260825.0.0 was published 2026-12-04 and ships no zod schemas, so UcpDiscoveryProfileSchema does not exist there and the typeName repro cannot walk it. At that cut the shape question this row asks is answered correctly: the .d.ts types capabilities as a record keyed by reverse-domain name whose values are arrays of CapabilityResponseSchema (dist/src/spec_generated.d.ts:4666), which is the record shape the spec defines and this row said the SDK got wrong."
    },
    "status_by_cut": [
     {
@@ -113,6 +123,11 @@
      "cut": "tag v0.5.2 (6f7a6da7, 2026-10-05)",
      "status": "fixed",
      "evidence": "Same commit as the verified main cut; npm view @ucp-js/sdk@0.5.2 returns E404, so it is not published."
+    },
+    {
+     "cut": "npm 20260825.0.0 (2026-12-04)",
+     "status": "not-applicable",
+     "evidence": "UcpDiscoveryProfileSchema is absent from the published package (0 hits in the 416 KB .d.ts, absent from the 270 components.schemas of the shipped openapi.json), so the repro path does not resolve. The capabilities shape is nonetheless typed as a record of arrays at this cut. Read from the installed package on 2026-12-08."
     }
    ],
    "origin": "theirs",
@@ -120,21 +135,21 @@
     "https://github.com/Universal-Commerce-Protocol/js-sdk/issues/72",
     "https://github.com/Universal-Commerce-Protocol/js-sdk/pull/73"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "G5",
-   "review_by": "2026-12-08",
+   "review_by": "2026-12-29",
    "refuted": false
   },
   {
    "id": "KI-004",
    "artifact": "ucp-schema",
    "component": "definition selection (--def) and --schema-local-base",
-   "symptom": "Crate 1.4.1 and the pinned build crash (exit 134) on 2026-08-25 def-selection patterns (#45 and #46 class). The post-#66 head b52518f5 fixes the crash but regresses --schema-local-base, doubling a path segment. Crate 2.0.0, published 2026-11-17, clears both; our pin has not moved.",
+   "symptom": "Crate 1.4.1 and the pinned build crash (exit 134) on 2026-08-25 def-selection patterns (#45 and #46 class). The post-#66 head b52518f5 fixes the crash but regresses --schema-local-base, doubling a path segment. Crates 2.0.0 and 2.1.1 clear both; our pin has not moved.",
    "repro": {
     "command": "echo '{\"handler_id\":\"h\",\"type\":\"card\"}' > inst.json && conformance/.vendor/ucp-schema/target/release/ucp-schema validate inst.json --op create --schema conformance/.vendor/ucp-2026-08-25/source/schemas/common/types/payment_instrument.json --def selected_payment_instrument",
     "expected": "a validation verdict",
-    "observed": "A/B measured 2026-11-17 across four builds. Def-selection recipe: pinned vendored build exit 134 stack overflow, crate 1.4.1 exit 134, crate 2.0.0 exit 1 with a real verdict naming id as a required property. Local-base recipe, validating a signing key against source/discovery/profile_schema.json, which exists at the 2026-04-08 pin only with --def signing_key --op read: pinned build exit 0 Valid, the b52518f5 build exit 2 'bundling refs' on a doubled schemas segment, crate 1.4.1 exit 0 Valid, crate 2.0.0 exit 0 Valid."
+    "observed": "A/B re-measured 2026-12-08. Both pinned-build controls reproduce this row exactly, so the instrument is sound: def-selection on the pinned vendored build exits 134 with a stack overflow, and the local-base recipe (a signing key against source/discovery/profile_schema.json with --def signing_key --op read, which exists at the 2026-04-08 pin only) exits 0 Valid. crates.io newest moved 2.0.0 -> 2.1.1 (published 2026-12-04T00:18:56Z, with 2.1.0 on 2026-12-01). Built 2.1.1 from crates.io and ran both recipes: def-selection exits 1 with a real verdict naming id as a required property, and local-base exits 0 Valid, so 2.1.1 clears both as 2.0.0 did. 2.1.0 was NOT tested and no claim is made about it: it sits between two measured passes."
    },
    "status_by_cut": [
     {
@@ -154,6 +169,11 @@
      "cut": "crate 2.0.0 (crates.io 2026-11-17, release v2.0.0 at 66d78e24)",
      "status": "fixed",
      "evidence": "Clears both recipes, A/B measured 2026-11-17."
+    },
+    {
+     "cut": "crate 2.1.1 (crates.io 2026-12-04)",
+     "status": "fixed",
+     "evidence": "Clears both recipes, A/B measured 2026-12-08 against the pinned build as control."
     }
    ],
    "origin": "theirs",
@@ -162,10 +182,10 @@
     "https://github.com/Universal-Commerce-Protocol/ucp-schema/issues/71",
     "https://github.com/Universal-Commerce-Protocol/ucp-schema/pull/72"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "G6",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-06",
    "refuted": false
   },
   {
@@ -176,7 +196,7 @@
    "repro": {
     "command": "cd conformance/.vendor/samples/rest/python/server && uv run pytest -q",
     "expected": "all tests OK",
-    "observed": "all tests OK at the current pin 52319dff (389 passed, 12 subtests, no 500s and no checkout_service reference; 359 at the previous pin e7c9c124 and 279 at cdb291c4, the differences being the tests the intervening merges added); the former path rest/python is not a uv project root and never was; only rest/python/server carries a pyproject, at every pin since"
+    "observed": "Re-run 2026-12-08 at the current pin 52319dff: rc 0, 389 passed and 12 subtests passed, with 0 occurrences of 500 or checkout_service in the log, identical to the 2026-11-17 figures (359 at the previous pin e7c9c124 and 279 at cdb291c4, the differences being the tests the intervening merges added). The former path rest/python is not a uv project root and never was; only rest/python/server carries a pyproject, at every pin since."
    },
    "status_by_cut": [
     {
@@ -213,10 +233,10 @@
     "https://github.com/Universal-Commerce-Protocol/samples/issues/218",
     "https://github.com/Universal-Commerce-Protocol/samples/pull/220"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "G10",
-   "review_by": "2026-12-08",
+   "review_by": "2026-12-30",
    "refuted": false
   },
   {
@@ -227,7 +247,7 @@
    "repro": {
     "command": "cd conformance/.vendor/samples/rest/nodejs && npm run build && npm start",
     "expected": "server listens",
-    "observed": "re-run 2026-10-26 at pin e7c9c124, same result as 2026-10-11 at cdb291c4: npm run build exits 0 and emits dist/src/index.js but no dist/index.js, so npm start fails with Cannot find module dist/index.js; node dist/src/index.js fails ERR_MODULE_NOT_FOUND on dist/src/api/checkout. 39 extensionless relative from-specifiers across 13 emitted files, counted over dist/src/**/*.js (dist/test adds 56 more across 15 files; the earlier figures used the same dist/src scope)"
+    "observed": "Re-run 2026-12-08 at pin 52319dff, same result as 2026-11-17: npm run build exits 0 and emits dist/src/index.js but no dist/index.js, so npm start exits 1 with Cannot find module dist/index.js; node dist/src/index.js exits 1 with ERR_MODULE_NOT_FOUND on dist/src/api/checkout. 39 extensionless relative from-specifiers across 13 files, counted over dist/src (16 files emitted), unchanged. dist/test is 61 across 16 files at THIS pin; the 56 across 15 recorded earlier was measured at e7c9c124, and the suite has grown since (KI-005 moved 359 -> 389), so the two are not in conflict."
    },
    "status_by_cut": [
     {
@@ -251,27 +271,32 @@
      "cut": "samples main fbf7ae8d (samples#297 merge, 2026-11-24)",
      "status": "not-applicable",
      "evidence": "samples#297 (chore: remove legacy rest/nodejs sample) merged 2026-11-24T09:38:18Z as fbf7ae8d and deleted rest/nodejs; the contents API answers 404 for rest/nodejs at fbf7ae8d and at main 3a104e5e, read 2026-11-25. The artifact exists only at our pin 52319dff."
+    },
+    {
+     "cut": "samples main 0118ee26 (2026-12-08)",
+     "status": "not-applicable",
+     "evidence": "rest/nodejs is still deleted upstream: the contents API answers 404 for rest/nodejs at main 0118ee26 (head of 2026-12-08T00:58:52Z), and samples#297 remains merged 2026-11-24T09:38:18Z as fbf7ae8d. The artifact exists only at our pin 52319dff, where the defect still reproduces. Read 2026-12-08."
     }
    ],
    "origin": "theirs",
    "filed": [
     "https://github.com/Universal-Commerce-Protocol/samples/issues/58"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "R21",
-   "review_by": "2026-12-08",
+   "review_by": "2026-12-31",
    "refuted": false
   },
   {
    "id": "KI-007",
    "artifact": "official-conformance",
    "component": "integration_test_utils / DEFAULT_UCP_VERSION",
-   "symptom": "The official conformance suite has zero 2026-08-25 coverage: DEFAULT_UCP_VERSION is 2026-04-08 at the pinned cut (integration_test_utils.py:59) and still 2026-04-08 at main, where the constant moved to framework/constants.py:23; the pinned cut pins ucp-sdk==0.4.4 and main pins 0.4.6.",
+   "symptom": "At OUR pinned cut the official suite has no 2026-08-25 lane: DEFAULT_UCP_VERSION is 2026-04-08 (integration_test_utils.py:59). Upstream main has since added 2026-08-25 as a catalog version with 512 rules plus version gating, so the zero-coverage claim no longer holds of main.",
    "repro": {
     "command": "grep -n DEFAULT_UCP_VERSION conformance/.vendor/conformance/integration_test_utils.py",
     "expected": "a 2026-08-25 default or matrix",
-    "observed": "Re-read 2026-11-17. At main 0642adfb the only 2026-08-25 occurrences are framework/discovery.py and common/payments/ap2_test.py. The filed link was labelled pull/104, but 104 is an issue, and the earlier clause that the head predates the release is no longer true of main."
+    "observed": "Re-read 2026-12-08 and the earlier zero-coverage claim no longer holds of main. At our pin fdbdafd, integration_test_utils.py:59 still reads DEFAULT_UCP_VERSION = 2026-04-08. At main 8fa55474, framework/constants.py:23 still reads 2026-04-08 and pyproject.toml:14 still pins ucp-sdk==0.4.6, now two published releases behind; BUT requirements/catalog/history.json versions is [2026-01-11, 2026-01-23, 2026-04-08, 2026-08-25, draft], with 2026-08-25 extracted from ref release/2026-08-25 at commit 87dd4b1f carrying 512 rules (503 same wording, 2 reworded, 0 not stated after), and a new framework/versions.py gates each test by the version a server advertises with reasons that read introduced in 2026-08-25. A code search for 2026-08-25 in Python at main returns 23 files against the six this row listed. conformance#104 is still open with 0 comments, last touched 2026-09-04, and its premise of adopting ucp-sdk 0.5.0 is superseded by 20260825.0.0."
    },
    "status_by_cut": [
     {
@@ -291,16 +316,21 @@
      "cut": "conformance main 31759ee2 (2026-11-24)",
      "status": "open",
      "evidence": "framework/constants.py:23 still reads DEFAULT_UCP_VERSION = \"2026-04-08\" and pyproject.toml pins ucp-sdk==0.4.6; six Python files mention 2026-08-25 (framework/discovery.py, common/payments/ap2_support.py, ap2_test.py and terms_support.py, tests/requirements_test.py, tests/build_catalog_test.py) plus the requirements catalog JSON, none of them a 2026-08-25 lane; conformance#104 open, read 2026-11-25."
+    },
+    {
+     "cut": "conformance main 8fa55474 (2026-12-08)",
+     "status": "fixed",
+     "evidence": "2026-08-25 is now a first-class catalog version (512 rules, extracted at 87dd4b1f) and framework/versions.py resolves a server advertising 2026-08-25 to that catalog version rather than to the draft, so a test citing an 08-25 rule applies to such a server instead of being skipped. What is MEASURED here is the catalog and the gating machinery; how many upstream tests actually cite an 08-25-only rule was NOT counted, so this is not a claim about the size of their 08-25 coverage. DEFAULT_UCP_VERSION remains 2026-04-08 as a default, which is not the same as absent coverage. Measured 2026-12-08. Note for us: upstream extracts from 87dd4b1f, the commit KI-008 records the v2026-08-25 tag as having MOVED to, while our lock still pins cd78fb38."
     }
    ],
    "origin": "theirs",
    "filed": [
     "https://github.com/Universal-Commerce-Protocol/conformance/issues/104"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "S4",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-07",
    "refuted": false
   },
   {
@@ -311,7 +341,7 @@
    "repro": {
     "command": "python3 conformance/ci/sources_age.py --check",
     "expected": "tag v2026-04-08 == the locked commit a25a4a24 and tag v2026-08-25 == the locked commit cd78fb38",
-    "observed": "2026-10-26 before acknowledgement: sources-age: FAIL — TAG MOVED v2026-04-08: locked a25a4a24 → 9c9d6fce (tag object 48127e78, tagger 2026-04-13) and TAG MOVED v2026-08-25: locked cd78fb38 → 87dd4b1f (tag object 1c225995, tagger 2026-08-25), rc 1. After both moves were acknowledged in conformance/ci/known_tag_moves.json the same day the check reads OK, rc 0, naming both as acknowledged. History: before the 2026-09-11 re-pin the check read TAG MOVED v2026-04-08 -> a25a4a24; from then until this week it read OK on all four tags [2026-11-19 re-verification, measured not assumed] Ran the command again today: rc 0, and it names both moves as acknowledged with review_by 2026-12-12. Both tags still point exactly where this row records: v2026-04-08 tag object 48127e78 dereferences to commit 9c9d6fce and v2026-08-25 tag object 1c225995 to 87dd4b1f, read from the upstream refs today. So no THIRD move has happened and the symptom above is still accurate. The row stays open because the tags remain off the locked commits; what makes the check read OK is the acknowledgement, not a fix upstream."
+    "observed": "Re-run 2026-12-08: sources_age.py --check rc 0, naming both moves as acknowledged with review_by 2026-12-12. Both tags still point exactly where this row records: v2026-04-08 tag object 48127e78 dereferences to commit 9c9d6fce and v2026-08-25 tag object 1c225995 to 87dd4b1f, read from the upstream refs today, so no THIRD move has happened and the symptom is still accurate. The row stays open because the tags remain off the locked commits; what makes the check read OK is the acknowledgement, not a fix upstream. One figure has moved: the release/2026-08-25 branch now shows 6 commits advanced past the pinned tag where this row describes five backports ending ucp#941. That is branch drift, not a tag move, so it does not change the status. Also informational and unchanged in kind: 3 pinned sources are stale (samples ~31d, ucp-schema ~132d, conformance ~111d)."
    },
    "status_by_cut": [
     {
@@ -342,10 +372,10 @@
     "https://github.com/Universal-Commerce-Protocol/ucp/pull/935",
     "https://github.com/Universal-Commerce-Protocol/ucp/pull/941"
    ],
-   "re_verified": "2026-11-19",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "R20",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-02",
    "refuted": false
   },
   {
@@ -356,7 +386,7 @@
    "repro": {
     "command": "python3 conformance/ci/seqfuzz_gate.py",
     "expected": "one unambiguous comparison rule",
-    "observed": "Re-measured 2026-11-17 from the seqfuzz run recorded at 2026-11-18T03:46Z against golden df95a409: 2939 I10 hits over 28994 requests and 4937 sequences, 0 violations. The I10 implementation and replay_mode.json are unchanged. ucp#782 is open at head 081c8db7, merge state BLOCKED, 5 comments, the newest 2026-11-21 by us; the 2026-11-13 comment carrying Mercado Pago implementation evidence has no maintainer reply (re-read 2026-11-25)."
+    "observed": "Re-measured 2026-12-08 from a fresh 120 s run (seqfuzz_gate.py --boot, disposable golden on a free port): rc 0, 0 violations over 9 invariants, I10 enforce 3176 re-serialized replays cached PENDING D3-23, 30438 requests and 5181 sequences, seed 1796706575. Against the tracked 2026-11-18 run (2939 hits, 28994 requests, 4937 sequences) the shape is unchanged and the counts are proportionally larger. The I10 implementation and replay_mode.json are unchanged, and the run was written to scratch rather than the tracked LAST_RUN.json because recording that is a decision for the owner at release time (decision 24). ucp#782 re-read today: open at head 081c8db7, merge state BLOCKED, 5 comments, newest 2026-11-21 by us; the 2026-11-13 comment carrying Mercado Pago implementation evidence still has no maintainer reply."
    },
    "status_by_cut": [
     {
@@ -368,10 +398,10 @@
    "filed": [
     "https://github.com/Universal-Commerce-Protocol/ucp/pull/782"
    ],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "medium",
    "ledger_row": "G13",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-03",
    "refuted": false
   },
   {
@@ -382,7 +412,7 @@
    "repro": {
     "command": "PORT=8194 DB_DIR=$(mktemp -d) conformance/testbed/golden-0825/serve_golden_0825.sh && curl -s localhost:8194/nope",
     "expected": "UCP error envelope 404",
-    "observed": "Re-run 2026-11-17 against golden-0825 at df95a40 on port 8194: GET /nope answers http 404 with the UCP envelope carrying code not_found and severity unrecoverable, so the envelope half is fixed. The 'accepts unadvertised versions' clause in the symptom has no reproduction in this row and is not evidenced by this run."
+    "observed": "Re-run 2026-12-08 against the golden booted on a free port: GET /nope answers http 404 with the UCP envelope carrying ucp.version 2026-08-25, ucp.status error and one message of type error, code not_found, severity unrecoverable, and no FastAPI detail key, so the envelope half is fixed. The accepts unadvertised versions clause in the symptom has no reproduction in this row and is not evidenced by this run either."
    },
    "status_by_cut": [
     {
@@ -402,10 +432,10 @@
    ],
    "origin": "ours",
    "filed": [],
-   "re_verified": "2026-11-17",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "R23",
-   "review_by": "2026-12-08",
+   "review_by": "2027-01-04",
    "refuted": false
   },
   {
@@ -416,7 +446,7 @@
    "repro": {
     "command": "bash conformance/ci/serve_golden.sh then PUT a minimal 2026-08-25 checkout carrying one payment instrument with only its three required fields and `ucp.version: 2026-08-25`",
     "expected": "200 or 201, the instrument echoed in the response",
-    "observed": "Measured 2026-11-25: http 422 on both the update and the create path, `Input should be a valid dictionary or instance of SelectedPaymentInstrument at instruments[0]`. Sites: `checkout_service.py:557-558` builds `PaymentResponse(instruments=checkout_req.payment.instruments)` with `payment_instrument_update_request.SelectedPaymentInstrument` instances against a field annotated `payment_instrument.SelectedPaymentInstrument`; `:418-420` does the same on create, latent only because the official suite sends `instruments: []` there. The 08-25 and 04-08 instrument schemas are byte identical apart from `$id`, so no shape delta explains it. The same run reproduced the four nightly failures exactly (73 pass, 4 fail, rc 0, report-only) and isolated two of them to this cause; the other two are KI-007. A second site in the same probe: the golden requires `description` on a request-side consent purpose although the schema marks it `ucp_request: omit`, so a conforming platform that omits it is refused."
+    "observed": "Re-measured 2026-12-08 against the live golden, not read off the source. The payment instrument round trip is FIXED on both paths: a create carrying one instrument with only its three required fields (id, handler_id, type, confirmed from the pinned schema root required) answers http 201 and echoes the instrument back, and the same body on update answers http 200. The fix sits at checkout_service.py:443 and :582 via _as_response_instruments, with a helper that re-validates request-side instruments through the response model. The SECOND site still reproduces and is what keeps this row open: a request-side consent purpose at buyer.consent[dev.ucp.consent.marketing] that OMITS description is refused http 422 invalid_request, Field required at buyer.consent.dev.ucp.consent.marketing.description, although buyer_consent.json marks description ucp_request omit; the same purpose WITH description answers 201, and a purpose omitting granted is refused 422 naming granted, so the validator discriminates rather than always refusing."
    },
    "status_by_cut": [
     {
@@ -432,10 +462,10 @@
    ],
    "origin": "ours",
    "filed": [],
-   "re_verified": "2026-11-25",
+   "re_verified": "2026-12-08",
    "confidence": "high",
    "ledger_row": "R24",
-   "review_by": "2026-12-08",
+   "review_by": "2026-12-27",
    "refuted": false
   }
  ]

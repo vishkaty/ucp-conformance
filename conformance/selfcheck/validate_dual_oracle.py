@@ -464,9 +464,17 @@ def run_pydantic(referee, items, tag_leg=None, main_leg=None, drops=None, with_z
     stale = [eid for eid in entries if eid not in reproduced]
     for eid in stale:
         lines.append(f"  ✗ STALE SDK DROP  {eid}: the tag SDK no longer reproduces it — delete or re-derive")
-    expired = drops_expired(entries, tag_v)
+    # Expiry is judged against the OBSERVED PyPI latest, never the tag venv: the tag venv is
+    # built as `ucp-sdk==<pypi_pin>` and the SDK PIN DRIFT guard above hard-fails on anything
+    # else, so a threshold equal to `pypi_pin` could never be exceeded by `tag_v` and the
+    # acknowledgement would never expire however far PyPI moved (it did move, to
+    # 20260825.0.0 on 2026-12-04, and nothing noticed). `pypi_latest_observed` carries that
+    # observation; absent it, fall back to the old behaviour rather than silently pass.
+    judged_against = sdk.get("pypi_latest_observed") or tag_v
+    expired = drops_expired(entries, judged_against)
     for eid, thr in expired:
-        lines.append(f"  ✗ EXPIRED SDK DROP  {eid}: acknowledged for ucp-sdk <= {thr} but the tag venv is {tag_v} — re-derive on the new cut")
+        lines.append(f"  ✗ EXPIRED SDK DROP  {eid}: acknowledged for ucp-sdk <= {thr} but PyPI is at "
+                     f"{judged_against} — re-derive on the new cut")
     main_div = 0
     if main_res:
         mres, mnew, _r, _nj = evaluate_leg(items, referee, main_res, set())
@@ -479,7 +487,8 @@ def run_pydantic(referee, items, tag_leg=None, main_leg=None, drops=None, with_z
     lines.append(f"pydantic-tag {tag_v}: agree {agree} · acknowledged drops {len(reproduced)} · NEW {len(new_div)} · "
                  f"stale {len(stale)} · expired {len(expired)} · not-judged {nj}")
     lines.append(f"3 engines · {len(new_div)} unexplained divergence · pydantic-tag: {len(reproduced)} acknowledged drops "
-                 f"(expire on PyPI > {sdk.get('pypi_pin', '?')}) · pydantic-main: {main_div}"
+                 f"(expire on PyPI > {'/'.join(sorted({(e.get('expires_on') or {}).get('pypi_ucp_sdk_gt') or '?' for e in entries.values()})) or '?'}"
+                 f"; PyPI observed {sdk.get('pypi_latest_observed') or 'not recorded'}) · pydantic-main: {main_div}"
                  + (f" ({main_v}, report-only)" if main_v else "")
                  + (f" · zod: report-only, {zod_rows} rows written to {zod_where}" if zod_rows is not None
                     else f" · zod: {zod_where}"))
@@ -824,6 +833,26 @@ def selftest(pydantic=False):
         case12 = all(r[4] == "agree" for r in res12) and len(nd12) == 0 and nj13 == 1
         print(f"  {'✓' if case12 else '✗'} case 12: {len(ctrl)} controls agree on the tag leg · unmapped item -> not-judged {nj13}")
         ok = ok and case12
+        # (13) CALL-SITE expiry wiring: case 11 proves the pure function, not what the gate
+        #      feeds it. The tag venv is pinned to `pypi_pin` and the gate hard-fails on any
+        #      drift (SDK PIN DRIFT above), so a threshold equal to `pypi_pin` can never be
+        #      exceeded by the tag version: the acknowledgement would never expire however far
+        #      PyPI moved. The gate must therefore judge expiry against the OBSERVED PyPI
+        #      latest. Drive run_pydantic itself, with an observation past the threshold.
+        #      The WHOLE corpus is passed so nothing is STALE and nothing is a NEW divergence:
+        #      expiry is then the only thing that can red the gate, which a single item could
+        #      not establish (6 unreproduced entries would red it as STALE instead).
+        base_rc, base_l = run_pydantic(referee, drops, drops=(sdk, entries), with_zod=False)
+        obs_sdk = dict(sdk, pypi_latest_observed="99999999.0.0")
+        obs_rc, obs_l = run_pydantic(referee, drops, drops=(obs_sdk, entries), with_zod=False)
+        case13 = (base_rc == 0 and not any("EXPIRED SDK DROP" in x for x in base_l)
+                  and obs_rc == 1
+                  and len([x for x in obs_l if "EXPIRED SDK DROP" in x]) == len(entries))
+        print(f"  {'✓' if case13 else '✗'} case 13: control rc {base_rc} with 0 expired; observed PyPI "
+              f"past the threshold -> rc {obs_rc} with "
+              f"{len([x for x in obs_l if 'EXPIRED SDK DROP' in x])}/{len(entries)} EXPIRED at the call site"
+              f"{'' if case13 else ' — the wiring is blind'}")
+        ok = ok and case13
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 
