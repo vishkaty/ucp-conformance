@@ -13,14 +13,28 @@ more than `threshold_days` behind its upstream branch HEAD. It is informational 
 design: updates stay deliberate, but "silently stale" becomes visible.
 
 Two modes:
-  --check     live network check via `gh api` (used by preflight). Exit codes (D2-03,
-              PLAN-v3 §2.8 — FAIL-not-SKIP):
+  --check     live network check via `gh api` and `curl` (used by preflight). Exit codes
+              (D2-03, PLAN-v3 §2.8 — FAIL-not-SKIP):
                 0  every pinned tag still has its locked identity (or its move is
-                   acknowledged, unexpired, in known_tag_moves.json — D2-17);
+                   acknowledged, unexpired, in known_tag_moves.json — D2-17), AND every
+                   recorded published package cut still matches its registry;
                 1  a spec tag MOVED (dereferenced commit or tag object differs from the
-                   lock) and is not acknowledged;
+                   lock) and is not acknowledged, OR a package registry is AHEAD of the
+                   cut we recorded against it;
                 2  the check could not run: `gh` not found (GH_BIN -> which gh -> known
-                   paths) or a tag identity could not be fetched (offline).
+                   paths), a tag identity could not be fetched (offline), or a recorded
+                   registry could not be read.
+
+              PACKAGE REGISTRY DRIFT is the second fatal class, added 2026-12-08. A pinned
+              source is a git sha and a moved tag is caught above, but a PUBLISHED package
+              is neither: `npm latest is 0.5.1` can go false with no pin changing. On
+              2026-12-04 PyPI, npm and crates.io all published new cuts and three
+              known-issues rows stated the old ones for four days with 153 gates green.
+              The records live in known_registry_cuts.json (npm, crates) and in
+              known_sdk_drops.json `sdk.pypi_latest_observed` (pypi, which also drives
+              `expires_on.pypi_ucp_sdk_gt`), and a registry ahead of its record FAILS,
+              because an acknowledgement judged against a stale record is one nobody
+              verified. A record AHEAD of the registry is not a finding.
               Branch-staleness and release-branch drift stay INFORMATIONAL (printed,
               never change the exit code): re-pins are deliberate.
   --selftest  run the embedded deterministic unit tests on the pure logic (used as a
@@ -57,7 +71,7 @@ Two blind spots this tool ALSO closes (P1-12):
      review whether normative"). This never forces a re-pin; it only makes the drift
      visible (consistent with the SOURCES.lock spec-version notes).
 """
-import json
+import json, re
 import os
 import pathlib
 import subprocess
@@ -362,6 +376,141 @@ def _now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+# ---------------------------------------------------------------- package registry drift
+# A pinned SOURCE is a git sha and a tag move is caught above. A PUBLISHED PACKAGE is
+# different: `known_sdk_drops.json` records the latest published cut it was derived against
+# (`sdk.pypi_latest_observed`) and validate_dual_oracle expires its acknowledgements once the
+# registry passes it. That record is written by hand, so it can silently fall behind, and on
+# 2026-12-04 it did: PyPI published ucp-sdk 20260825.0.0 while the record still read 0.5.0,
+# and nothing in 153 gates noticed for four days. This check keeps the record honest.
+KNOWN_SDK_DROPS = ROOT / "conformance" / "ci" / "known_sdk_drops.json"
+
+
+def _pkg_key(v):
+    """Sortable key for a package version. Numeric segments compare numerically so
+    20260825.0.0 > 0.5.0; a non-numeric segment never raises, it sorts below any number.
+    Deliberately NOT full PEP 440: it does not treat `1.0.0.dev0` as a pre-release of
+    `1.0.0`, which is fine here because the only question asked is whether the registry has
+    moved PAST what we recorded."""
+    out = []
+    for seg in str(v).split("."):
+        m = re.match(r"(\d+)(.*)", seg)
+        out.append((int(m.group(1)), m.group(2)) if m else (-1, seg))
+    return out
+
+
+KNOWN_REGISTRY_CUTS = ROOT / "conformance" / "ci" / "known_registry_cuts.json"
+
+
+def recorded_registry_versions(drops_path=None, cuts_path=None):
+    """{registry_key: recorded latest-published version}, merged from the two homes.
+
+    known_sdk_drops.json owns `pypi:ucp-sdk`, because there the value also drives
+    `expires_on.pypi_ucp_sdk_gt`; known_registry_cuts.json owns every other registry we
+    make a published-cut claim about. The drops file wins on any key it supplies, so one
+    value never has two homes that can disagree."""
+    out = {}
+    c = pathlib.Path(cuts_path) if cuts_path else KNOWN_REGISTRY_CUTS
+    if c.exists():
+        for key, e in json.loads(c.read_text()).items():
+            if key.startswith("_") or not isinstance(e, dict):
+                continue
+            if e.get("observed"):
+                out[key] = e["observed"]
+    p = pathlib.Path(drops_path) if drops_path else KNOWN_SDK_DROPS
+    if p.exists():
+        obs = (json.loads(p.read_text()).get("sdk") or {}).get("pypi_latest_observed")
+        if obs:
+            out["pypi:ucp-sdk"] = obs
+    return out
+
+
+def evaluate_registry_drift(recorded, live):
+    """[findings] where our recorded observation is BEHIND the registry, or where the
+    registry could not be read. A record that is AHEAD (a yank, or a pre-release we noted)
+    is NOT a finding: the rule is only that our record must not lag."""
+    out = []
+    for key in sorted(recorded):
+        rec = recorded[key]
+        got = live.get(key)
+        if got is None:
+            out.append({"key": key, "recorded": rec, "live": None, "unreachable": True})
+            continue
+        if _pkg_key(got) > _pkg_key(rec):
+            out.append({"key": key, "recorded": rec, "live": got, "unreachable": False})
+    return out
+
+
+def fetch_pypi_latest(package, timeout=10):
+    """The dist-tag latest on PyPI, or None when it cannot be read (never raises).
+
+    Shells out to curl rather than using urllib, for the same reason this module shells out
+    to gh: urllib validates against Python's own CA bundle, which a framework install may
+    not have (measured here: CERTIFICATE_VERIFY_FAILED, unable to get local issuer
+    certificate, while curl on the system trust store answers 200). A gate that reports
+    `offline` because of a missing CA file would be worse than no gate, so the transport is
+    the one the machine actually trusts. No request carries anything but a generic agent."""
+    try:
+        out = subprocess.run(
+            ["curl", "-sSf", "--max-time", str(timeout),
+             "-H", "User-Agent: spck-conformance-sources-age",
+             f"https://pypi.org/pypi/{package}/json"],
+            capture_output=True, text=True, timeout=timeout + 5)
+        if out.returncode != 0 or not out.stdout:
+            return None
+        return (json.loads(out.stdout).get("info") or {}).get("version")
+    except Exception:
+        return None
+
+
+def _curl_json(url, timeout=10):
+    """GET json via curl (see fetch_pypi_latest for why not urllib). None on any failure."""
+    try:
+        out = subprocess.run(
+            ["curl", "-sSf", "--max-time", str(timeout),
+             "-H", "User-Agent: spck-conformance-sources-age", url],
+            capture_output=True, text=True, timeout=timeout + 5)
+        if out.returncode != 0 or not out.stdout:
+            return None
+        return json.loads(out.stdout)
+    except Exception:
+        return None
+
+
+def fetch_npm_latest(package, timeout=10):
+    """npm dist-tags.latest, or None. The package name is URL-escaped so a scoped name
+    like @ucp-js/sdk resolves (the registry wants @ucp-js%2Fsdk)."""
+    import urllib.parse
+    d = _curl_json(f"https://registry.npmjs.org/{urllib.parse.quote(package, safe='@')}", timeout)
+    return ((d or {}).get("dist-tags") or {}).get("latest")
+
+
+def fetch_crates_latest(crate, timeout=10):
+    """crates.io newest_version, or None."""
+    d = _curl_json(f"https://crates.io/api/v1/crates/{crate}", timeout)
+    return ((d or {}).get("crate") or {}).get("newest_version")
+
+
+REGISTRY_FETCHERS = {"pypi": fetch_pypi_latest, "npm": fetch_npm_latest,
+                     "crates": fetch_crates_latest}
+
+
+def fetch_registry_versions(recorded):
+    """{registry_key: live version} for every key we hold a record for. A key whose scheme
+    has no fetcher is left OUT, which surfaces as `unreachable` rather than as a silent
+    pass: an unknown scheme must not read as agreement."""
+    live = {}
+    for key in recorded:
+        scheme, _, name = key.partition(":")
+        fn = REGISTRY_FETCHERS.get(scheme)
+        if fn is None:
+            continue
+        v = fn(name)
+        if v is not None:
+            live[key] = v
+    return live
+
+
 def load_known_tag_moves(path=KNOWN_TAG_MOVES):
     """Acknowledged tag moves (D2-17): [{tag, repo, from, to, tag_object, decision,
     reason, review_by, spec_pin, ...}]. Missing file -> []."""
@@ -447,6 +596,29 @@ def run_check(today=None):
     if tags and not any(evaluate_tag_identity(tags, idents)):
         print(f"sources-age: OK — all {len(tags)} pinned spec tag(s) still carry their locked "
               f"identity (tag object + dereferenced commit).")
+
+    # --- PACKAGE REGISTRY DRIFT (fatal class) ---
+    # Same severity as a tag move, and for the same reason: an acknowledgement judged
+    # against a stale record is an acknowledgement nobody verified.
+    recorded = recorded_registry_versions()
+    if recorded:
+        drift = evaluate_registry_drift(recorded, fetch_registry_versions(recorded))
+        unreachable = [f for f in drift if f.get("unreachable")]
+        if unreachable:
+            print("sources-age: FAIL — could not read "
+                  f"{', '.join(f['key'] for f in unreachable)} (offline / API error); the "
+                  f"recorded published cut is unverified this run.")
+            return 2
+        for f in drift:
+            print(f"sources-age: FAIL — REGISTRY AHEAD {f['key']}: recorded "
+                  f"{f['recorded']} but the registry serves {f['live']} — re-derive the "
+                  f"acknowledgements in known_sdk_drops.json against the new cut and refresh "
+                  f"sdk.pypi_latest_observed; until then every expires_on judged against that "
+                  f"record is judged against stale data.")
+            rc = 1
+        if not drift:
+            print(f"sources-age: OK — all {len(recorded)} recorded published cut(s) still match "
+                  f"the registry ({', '.join(f'{k} {v}' for k, v in sorted(recorded.items()))}).")
 
     entries = branch_entries(lock)
     rel_entries = tag_release_entries(lock)
@@ -729,6 +901,67 @@ def _selftest():
     # Q'': the REAL known_tag_moves.json holds no stale acknowledgement against the REAL lock
     if stale_acknowledgements(load_known_tag_moves(), real_lock):
         fails.append("Q'': known_tag_moves.json still acknowledges a move the lock has already resolved (delete the entry)")
+
+    # R: PACKAGE REGISTRY DRIFT. A recorded "latest published" observation that has fallen
+    #    behind the registry means every acknowledgement expiring on it is judged against
+    #    stale data. PyPI published ucp-sdk 20260825.0.0 on 2026-12-04 while the record said
+    #    0.5.0, and nothing noticed for four days; this is the control for that.
+    try:
+        r = evaluate_registry_drift({"pypi:ucp-sdk": "0.5.0"}, {"pypi:ucp-sdk": "20260825.0.0"})
+        if not (len(r) == 1 and r[0]["key"] == "pypi:ucp-sdk"
+                and r[0]["recorded"] == "0.5.0" and r[0]["live"] == "20260825.0.0"):
+            fails.append(f"R: a registry ahead of the record must flag once, got {r}")
+        # R2: record equal to live -> clean (the normal, refreshed state)
+        if evaluate_registry_drift({"pypi:ucp-sdk": "20260825.0.0"}, {"pypi:ucp-sdk": "20260825.0.0"}):
+            fails.append("R2: an up-to-date record must not flag")
+        # R3: record AHEAD of live (a yank, or a pre-release we recorded) -> clean, never a
+        #     false alarm; the rule is only "our record must not be behind".
+        if evaluate_registry_drift({"pypi:ucp-sdk": "20260825.0.0"}, {"pypi:ucp-sdk": "0.5.0"}):
+            fails.append("R3: a record ahead of the registry must not flag")
+        # R4: a version with a non-numeric segment must not crash the gate
+        r4 = evaluate_registry_drift({"pypi:x": "0.0.0.dev0"}, {"pypi:x": "1.0.0"})
+        if len(r4) != 1:
+            fails.append(f"R4: a dev-suffixed record must still compare, got {r4}")
+        # R5: an unreachable registry (live missing the key) is NOT silently green
+        r5 = evaluate_registry_drift({"pypi:ucp-sdk": "0.5.0"}, {})
+        if not (len(r5) == 1 and r5[0].get("unreachable")):
+            fails.append(f"R5: a registry we could not read must be reported, got {r5}")
+    except NameError as e:
+        fails.append(f"R: evaluate_registry_drift absent: {e}")
+
+    # S: the two record homes MERGE, and known_sdk_drops wins on pypi:ucp-sdk so one value
+    #    never has two homes that can disagree.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as td:
+        dp, cp = pathlib.Path(td) / "drops.json", pathlib.Path(td) / "cuts.json"
+        dp.write_text(json.dumps({"sdk": {"pypi_latest_observed": "9.9.9"}}))
+        cp.write_text(json.dumps({"_about": "note", "npm:@x/y": {"observed": "1.2.3"},
+                                  "pypi:ucp-sdk": {"observed": "0.0.1"}}))
+        got = recorded_registry_versions(drops_path=dp, cuts_path=cp)
+        if got != {"npm:@x/y": "1.2.3", "pypi:ucp-sdk": "9.9.9"}:
+            fails.append(f"S: merge must take pypi from drops and the rest from cuts, got {got}")
+        # S2: a cuts entry with no `observed` is skipped rather than recorded as None
+        cp.write_text(json.dumps({"_about": "note", "npm:@x/y": {"note": "no observation yet"}}))
+        if recorded_registry_versions(drops_path=dp, cuts_path=cp) != {"pypi:ucp-sdk": "9.9.9"}:
+            fails.append("S2: an entry without `observed` must not be recorded")
+        # S3: a missing cuts file is not an error, the drops record still stands
+        if recorded_registry_versions(drops_path=dp, cuts_path=pathlib.Path(td) / "nope.json") \
+                != {"pypi:ucp-sdk": "9.9.9"}:
+            fails.append("S3: a missing cuts file must not lose the drops record")
+
+    # T: an UNKNOWN registry scheme must surface as unreachable, never as agreement — a
+    #    scheme nobody wrote a fetcher for must not read as `matches the registry`.
+    if "zzz" not in REGISTRY_FETCHERS:
+        live_t = fetch_registry_versions({"zzz:thing": "1.0.0"})
+        if live_t:
+            fails.append(f"T: an unknown scheme must fetch nothing, got {live_t}")
+        drift_t = evaluate_registry_drift({"zzz:thing": "1.0.0"}, live_t)
+        if not (len(drift_t) == 1 and drift_t[0].get("unreachable")):
+            fails.append(f"T: an unknown scheme must report unreachable, got {drift_t}")
+    # T2: every scheme actually used by the real records HAS a fetcher (else it is invisible)
+    for _k in recorded_registry_versions():
+        if _k.partition(":")[0] not in REGISTRY_FETCHERS:
+            fails.append(f"T2: recorded registry {_k} has no fetcher, so it is never checked")
 
     if fails:
         print("sources-age selftest: FAIL")

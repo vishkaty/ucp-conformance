@@ -118,6 +118,15 @@
    "_note": "D4-05 (B5b): pydantic third-leg drops of ucp-sdk==0.5.0; also expire on `expires_on.pypi_ucp_sdk_gt` (validate_dual_oracle.py --pydantic), moving tier because the truth depends on the PyPI cut."
   },
   {
+   "name": "known_registry_cuts",
+   "file": "conformance/ci/known_registry_cuts.json",
+   "entries": "$.*",
+   "scope": "none",
+   "clock": "review_by",
+   "clock_tier": "moving",
+   "_note": "The observed latest published cut per package registry (npm, crates.io; pypi lives in known_sdk_drops `sdk.pypi_latest_observed` because there it also drives expires_on). sources_age.py --check FAILS when a registry is AHEAD of its record. scope none: the truth depends on the registry, not on a spec pin, so nothing is stamped here. moving tier, because a registry can publish any day."
+  },
+  {
    "name": "known_issues",
    "file": "conformance/ci/known_issues.json",
    "entries": "$.issues[*]",
