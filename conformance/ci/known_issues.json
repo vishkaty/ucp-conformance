@@ -145,11 +145,11 @@
    "id": "KI-004",
    "artifact": "ucp-schema",
    "component": "definition selection (--def) and --schema-local-base",
-   "symptom": "Crate 1.4.1 and the pinned build crash (exit 134) on 2026-08-25 def-selection patterns (#45 and #46 class). The post-#66 head b52518f5 fixes the crash but regresses --schema-local-base, doubling a path segment. Crates 2.0.0 and 2.1.1 clear both; our pin has not moved.",
+   "symptom": "Crate 1.4.1 and the pinned build crash (exit 134) on 2026-08-25 def-selection patterns (#45 and #46 class). The post-#66 head b52518f5 fixes the crash but regresses --schema-local-base, doubling a path segment. Crates 2.0.0, 2.1.1 and 2.2.0 clear both; our pin has not moved.",
    "repro": {
     "command": "echo '{\"handler_id\":\"h\",\"type\":\"card\"}' > inst.json && conformance/.vendor/ucp-schema/target/release/ucp-schema validate inst.json --op create --schema conformance/.vendor/ucp-2026-08-25/source/schemas/common/types/payment_instrument.json --def selected_payment_instrument",
     "expected": "a validation verdict",
-    "observed": "A/B re-measured 2026-12-08. Both pinned-build controls reproduce this row exactly, so the instrument is sound: def-selection on the pinned vendored build exits 134 with a stack overflow, and the local-base recipe (a signing key against source/discovery/profile_schema.json with --def signing_key --op read, which exists at the 2026-04-08 pin only) exits 0 Valid. crates.io newest moved 2.0.0 -> 2.1.1 (published 2026-12-04T00:18:56Z, with 2.1.0 on 2026-12-01). Built 2.1.1 from crates.io and ran both recipes: def-selection exits 1 with a real verdict naming id as a required property, and local-base exits 0 Valid, so 2.1.1 clears both as 2.0.0 did. 2.1.0 was NOT tested and no claim is made about it: it sits between two measured passes."
+    "observed": "A/B re-measured 2026-12-08. Both pinned-build controls reproduce this row exactly, so the instrument is sound: def-selection on the pinned vendored build exits 134 with a stack overflow, and the local-base recipe (a signing key against source/discovery/profile_schema.json with --def signing_key --op read, which exists at the 2026-04-08 pin only) exits 0 Valid. crates.io newest moved 2.0.0 -> 2.1.1 (published 2026-12-04T00:18:56Z, with 2.1.0 on 2026-12-01). Built 2.1.1 from crates.io and ran both recipes: def-selection exits 1 with a real verdict naming id as a required property, and local-base exits 0 Valid, so 2.1.1 clears both as 2.0.0 did. 2.1.0 was NOT tested and no claim is made about it: it sits between two measured passes. RE-DERIVED 2026-12-17 UTC, which is 2026-12-16 in the local clock this validator compares against, against crate 2.2.0, published 2026-12-15, after the registry drift check flagged the move on its first live run: def-selection exits 1 with a real verdict naming id as a required property, and the local-base recipe exits 0 Valid, so 2.2.0 clears both exactly as 2.0.0 and 2.1.1 did. The pinned build 9b5c3206 was re-run the same hour as the control and still exits 134 with a stack overflow, which is what keeps this row open. 2.1.0 was never separately compared and no claim is made about it."
    },
    "status_by_cut": [
     {
@@ -174,6 +174,11 @@
      "cut": "crate 2.1.1 (crates.io 2026-12-04)",
      "status": "fixed",
      "evidence": "Clears both recipes, A/B measured 2026-12-08 against the pinned build as control."
+    },
+    {
+     "cut": "crate 2.2.0 (crates.io 2026-12-15)",
+     "status": "fixed",
+     "evidence": "Clears both recipes, A/B measured 2026-12-17 against the pinned build as control."
     }
    ],
    "origin": "theirs",
@@ -182,10 +187,10 @@
     "https://github.com/Universal-Commerce-Protocol/ucp-schema/issues/71",
     "https://github.com/Universal-Commerce-Protocol/ucp-schema/pull/72"
    ],
-   "re_verified": "2026-12-08",
+   "re_verified": "2026-12-16",
    "confidence": "high",
    "ledger_row": "G6",
-   "review_by": "2027-01-06",
+   "review_by": "2027-01-15",
    "refuted": false
   },
   {

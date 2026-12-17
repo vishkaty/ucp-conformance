@@ -12,13 +12,13 @@
   "review_by": "2027-01-05"
  },
  "crates:ucp-schema": {
-  "observed": "2.1.1",
-  "observed_on": "2026-12-08",
-  "note": "Read from the crates.io API on 2026-12-08: newest_version = 2.1.1, published 2026-12-04T00:18:56Z, with 2.1.0 on 2026-12-01, superseding 2.0.0 of 2026-11-17. 2.1.1 clears both KI-004 recipes while our pinned build still exits 134.",
+  "observed": "2.2.0",
+  "observed_on": "2026-12-17",
+  "note": "Read from the crates.io API on 2026-12-17: newest_version = 2.2.0, published 2026-12-15, superseding 2.1.1 of 2026-12-04. This record was refreshed BECAUSE the drift check caught it: on its first live run after an eight day break sources_age --check reported REGISTRY AHEAD crates:ucp-schema, recorded 2.1.1 but the registry serves 2.2.0. That is the first real catch by that gate; every earlier red was a planted control. KI-004 was re-derived against 2.2.0 the same hour and still clears both recipes.",
   "claims": [
    "KI-004"
   ],
   "clock_tier": "moving",
-  "review_by": "2027-01-06"
+  "review_by": "2027-01-14"
  }
 }
