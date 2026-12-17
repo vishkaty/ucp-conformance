@@ -63,7 +63,7 @@ Usage:
     python3 conformance/selfcheck/validate_dual_oracle.py [--server URL] [-v] [--version V]
     python3 conformance/selfcheck/validate_dual_oracle.py --selftest [--version V]   # kill-tests
 """
-import sys, os, json, glob, pathlib, importlib, argparse, copy
+import sys, os, re, json, glob, pathlib, importlib, argparse, copy
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -340,7 +340,18 @@ def load_drops():
 
 
 def _ver(v):
-    return tuple(int(x) for x in str(v).split("."))
+    """Sortable key for a package version. Numeric segments compare numerically, so
+    20260825.0.0 > 0.5.0 and 2.2.0 > 2.1.1. A segment that is NOT all digits never raises:
+    it sorts below any number, so `0.0.0.dev0` and `1.0.0rc1` compare instead of taking the
+    gate down with a traceback. python-sdk main reports exactly `0.0.0.dev0`, and PyPI
+    pre-releases read like `1.0.0rc1`, so both shapes are reachable inputs. Deliberately NOT
+    full PEP 440: it does not treat `1.0.0.dev0` as a pre-release OF `1.0.0`, because the only
+    question asked here is whether one published cut is past another."""
+    out = []
+    for seg in str(v).split("."):
+        m = re.match(r"(\d+)(.*)", seg)
+        out.append((int(m.group(1)), m.group(2)) if m else (-1, seg))
+    return tuple(out)
 
 
 def drops_expired(entries, tag_version):
@@ -848,6 +859,26 @@ def selftest(pydantic=False):
         case13 = (base_rc == 0 and not any("EXPIRED SDK DROP" in x for x in base_l)
                   and obs_rc == 1
                   and len([x for x in obs_l if "EXPIRED SDK DROP" in x]) == len(entries))
+        # (14) _ver must not RAISE on a version string that is not all numeric. python-sdk
+        #      main reports 0.0.0.dev0 and PyPI pre-releases read like 1.0.0rc1; an uncaught
+        #      ValueError here would take the gate down with a traceback instead of a verdict.
+        #      Registered as backlog item 10, second half, measured 2026-11-25.
+        _ver_safe = True
+        for _bad in ("0.0.0.dev0", "1.0.0rc1", "2.0.0-alpha.1", "", "notaversion"):
+            try:
+                _ver(_bad)
+            except Exception as _e:
+                _ver_safe = False
+                print(f"  ! case 14: _ver({_bad!r}) raised {type(_e).__name__}")
+        # and it must still ORDER correctly, which is the whole point of the function
+        _ver_order = (_ver("20260825.0.0") > _ver("0.5.0")
+                      and _ver("2.2.0") > _ver("2.1.1")
+                      and not (_ver("0.5.0") > _ver("20260825.0.0")))
+        case14 = _ver_safe and _ver_order
+        print(f"  {'OK' if case14 else 'XX'} case 14: _ver tolerates non numeric segments "
+              f"({'no raise' if _ver_safe else 'RAISED'}) and still orders correctly "
+              f"({'yes' if _ver_order else 'NO'})")
+        ok = ok and case14
         print(f"  {'✓' if case13 else '✗'} case 13: control rc {base_rc} with 0 expired; observed PyPI "
               f"past the threshold -> rc {obs_rc} with "
               f"{len([x for x in obs_l if 'EXPIRED SDK DROP' in x])}/{len(entries)} EXPIRED at the call site"
