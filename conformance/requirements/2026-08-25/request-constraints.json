@@ -155,7 +155,7 @@
    "id": "RC-008",
    "requirement": "`ucp.request_constraints` MUST be used only in authoritative operation responses; it has no effect in discovery profiles or operation requests",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/overview/index.md#L187",
+   "source": "ucp:docs/specification/overview/index.md#L187-L188",
    "quote": "`ucp.request_constraints` is used only in authoritative operation responses and has no effect in discovery profiles or operation requests.",
    "versions": [
     "2026-08-25"
@@ -175,7 +175,7 @@
    "id": "RC-009",
    "requirement": "A submitted request is valid under Request Constraints only if it satisfies the resolved request schema AND every object selected by Request Constraints satisfies the corresponding Constraint Expression; Request Constraints can only narrow the resolved schema, never make an otherwise-rejected request valid",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/overview/index.md#L192",
+   "source": "ucp:docs/specification/overview/index.md#L194-L196",
    "quote": "Request Constraints only narrow the resolved request schema; they cannot make a request valid when that schema rejects it.",
    "versions": [
     "2026-08-25"
@@ -189,7 +189,9 @@
    "schema_enforced": false,
    "notes": "Defines the Business's authoritative validation algorithm (overview/index.md L198-209 gives the pseudocode).",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Validation model` (L190). The quote is the second sentence of the opening paragraph (L192 to L196), which ends in the lead in `A Business evaluates the request as follows:` and is followed by a `text` fence at L198 to L209. `sentence` is ruled out: no all caps keyword. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: the quote is prose at L194 to L196 and the fence is not cited. `table` is ruled out: no table. `bullet` is ruled out: not a list item, and the lead in at L196 carries no keyword and governs the fence, not the quote. `definition` is ruled out: the same thing is stated twice more at this pin, in the sentence before it (L192 to L194, a request is valid `only if` it satisfies the resolved request schema and every selected Constraint Expression) and in the fenced algorithm (L199 `valid = validate(resolved_request_schema, request)` and L203 `valid = valid AND validate_all(`, which can only narrow). So `inferred`, resting on `docs/specification/overview/index.md` L310 to L313: `The Business **MUST** emit Request Constraints that conform to the shared Request Constraints schema, **MUST** use valid effective paths that select only objects, and **MUST** enforce every constraint it emits against that next request.`, read with the lead in at L196 and with L214, `Business evaluation is authoritative.` The MUST enforce clause carries the half of the model that adds constraints; the quoted half, that constraints never widen the schema, follows from the algorithm starting at schema validity and only ever applying AND. FLAG: no keyword bearing sentence says in terms that a Business must reject a request the resolved schema rejects; L1244 (`6. **Validate**: Validate requests and responses against the composed schema`) is a numbered step with no keyword. So the quoted half is a consequence of the model and not a separately stated obligation, and the sign off should weigh whether it stays MUST or is folded into RC-020, which is the MUST enforce sentence itself. What would settle it: the owner choosing between those two. No live check cites the row. FLAG REQUIREMENT: the first half of the requirement (`A submitted request is valid under Request Constraints only if it satisfies the resolved request schema AND every object selected by Request Constraints satisfies the corresponding Constraint Expression`) is the sentence at L192 to L194, which is not in the quote. The quote supports only the second half (constraints narrow and never widen). Either widen the quote to both sentences (computed span L192 to L196, anchor `#L192-L196`) or trim the requirement to the quoted sentence."
   },
   {
    "id": "RC-010",
@@ -216,7 +218,7 @@
    "id": "RC-011",
    "requirement": "The Constraint Expression grammar does not admit a `ucp` member/key",
    "keyword": "MUST NOT",
-   "source": "ucp:docs/specification/overview/index.md#L220",
+   "source": "ucp:docs/specification/overview/index.md#L220-L221",
    "quote": "The grammar does not admit `ucp`.",
    "versions": [
     "2026-08-25"
@@ -230,13 +232,15 @@
    "schema_enforced": false,
    "notes": "Prose restriction on top of the closed grammar (RC-004); a captured request_constraints value naming `ucp` in required/properties is non-conformant.",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Constraint Expression` (L216). The quote is the third sentence of the opening paragraph (L218 to L221). `sentence` is ruled out: no all caps keyword. `schema` is ruled out: the source is under `docs/`, although the thing itself is schema enforced, as shown below. `pseudocode` is ruled out: not fenced. `table` is ruled out: the grammar table at L227 to L230 has the columns `Position`, `Admitted members` and `Shape and behavior`, none headed Required, and the quote is not a row of it. `bullet` is ruled out: not a list item. `definition` is ruled out: the exclusion is stated elsewhere at this pin, in prose at L232 (`No other member is admitted at either grammar position.`) and at `docs/documentation/schema-authoring.md` L573 (`Do not add or materialize ambient `ucp` inside them.`), and under `source/` by the closed grammar itself, `source/schemas/common/types/constraint_expression.json` L35, `\"additionalProperties\": false,` (L53 does the same for the Value Constraint and `request_constraints.json` L39 for the outer value). So `inferred`, resting on that schema clause and on `docs/specification/overview/index.md` L310 to L311, `The Business **MUST** emit Request Constraints that conform to the shared Request Constraints schema`, with L281 to L283, `Before emitting a value, a Business **MUST** validate the complete value against the shared` Request Constraints schema. A `ucp` member inside a constraint object fails `additionalProperties: false`, so a Business that emits one breaks a stated MUST. Checked by validating against the pinned schemas (plain Draft 2020-12, python jsonschema 4.26.0, not the ucp-schema oracle): `{\"ucp\": {}, \"required\": [\"quantity\"]}` is invalid, and so is a nested Object Constraint that carries `ucp`. On this reading the row is a special case of RC-004 (closed grammar, basis schema), and `schema_enforced: false` on the row is wrong. No live check cites the row. FLAG REQUIREMENT: the requirement says `member/key`, and the row notes say `a captured request_constraints value naming `ucp` in required/properties is non-conformant`. The quote supports the member reading only. The sentence that follows it at L221 says `Keys in `properties` name fields on selected request objects.`; the authoring guide says those keys `are data, not ambient members` (schema-authoring.md L574 to L575); and the pinned schema accepts both `{\"properties\": {\"ucp\": {\"required\": [\"x\"]}}}` and `{\"required\": [\"ucp\"]}` (same validation run as above). A check built to the note would red a value that the shared schema accepts and that the quoted sentence does not exclude, which would be a false deviation on a conformant Business. Suggested requirement: a `request_constraints` value and its nested constraint objects do not admit a `ucp` member."
   },
   {
    "id": "RC-012",
    "requirement": "Within a Constraint Expression, sibling members (`required`, `properties`, `anyOf`) at the same Object Constraint position all apply together; `anyOf` does not narrow, override, or replace its siblings, and each `anyOf` branch is evaluated against the same selected object and cannot itself carry `path`",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/overview/index.md#L234",
+   "source": "ucp:docs/specification/overview/index.md#L234-L236",
    "quote": "Members present at the same Object Constraint all apply. `anyOf` does not narrow, override, or replace its siblings; the object must satisfy every sibling member and at least one branch.",
    "versions": [
     "2026-08-25"
@@ -250,7 +254,9 @@
    "schema_enforced": true,
    "notes": "constraint_expression.json's anyOf items $ref '#' (the grammar itself), which has no `path` property, so a branch carrying `path` is schema-invalid.",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Constraint Expression` (L216). The quote is the first two sentences of the paragraph at L234 to L238, which follows the grammar table (L227 to L230) and the line `No other member is admitted at either grammar position.` (L232). `sentence` is ruled out, and this is not a queue defect: the quote contains `must` in lower case (`the object must satisfy every sibling member`), which is not a mandatory keyword under the house detector (`conformance/common/keywords.py`, all caps normative form only, `KW_RE` is case sensitive) nor under the specification, which adopts RFC 8174 at L21 to L25. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: the quote is not a table row, and the table above it has no column headed Required. `bullet` is ruled out: not a list item. `definition` is ruled out: part of what the quote states is stated elsewhere at this pin, including under `source/`. The at least one branch rule is in the table row at L229 (`at least one of which the object must satisfy`) and in `source/schemas/common/types/constraint_expression.json` L30 (`The constrained object must satisfy at least one.`), and the conjunction of sibling members is what L218 to L219 import by saying that constraint objects `use embedded JSON Schema Draft 2020-12 language`, in which the keywords of one schema object all apply. So `inferred`, resting on `docs/specification/overview/index.md` L310 to L313, where the Business `**MUST** enforce every constraint it emits against that next request`: a Business that lets a satisfied `anyOf` branch excuse a failed sibling `required` has not enforced the constraint it emitted. The same reading binds a Platform through L212 (`the Platform **MUST** use its effective path and complete Constraint Expression`), which is RC-010 and not this row. No live check cites the row. FLAG REQUIREMENT: the last clause of the requirement (that each anyOf branch is evaluated against the same selected object and cannot itself carry path) is the next sentence, L236 to L238, which is not in the quote. Either widen the quote to end at `same selected object.` (computed span L234 to L238, anchor `#L234-L238`) or trim the requirement. The two parts also differ in kind: the unquoted clause is schema enforced, as the row notes say, while the quoted part is evaluation behaviour that no schema can enforce, so `schema_enforced: true` describes the unquoted clause only."
   },
   {
    "id": "RC-013",
@@ -465,7 +471,7 @@
    "id": "RC-023",
    "requirement": "Each authoritative resource response supplies the Request Constraints set for the next request to that resource; the following authoritative response's set replaces the prior set, and omitting request_constraints clears the set",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/overview/index.md#L338",
+   "source": "ucp:docs/specification/overview/index.md#L338-L341",
    "quote": "Each authoritative resource response from the Business supplies Request Constraints for the next request to that resource. The authoritative response to that request supplies the constraints for the following request and replaces the prior set. Omission clears the set.",
    "versions": [
     "2026-08-25"
@@ -479,13 +485,15 @@
    "schema_enforced": false,
    "notes": "Checkable across two sequential authoritative responses on the same resource.",
    "role": "business",
-   "role_provenance": "subject"
+   "role_provenance": "subject",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Scope and lifecycle` (L336). The quote is the first three sentences of the opening paragraph (L338 to L342); there is no lead in. `sentence` is ruled out: no all caps keyword. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `bullet` is ruled out: not a list item. `definition` is ruled out on the literal test, though only just. The first sentence (a response supplies the constraints for the next request to that resource) is restated at L179 to L181, L265 and L308 to L310, and under `source/` at `source/schemas/common/types/request_constraints.json` L5, `Binds the shared Constraint Expression grammar to data in the next UCP request to the same resource.` The second and third sentences (the next authoritative response replaces the prior set; omission clears it) are stated nowhere else (grep for `replaces the prior`, `prior set`, `omission clears` and `clears the set` over `docs/` and `source/`). So `inferred`, resting on that schema clause and on `docs/specification/overview/index.md` L310 to L313, where the Business `**MUST** enforce every constraint it emits against that next request`: the lifecycle sentences say which emitted set that next request is measured against. FLAG: if the owner applies the only place test clause by clause and not to the quote as a whole, the replacement and omission clauses are sole statements and the row belongs with RC-024 and RC-025 as `definition`, with the downgrade flag. Both classes need the same sign off, so nothing is routed around either way. A note for whoever builds a check: `supplies` says whose set governs; it does not oblige a Business to emit `request_constraints` in every authoritative response, which is a MAY at L308, and a Business that still rejects a request after the set was cleared can be doing so under `other Business rules` (L359 to L360). The observable Business obligation is the MUST enforce of RC-020, and this row adds the scope it applies over. The requirement text is faithful to the quote. No live check cites the row."
   },
   {
    "id": "RC-024",
    "requirement": "Invalid request_constraints values in a new set MUST NOT fall back to preserving stale values from a prior response, and sets MUST NOT be merged by path across responses",
    "keyword": "MUST NOT",
-   "source": "ucp:docs/specification/overview/index.md#L341",
+   "source": "ucp:docs/specification/overview/index.md#L341-L342",
    "quote": "Invalid values in the new set do not preserve stale values, and sets are not merged by `path`.",
    "versions": [
     "2026-08-25"
@@ -499,13 +507,15 @@
    "schema_enforced": false,
    "notes": "Requires comparing two sequential responses' request_constraints sets.",
    "role": "business",
-   "role_provenance": "direction"
+   "role_provenance": "direction",
+   "normative_basis": "definition",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Scope and lifecycle` (L336). The quote is the fourth and last sentence of the opening paragraph. `sentence` is ruled out: `do not` and `are not` are not keywords. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `bullet` is ruled out: not a list item. `inferred` is not available, because I can name no keyword bearing rule and no schema clause that this rests on for a Business. The nearest keyword is Platform side and narrower, L329 to L330, `A Platform performing preflight **MUST** skip the whole unavailable value and continue with any other chosen values.`, which says that an invalid value is skipped and does not say that the stale one is dropped; L310 to L313 says a Business enforces what it emits and is silent on stale values. `definition` holds: the sentence defines what the current set is (no carry over of stale values, no merge by `path`), and it is the only place either rule is stated at this pin (grep for `stale`, `merged`, `merge` and `preserve` over `docs/` and `source/`; `docs/documentation/schema-authoring.md` L525 to L526 points back to this section for `invalid-member behavior` and states nothing itself). It is a real downgrade candidate. The party that holds a set between responses is the Platform, which keeps it for preflight; a Business emits a whole set in each response and has nothing to merge. With `role: business` (provenance `direction`) and `testability: manual` it is hard to name a Business behaviour that would breach the sentence. FLAG: what would settle it is an owner ruling on the role (platform, or both) or a downgrade; the basis does not depend on which. The requirement text is the quote with the keywords written in and claims nothing more. No live check cites the row."
   },
   {
    "id": "RC-025",
    "requirement": "A response containing an authoritative resource MUST supply its Request Constraints set even when it reports an application error; a response without an authoritative resource supplies no set",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/overview/index.md#L348",
+   "source": "ucp:docs/specification/overview/index.md#L348-L350",
    "quote": "A response without an authoritative resource supplies no Request Constraints set for a following request. A response containing an authoritative resource supplies the set even when it reports an application error.",
    "versions": [
     "2026-08-25"
@@ -525,7 +535,7 @@
    "id": "RC-026",
    "requirement": "Request Constraints add no new outcome or error code; passing schema + Request Constraints validation establishes only schema validity, and the containing operation's existing outcome/error contract (including messages) continues to govern submitted-request and runtime outcomes",
    "keyword": "MUST NOT",
-   "source": "ucp:docs/specification/overview/index.md#L362",
+   "source": "ucp:docs/specification/overview/index.md#L362-L363",
    "quote": "Request Constraints add no outcome or error code.",
    "versions": [
     "2026-08-25"
@@ -539,7 +549,9 @@
    "schema_enforced": false,
    "notes": "Boundary clarifier: prevents a tester from expecting a new wire status or error taxonomy entry for Request Constraints violations.",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "definition",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Universal Commerce Protocol (UCP) Official Specification` (L17), `## Request Constraints` (L175), `### Operation outcomes` (L354). The quote is the last sentence of the only paragraph in the section (L356 to L363). `sentence` is ruled out: no keyword. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `bullet` is ruled out: not a list item. `inferred` is not available: I can name no keyword bearing rule and no schema clause. The two neighbouring statements are different things and carry no keyword either: L334, `UCP defines no new wire status or issue-marker field for preflight results.`, is about results a Platform computes locally, and L317 to L319 is about execution time conditions. `definition` holds: the sentence states a property of the protocol (Request Constraints define no outcome and no error code of their own), and it is the only place that is stated (grep for `add no`, `no new`, `outcome or error` and `new error code` over `docs/` and `source/`). It is the strongest downgrade candidate in the slice. The sentence describes what the specification defines; the row notes themselves call it a `Boundary clarifier` for the tester; and no Business behaviour is named that would breach it, since a Business that reports a constraint violation through the existing `messages` contract complies. FLAG: I can rule the class but I cannot defend the MUST NOT as a Business obligation. What would settle it is the owner choosing between a downgrade and a `spec-author` role. No live check cites the row. FLAG REQUIREMENT: the requirement carries two further clauses (that passing schema and Request Constraints validation establishes only schema validity, and that the existing outcome and error contract of the containing operation continues to govern) which are the two sentences before the quote, L358 to L362. The quote is the final sentence only. Either widen the quote to start at `Passing validation` (computed span L358 to L363, anchor `#L358-L363`) or trim the requirement to the quoted sentence."
   }
  ]
 }

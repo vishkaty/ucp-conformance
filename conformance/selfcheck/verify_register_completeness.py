@@ -84,7 +84,16 @@ VALID_TRANSPORTS = {"rest", "mcp", "a2a", "embedded"}
 #   handler-spec         — a payment-handler specification document, including the
 #                          credential schemas it defines (PAY-001/004/005/006/007/025/
 #                          028/029)
-VALID_AUTHORED_DOCS = {"transport-definition", "extension-schema", "handler-spec"}
+#   protocol-spec        — the UCP specification itself, for a governance MUST that binds
+#                          whoever revises the protocol rather than any implementation
+#                          (the Versioning / Breaking Changes rule, rowed at 2026-08-25 as
+#                          OVR-074 with role spec-author). Added 2026-12-06 under owner
+#                          decision 54: the two Versioning entries could be labelled
+#                          neither `non-normative`, since the line IS a requirement, nor
+#                          `spec-authoring`, since no value fitted — the vocabulary was
+#                          short by exactly this one, and it stays closed.
+VALID_AUTHORED_DOCS = {"transport-definition", "extension-schema", "handler-spec",
+                       "protocol-spec"}
 # scope exclusions are file-level and carry an extra reason class: a whole spec file
 # whose obligations are structurally outside what a server-endpoint checker can observe
 # (e.g. browser-embedded MessagePort UI) or are non-normative (narrative/examples/guides).

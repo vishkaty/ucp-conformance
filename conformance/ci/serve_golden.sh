@@ -63,6 +63,20 @@ sdk_pin_guard() {
 
 LOCK="$ROOT/conformance/SOURCES.lock.json"
 
+# Resolution date pin. The vendored server pyproject asks for fastapi>=0.109.0 with
+# no ceiling and tracks no lockfile, so every boot resolves afresh and a PyPI release
+# can change a verdict with nothing committed. Same hazard as sdk_pin_guard, held the
+# same way: a date in SOURCES.lock, not a constant here. Announced either way, because
+# an unbounded golden resolution must never be silent. See reference_sample_server
+# .resolve_not_after_note and conformance#179.
+RESOLVE_NOT_AFTER="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["reference_sample_server"].get("resolve_not_after",""))' "$LOCK" 2>/dev/null || true)"
+if [ -n "$RESOLVE_NOT_AFTER" ]; then
+  export UV_EXCLUDE_NEWER="$RESOLVE_NOT_AFTER"
+  echo "golden resolution held to $UV_EXCLUDE_NEWER (SOURCES.lock reference_sample_server.resolve_not_after)" >&2
+else
+  echo "WARNING: no reference_sample_server.resolve_not_after in SOURCES.lock; the golden is resolving UNBOUNDED and a PyPI release can change the verdict" >&2
+fi
+
 echo "seeding golden database in $DB_DIR (from $DATA_DIR) ..." >&2
 ( cd "$SERVER" && uv sync >/dev/null 2>&1 )
 sdk_pin_guard || exit 3

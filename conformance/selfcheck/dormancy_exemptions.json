@@ -4,43 +4,43 @@
  "exemptions": {
   "transport.https_tls13_minimum": {
    "gate": "tls-check",
-   "review_by": "2026-12-09",
-   "note": "CHK-051 TLS harness (:8443/:8444) grades the 1.3-only vs 1.2-accepting pair"
+   "review_by": "2027-02-05",
+   "note": "CHK-051 TLS harness (:8443/:8444) grades the 1.3-only vs 1.2-accepting pair [re-read 2026-12-08: the gate is in the run_suite table and passed, but it does NOT contain this id string. It grades CHK-051, which IS this check requirement, through the exact pair this check is built from (chk051_resp + p_tls13_minimum, tls_check_01_11_01_23.py:80) against real TLS listeners on :8443 and :8444. So the cover is by requirement and predicate, not by id, which is the same distinction never_kill_tested_note already records for the five 04-08 tls variants]"
   },
   "discovery.spec_urls_resolvable": {
    "gate": "disc014-check",
-   "review_by": "2026-12-09",
-   "note": "validate_disc014_check.py: clean-pass + kill on a loopback golden, every 01-era version"
+   "review_by": "2027-02-06",
+   "note": "validate_disc014_check.py: clean-pass + kill on a loopback golden, every 01-era version [re-read 2026-12-08: the gate is in the run_suite table, names this id literally, and passed in the 153 gate run]"
   },
   "identity01.capability_scope_grants_ops": {
    "gate": "checkout-scope-check",
-   "review_by": "2026-12-09",
-   "note": "validate_checkout_scope_check.py: clean-pass + kill_safe on the checkout_session golden"
+   "review_by": "2027-02-07",
+   "note": "validate_checkout_scope_check.py: clean-pass + kill_safe on the checkout_session golden [re-read 2026-12-08: the gate is in the run_suite table, names this id literally, and passed in the 153 gate run]"
   },
   "order.data_requires_auth": {
    "gate": "order-auth-check",
-   "review_by": "2026-12-09",
-   "note": "validate_order_auth_check.py"
+   "review_by": "2027-02-09",
+   "note": "validate_order_auth_check.py [re-read 2026-12-08: the gate is in the run_suite table, names this id literally, and passed in the 153 gate run]"
   },
   "signature.signer_profile_url_malformed_400": {
    "gate": "sig002-reference",
-   "review_by": "2026-12-09",
-   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin"
+   "review_by": "2027-02-11",
+   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin [re-read 2026-12-08: the gate names this id literally in PROFILE_FAULT_CHECKS (validate_sig002_reference.py:76-79) and keys its semantics on DEFECT_PIN e7c9c124. Our samples pin is 52319dff, so the other-pin branch applies and the clean-pass plus kill_safe wording above is accurate at the current pin]"
   },
   "signature.signer_profile_nonobject_key_422": {
    "gate": "sig002-reference",
-   "review_by": "2026-12-09",
-   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin"
+   "review_by": "2027-02-12",
+   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin [re-read 2026-12-08: the gate names this id literally in PROFILE_FAULT_CHECKS (validate_sig002_reference.py:76-79) and keys its semantics on DEFECT_PIN e7c9c124. Our samples pin is 52319dff, so the other-pin branch applies and the clean-pass plus kill_safe wording above is accurate at the current pin]"
   },
   "signature.signer_profile_unhashable_kid_401": {
    "gate": "sig002-reference",
-   "review_by": "2026-12-09",
-   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin"
+   "review_by": "2027-02-15",
+   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin [re-read 2026-12-08: the gate names this id literally in PROFILE_FAULT_CHECKS (validate_sig002_reference.py:76-79) and keys its semantics on DEFECT_PIN e7c9c124. Our samples pin is 52319dff, so the other-pin branch applies and the clean-pass plus kill_safe wording above is accurate at the current pin]"
   },
   "signature.signer_profile_bad_coordinate_401": {
    "gate": "sig002-reference",
-   "review_by": "2026-12-09",
-   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin"
+   "review_by": "2027-02-16",
+   "note": "samples#263 watch (Phase 5, 2026-10-27): needs signature.resolves_signer_profile, which only the sig002-reference gate's enforcing boot of the real reference declares (the controlled fixture bakes its keys in and never fetches a signer profile); graded there as a pin-keyed tripwire at e7c9c124, clean-pass + kill_safe at any other samples pin [re-read 2026-12-08: the gate names this id literally in PROFILE_FAULT_CHECKS (validate_sig002_reference.py:76-79) and keys its semantics on DEFECT_PIN e7c9c124. Our samples pin is 52319dff, so the other-pin branch applies and the clean-pass plus kill_safe wording above is accurate at the current pin]"
   }
  },
  "never_kill_tested": [
