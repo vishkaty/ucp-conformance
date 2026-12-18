@@ -207,6 +207,28 @@ if [ "$v" = "ran" ]; then ok "a green push run of the suite workflow is proof it
 v="$(sr '{"workflow_runs":[{'"$CONF"',"event":"schedule","status":"completed","conclusion":"success"}]}')"
 if [ "$v" = "ran" ]; then ok "a green scheduled run of the suite workflow is proof it ran"; else bad "a green schedule run of conformance.yml was not accepted (got '$v')"; fi
 
+# ── the DEFAULT wrangler invocation must be non-interactive ──────────────────
+# Every case above overrides WRANGLER_BIN with a stub, so the DEFAULT on line 36 is
+# the one thing this file never exercised, and that is where the bug lived: a bare
+# `npx wrangler@latest` prompts to install a version it has not cached, and npx
+# answers a non-interactive shell by failing. On 2026-12-18 that refused step 5 with
+# only a Node version hint in the captured tail, so the cause was invisible. The
+# default has to be runnable with no human at the keyboard.
+WDEF="$(sed -n 's/^WRANGLER="${WRANGLER_BIN:-\(.*\)}"$/\1/p' "$HERE/deploy.sh")"
+if [ -z "$WDEF" ]; then
+  bad "cannot read the default WRANGLER from deploy.sh (the assertion below is vacuous)"
+elif printf '%s' "$WDEF" | grep -q '\bnpx\b' && ! printf '%s' "$WDEF" | grep -q -- '--yes'; then
+  bad "default WRANGLER is '$WDEF': npx without --yes blocks on an install prompt"
+else
+  ok "default WRANGLER is non-interactive ('$WDEF')"
+fi
+# and it must be pinned, so a wrangler release cannot change a deploy with nothing committed
+if printf '%s' "$WDEF" | grep -q '@latest'; then
+  bad "default WRANGLER is '$WDEF': @latest lets a wrangler release change a deploy with nothing committed"
+else
+  ok "default WRANGLER is pinned, not @latest"
+fi
+
 echo
 if [ $FAIL -eq 0 ]; then
   echo "deploy guards: $REFUSED refuse correctly · in-progress never masks green · order preview→main asserted · PASS"; exit 0

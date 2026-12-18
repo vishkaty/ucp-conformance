@@ -33,7 +33,13 @@ case "${1:-}" in
   *) echo "usage: deploy.sh [--dry-run|--selftest]"; exit 2;;
 esac
 GH="${GH_BIN:-gh}"
-WRANGLER="${WRANGLER_BIN:-npx wrangler@latest}"
+# PINNED and non-interactive. `npx wrangler@latest` was both: npx prompts to install a
+# version it has not cached and a non-interactive shell cannot answer, which refused
+# step 5 on 2026-12-18 showing only a Node version hint; and @latest lets a wrangler
+# release change a deploy with nothing committed, the same hazard as an unbounded
+# golden resolution. 4.172.1 is the version that deployed d95bf0f. Pinned here
+# deliberately, so moving it is a commit; test_deploy_guards.sh asserts both halves.
+WRANGLER="${WRANGLER_BIN:-npx --yes wrangler@4.172.1}"
 SMOKE="${SMOKE_BIN:-curl}"
 REPO="${DEPLOY_REPO:-vishkaty/ucp-conformance}"
 PROJECT="${DEPLOY_PROJECT:-ucp-conformance}"
