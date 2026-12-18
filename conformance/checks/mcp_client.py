@@ -112,9 +112,17 @@ class McpClient:
         self.sse = sse
         self._next_id = 0
 
-    def _rpc(self, method, params=None, headers=None):
+    def _rpc(self, method, params=None, headers=None, rpc_id=None):
+        """`rpc_id` pins the JSON-RPC id instead of taking the next one. It exists for
+        one reason: idempotency payload matching is defined over the RAW BODY BYTES
+        (signatures.md L837-L841, with L909 making the JSON-RPC message the body), so two
+        calls that differ only in their auto-incremented id are NOT the same payload to a
+        business that implements that literally. A probe that means to send the same
+        payload twice must therefore send the same id twice, or it tests our client
+        instead of the server."""
         self._next_id += 1
-        doc = {"jsonrpc": "2.0", "id": self._next_id, "method": method}
+        doc = {"jsonrpc": "2.0", "id": self._next_id if rpc_id is None else rpc_id,
+               "method": method}
         if params is not None:
             doc["params"] = params
         h = {"Content-Type": "application/json", "request-id": str(uuid.uuid4()),
@@ -129,10 +137,12 @@ class McpClient:
     def tools_list(self):
         return self._rpc("tools/list")
 
-    def call(self, name, arguments, headers=None):
+    def call(self, name, arguments, headers=None, rpc_id=None):
         """tools/call. `headers` are HTTP-level (e.g. a UCP-Agent header carrying
-        version=, the header the spec's signed MCP example sends)."""
-        return self._rpc("tools/call", {"name": name, "arguments": arguments}, headers=headers)
+        version=, the header the spec's signed MCP example sends). `rpc_id` pins the
+        JSON-RPC id; see _rpc for why a replay probe needs it."""
+        return self._rpc("tools/call", {"name": name, "arguments": arguments},
+                         headers=headers, rpc_id=rpc_id)
 
     @staticmethod
     def payload_of(doc):

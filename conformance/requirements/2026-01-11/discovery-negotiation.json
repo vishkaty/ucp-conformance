@@ -707,6 +707,28 @@
       "role": "business",
       "role_provenance": "review:role-adjudication-2026-09-11",
       "normative_basis": "sentence"
+    },
+    {
+      "id": "NEG-003",
+      "keyword": "MUST",
+      "requirement": "Over MCP transport, Platforms MUST use the native dictionary structure in `_meta.ucp` to carry the profile.",
+      "quote": "**MCP Transport:** Platforms **MUST** use native dictionary structure in\n`_meta.ucp`:",
+      "source": "ucp:docs/specification/overview.md#L424-L425",
+      "testability": "manual",
+      "transport": [
+        "mcp"
+      ],
+      "schema_enforced": false,
+      "official_oracle": false,
+      "browser_capable": false,
+      "versions": [
+        "2026-01-11"
+      ],
+      "notes": "New row under the waiver re-review of 2026-12-06, id-preserving with the 2026-01-23 NEG-003 that rows the same obligation: the `_meta.ucp` mechanism had no row at this pin, which the waiver itself conceded, while its sibling HTTP mechanism sentence is NEG-002 here. Replaces waivers[58].",
+      "_completeness_batch": "completeness-2026-12-07-waiver-review",
+      "normative_basis": "sentence",
+      "role": "platform",
+      "role_provenance": "client-bound-exemption"
     }
   ],
   "notes": [

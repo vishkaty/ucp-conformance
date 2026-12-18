@@ -89,6 +89,24 @@ def _live_coverage(evidence=None):
     return out
 
 
+def _regen_cmd(target, in_run=None):
+    """The regenerate command to PRINT, with its evidence input.
+
+    Without `--evidence` the export is rebuilt from the TRACKED evidence file, which
+    expired on 2026-11-12, so following the hint verbatim writes `check 0` at
+    2026-04-08 (42 percent to 2) and this same gate then rejects the result as stale.
+    That is the trap behind 4423e3b on 2026-11-19 and a near miss on 2026-12-07, so the
+    hint carries the input it needs or it is worse than no hint.
+    """
+    base = f"python3 conformance/agent/agent_matrix.py --json {target}"
+    if in_run:
+        return f"{base} --evidence {in_run}"
+    return (base + "  # NOTE: no in-run evidence here, so this rebuilds from the TRACKED "
+            "agent_run_evidence.json. If that is expired this writes check 0. Produce "
+            "evidence first: python3 conformance/agent/run_agent.py --evidence-out FILE, "
+            "then pass --evidence FILE")
+
+
 def run(in_run=None):
     fails = []
     evd = agent_matrix.load_evidence(in_run if (in_run and os.path.exists(in_run)) else None)
@@ -100,8 +118,7 @@ def run(in_run=None):
         committed = json.load(open(COV))
         if committed != live:
             fails.append("agent_coverage.json is STALE — regenerate: "
-                         "python3 conformance/agent/agent_matrix.py --json "
-                         "conformance/agent/agent_coverage.json")
+                         + _regen_cmd("conformance/agent/agent_coverage.json", in_run))
     else:
         fails.append("agent_coverage.json missing — generate it")
 
@@ -110,10 +127,10 @@ def run(in_run=None):
     if os.path.exists(PUBLIC_COV):
         if json.load(open(PUBLIC_COV)) != live:
             fails.append("public/agent-coverage.json is STALE — regenerate: "
-                         "python3 conformance/agent/agent_matrix.py --json public/agent-coverage.json")
+                         + _regen_cmd("public/agent-coverage.json", in_run))
     else:
         fails.append("public/agent-coverage.json missing — the /coverage agent lane needs it: "
-                     "python3 conformance/agent/agent_matrix.py --json public/agent-coverage.json")
+                     + _regen_cmd("public/agent-coverage.json", in_run))
 
     # 2. ratchet
     if os.path.exists(RATCHET):

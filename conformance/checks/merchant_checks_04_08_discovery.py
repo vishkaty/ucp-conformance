@@ -316,12 +316,12 @@ CHECKS_04_08_DISCOVERY = [
     # 'Reject non-HTTPS URLs') bind the same verifier duty DISC-004 states in
     # overview.md — the probe presents a QUOTED profile member carrying a plain
     # http URL and the merchant MUST reject it.
-    MCheck("discovery.reject_http_profile_url", ["DISC-004", "SIG-040"], "MUST",
+    MCheck("discovery.reject_http_profile_url", ["DISC-004", "SIG-040", "OVR-068"], "MUST",
            f_http_profile_url, p_rejected_4xx,
            ["status:200", "status:201", "status:303", "status:502"],
            needs=("product",), cfg_needs=("negotiation.validates_profile_url",),
            transport="rest", versions=V0408),
-    MCheck("discovery.endpoints_https", ["DISC-005"], "MUST", f_profile_plain,
+    MCheck("discovery.endpoints_https", ["DISC-005", "OVR-068"], "MUST", f_profile_plain,
            p_endpoints_https,
            # `ucp?.services`, with the OPTIONAL segment, because the two conformant
            # profile shapes put this field at different depths: the 2026-04-08 reference

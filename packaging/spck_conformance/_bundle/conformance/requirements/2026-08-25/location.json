@@ -127,7 +127,9 @@
    "schema_enforced": false,
    "notes": "Architectural boundary between Location discovery and downstream transactional capabilities (e.g. Fulfillment).",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain: `# Location Capability` (L17), `## Key Concepts` (L39), `### Relationship to Other Capabilities` (L62). The quote is the second sentence of item 1 (`**Stable Identifiers**`) of the numbered list at L68 to L87. The lead in is L64 to L66, `The Location capability provides the foundation for localized commerce by integrating tightly with other capabilities (like Catalog, Cart, and Checkout in Shopping):`, and it carries no keyword. `bullet` is ruled out, and this is the trap for this row: the quote sits inside a list item, but the lead in has no keyword. The only keywords in the list are inline in a nested item of item 3 (L86, MUST and SHOULD NOT), which is a sibling and lends nothing. `sentence` is ruled out: no keyword in the quote. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `definition` is ruled out: the sentence has definitional form, what an ID selects and what it does not, and its wording occurs nowhere else (a search of `docs` and `source` for `selects only`, `interaction mode` and `bind operational` returns L70 to L71 alone), but its substance is stated elsewhere with keywords, so it is not the only place. `inferred` holds, from three keyword bearing rules. First, `docs/specification/shopping/extensions/fulfillment.md` L366 to L368, `The Business **MUST** revalidate the selected destination's current availability and terms; recognizing an ID neither reserves inventory nor guarantees eligibility.` (FUL-037, basis sentence), which this very item links to at L74 to L75. Second, `docs/specification/common/location/index.md` L85 to L86, in item 3 of the same list, `Final transaction terms that depend on a location (e.g., pickup) **MUST** be negotiated and finalized authoritatively.` (LOC-007, basis sentence). Third, `docs/specification/common/location/search.md` L294 to L296, `The Business **MUST** revalidate transaction-specific availability, quantities, methods, and terms later in the commerce flow.` (LOC-041, basis sentence). A business that treated a submitted Location ID as having fixed the mode, the availability or the terms would break each of the three. FLAG REQUIREMENT: the second clause of the requirement (`downstream capabilities authoritatively negotiate and revalidate all terms during transaction processing`) rests on L72 to L73, which is outside the quote. The quote supports only the negative statement about the ID. FLAG: redundancy. Read through the three rules above, this row adds no obligation that FUL-037, LOC-007 and LOC-041 do not already carry; it is manual, and it names role business for a sentence whose grammatical subject is the ID. It is a candidate for a merge or a downgrade, which is a decision for the owner. No live check cites the row."
   },
   {
    "id": "LOC-007",
@@ -154,7 +156,7 @@
    "id": "LOC-008",
    "requirement": "The exact `00:00`–`23:59` pair represents the entire local civil date (including DST transitions) as a reserved exception to the closing-boundary rule; every pair with equal `opens` and `closes` is otherwise invalid, including `00:00`–`00:00`",
    "keyword": "MUST NOT",
-   "source": "ucp:docs/specification/common/location/index.md#L115",
+   "source": "ucp:docs/specification/common/location/index.md#L117-L118",
    "quote": "Every pair with equal\n`opens` and `closes` is invalid,\nincluding `00:00`–`00:00`.",
    "versions": [
     "2026-08-25"
@@ -168,13 +170,15 @@
    "schema_enforced": false,
    "notes": "Directly checkable against any emitted hours/exception_hours entry via a coded check; not JSON-Schema-expressible (needs cross-field opens!=closes comparison, with a carve-out for the 00:00/23:59 full-day literal).",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain: `# Location Capability` (L17), `## Operating Hours` (L89), `### Evaluation` (L110). The quote is the last sentence of the first paragraph of the subsection (L112 to L118). There is no lead in. `sentence` is ruled out: the quote says `is invalid` and holds no mandatory keyword. `schema` is ruled out: the source is under `docs/`, and the schema does not carry the rule: `source/schemas/common/types/time_interval.json` L8 to L24 constrains the format of each time and makes each depend on the other, not their inequality, which the pin itself concedes at L183 to L184. `pseudocode` is ruled out: not fenced. `table` is ruled out: no table. `bullet` is ruled out: prose. `definition` is ruled out on the only place test: the same thing is stated elsewhere, and with a keyword. `inferred` holds, and it is the firmest in this slice. The rule is `docs/specification/common/location/index.md` L183 to L186, under `#### Business` (L175): ``Because JSON Schema does not enforce every semantic constraint, a Business **MUST** emit only schedules that follow the rules above, including unequal `opens` and `closes`, a `valid_from` value no later than `valid_through`, and valid exception-range intersections.`` (LOC-012, basis sentence). The phrase `the rules above` points at the Evaluation rules this row quotes from, and the sentence names unequal `opens` and `closes` in terms. FLAG: redundancy, and a cleaner repair than a sign off. LOC-012 already carries this obligation with its keyword; the one thing LOC-008 adds is the explicit `` `00:00`–`00:00` `` case. Pairing the quote and the anchor with the keyword sentence at L184 to L185 would let the row classify mechanically as `sentence`, the route NEG-001 and NEG-002 took at 2026-04-08, and folding the row into LOC-012 would do as well; either is a decision for the owner. FLAG REQUIREMENT: the requirement opens with a clause about the `` `00:00`–`23:59` `` pair, which rests on L115 to L117 and is outside the quote, and it joins the two clauses with the word `otherwise`, as if the full day pair were a carve out from the equal pair rule. It is not: `00:00` and `23:59` are unequal, and the pin presents the full day pair as an exception to `this closing-boundary rule` (L112 to L115, an interval is closed at `closes`), which is a different rule. The row note repeats the misreading (`with a carve-out for the 00:00/23:59 full-day literal`); a comparison of `opens` with `closes` needs no carve out. The quote supports this and no more: every pair with equal `opens` and `closes` is invalid, `` `00:00`–`00:00` `` included. The full day clause is a rule of evaluation and not a prohibition, so under the keyword MUST NOT it has nothing to prohibit. No live check cites the row."
   },
   {
    "id": "LOC-009",
    "requirement": "Intersecting non-identical exception ranges are invalid, including when one range contains another; timed entries with identical bounds can coexist as split shifts, but a full closure stands alone for its bounds",
    "keyword": "MUST NOT",
-   "source": "ucp:docs/specification/common/location/index.md#L138",
+   "source": "ucp:docs/specification/common/location/index.md#L137-L138",
    "quote": "Intersecting non-identical\nexception ranges are invalid, including when one contains another.",
    "versions": [
     "2026-08-25"
@@ -188,7 +192,9 @@
    "schema_enforced": false,
    "notes": "Requires cross-referencing every pair of exception_hours entries for date-range overlap; a coded check, not schema-expressible.",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] Heading chain `# Location Capability` (L17), `## Operating Hours` (L89), `### Evaluation` (L110). The quote is the third sentence of a plain prose paragraph (L135 to L140); there is no lead in and no list. `sentence` is ruled out: the quote has no all caps mandatory keyword. `schema` is ruled out: the source is under `docs/`. `pseudocode` is ruled out: L137 and L138 are not fenced. `table` is ruled out: there is no table. `bullet` is ruled out: the quote is not a list item and there is no lead in. `definition` is the near miss and I rule it out. The sentence is definitional and it is the only place that says which intersections are invalid (grep for `intersect`, `overlap`, `non-identical`, `stands alone` and `full closure` over `docs/` and `source/`: `source/schemas/common/types/exception_hour.json` and `location.json` L56 describe the field and state no intersection rule, and L186 names the rule without defining it), so the only place test passes; but the mandatory force does not have to be supplied by a reviewer here, because a keyword bearing sentence in the same file incorporates this rule by name. That sentence is `docs/specification/common/location/index.md` L183 to L186: `Because JSON Schema does not enforce every semantic constraint, a Business **MUST** emit only schedules that follow the rules above, including unequal `opens` and `closes`, a `valid_from` value no later than `valid_through`, and valid exception-range intersections.` The quote is the rule above that the last item of that sentence points at, so the MUST is `inferred` by reference, in the way TDS-001 at this pin rests on the core Checkout rule. The downgrade flag that `definition` carries would be misplaced, since a Business MUST at L184 names this very rule. That sentence is already LOC-012 (`#L184`, basis sentence), so LOC-009 is the content of one clause of LOC-012 and not an independent obligation; that is an observation for the denominator and does not change the basis. No live check cites the row. FLAG REQUIREMENT: the requirement has a second half, `timed entries with identical bounds can coexist as split shifts, but a full closure stands alone for its bounds`, which the quote does not contain. It is the next sentence, L138 to L140. The quote supports the first half only. Either widen the quote to end at `stands alone for its bounds.` (computed span L137 to L140, anchor `#L137-L140`) or cut the second half from the requirement. The second half is two further rules (timed entries may share identical bounds; a full closure may share its bounds with nothing), so the difference matters to whoever writes the check."
   },
   {
    "id": "LOC-010",
@@ -467,7 +473,7 @@
    "id": "LOC-023",
    "requirement": "For any candidate Location, every explicit structured constraint is conjunctive: distance AND serves AND every supplied filters.* predicate",
    "keyword": "MUST",
-   "source": "ucp:docs/specification/common/location/search.md#L63",
+   "source": "ucp:docs/specification/common/location/search.md#L64-L66",
    "quote": "matches = distance (when present)\n      AND serves (when present)\n      AND every supplied filters.* predicate",
    "versions": [
     "2026-08-25"
@@ -481,7 +487,8 @@
    "schema_enforced": false,
    "notes": "Checkable by combining distance + serves + a filter in one request and confirming every returned Location satisfies all three.",
    "role": "business",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "pseudocode"
   },
   {
    "id": "LOC-024",
