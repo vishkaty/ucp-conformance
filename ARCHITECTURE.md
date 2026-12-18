@@ -26,6 +26,21 @@ last-reviewed: 2026-11-25
 | `docs/` | Hand-authored methodology docs; `docs/archive/` holds superseded documents with dated headings. | humans |
 | `ops/` (a directory holding the private repo `vishkaty/spck-ops`, ignored here) | The register of upstream threads and triggers, the backlog, filings, notes, the deploy log, the dead list. Never required by any public gate: a gate that needs it reports an honest SKIP (exit 2) when it is not mounted. | owner |
 
+## Branches, and where a retired one goes
+
+This repo keeps ONE branch, `main`. A branch exists only while it has an open pull
+request (decision 66). Work that is not on main and not in flight lives in one of two
+places, never on a branch:
+
+- an annotated tag `archive/<date>/<name>`, for commits that are already public. The
+  tag namespace is inert: `release.yml` fires on `v*` only, and nothing in packaging
+  reads `git describe`.
+- a patch under `ops/archive/<yyyy-mm>/`, for work that was never pushed.
+
+`ops/archive/<yyyy-mm>/BRANCH-ARCHIVE-<date>.md` indexes both, one row per retired
+branch with its reason and, where the work is PARKED rather than dead, its resume
+condition. Read that index before recreating a lane branch.
+
 ## The projection principle
 
 One source per fact; everything else is a **projection** that is regenerated in memory and
