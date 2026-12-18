@@ -285,6 +285,46 @@ def basis_queue_clock_errors(doc, ver, pin, today, label):
                 errs.append(f"{label}: review_by {rb} < today {today.isoformat()} — the queue "
                             f"expired; adjudicate the rows (D2-11b) or re-review and re-clock it. "
                             f"Until then a null `normative_basis` is not acceptable here.")
+            errs += _reread_errors(doc, d, sp, label)
+    return errs
+
+
+# decision 23 says a clock is re-READ and never re-DATED, and until this nothing held that
+# line: `review_by` was a free-text date, so extending the exemption another 90 days cost one
+# edit and evidenced nothing. The horizon is therefore measured FROM a recorded re-read. To
+# move `review_by` you must move `last_reread`, and that record states the pin it was read at,
+# how many rows it covered and the tool that produced it — a claim that is checkable, and that
+# reds if a row is queued afterwards without being read.
+REREAD_HORIZON_DAYS = 90
+
+
+def _reread_errors(doc, review_by, spec_pin, label):
+    """The `last_reread` record must license the `review_by` it sits beside."""
+    import datetime
+    rr = doc.get("last_reread")
+    if not isinstance(rr, dict):
+        return [f"{label}: no `last_reread` record, so `review_by` {review_by.isoformat()} rests on "
+                f"nothing — decision 23 measures the horizon from a recorded re-read, never from an "
+                f"edit. Run `python3 conformance/requirements/tools/reread_basis_queue.py <version> --stamp`."]
+    errs = []
+    if spec_pin and str(rr.get("spec_pin", ""))[:8] != str(spec_pin)[:8]:
+        errs.append(f"{label}: `last_reread.spec_pin` {rr.get('spec_pin')} is not the queue's "
+                    f"{spec_pin} — a re-read at another pin read other text; re-read at this pin")
+    queued = len(doc.get("queue") or [])
+    if rr.get("rows_reread") != queued:
+        errs.append(f"{label}: `last_reread.rows_reread` {rr.get('rows_reread')!r} does not cover the "
+                    f"{queued} rows now queued — a row queued after the re-read is an unreviewed "
+                    f"exemption; re-read the queue")
+    try:
+        read_on = datetime.date.fromisoformat(str(rr.get("date")))
+    except (TypeError, ValueError):
+        errs.append(f"{label}: `last_reread.date` {rr.get('date')!r} is not an ISO date")
+        return errs
+    horizon = read_on + datetime.timedelta(days=REREAD_HORIZON_DAYS)
+    if review_by > horizon:
+        errs.append(f"{label}: review_by {review_by.isoformat()} is beyond {REREAD_HORIZON_DAYS} d "
+                    f"from the recorded re-read of {read_on.isoformat()} (horizon {horizon.isoformat()}) "
+                    f"— that is a re-date, not a re-read (decision 23). Re-read the queue and stamp it.")
     return errs
 
 
@@ -651,8 +691,10 @@ def _selftest_normative_basis():
     import datetime as _dt
     today = _dt.date(2026, 9, 11)
     PIN = "cd78fb38"
+    RR = {"date": "2026-09-11", "spec_pin": PIN, "rows_reread": 1, "findings": 0,
+          "tool": "conformance/requirements/tools/reread_basis_queue.py"}
     live = {"version": V, "review_by": "2026-12-09", "spec_pin": PIN, "clock_tier": "pin-only",
-            "converts_when": "D2-11b", "queue": [{"id": "ZZZ-105"}]}
+            "converts_when": "D2-11b", "last_reread": RR, "queue": [{"id": "ZZZ-105"}]}
     try:
         clean = basis_queue_clock_errors(live, V, PIN, today, "normative_basis_review_queue.json")
         expired = basis_queue_clock_errors({**live, "review_by": "2026-09-10"}, V, PIN, today,
@@ -674,6 +716,98 @@ def _selftest_normative_basis():
     bad += case("queue clock: live queue clean; expired review_by / spec_pin drift / no clock "
                 "hands / bad clock_tier each FAIL naming the file",
                 ok, repr((clean, expired, drift, unclocked, badtier))[:400])
+
+    # decision 23's actual content: a clock is re-READ, never re-DATED. Nothing enforced
+    # that — `review_by` was a free text date, so pushing the exemption out another 90 days
+    # cost one edit and proved nothing, which is the whole failure mode the two-tier rule
+    # was written against. The horizon is therefore measured FROM the recorded re-read:
+    # to move `review_by` you must move `last_reread`, and that record names the pin it was
+    # read at, the row count it covered and the tool that produced it. A record that does
+    # not account for every row now queued is not a re-read of this queue.
+    try:
+        noread = basis_queue_clock_errors({k: v for k, v in live.items() if k != "last_reread"},
+                                          V, PIN, today, "normative_basis_review_queue.json")
+        stalepin = basis_queue_clock_errors({**live, "last_reread": {**RR, "spec_pin": "deadbeef"}},
+                                            V, PIN, today, "normative_basis_review_queue.json")
+        overrun = basis_queue_clock_errors({**live, "review_by": "2026-12-11"}, V, PIN, today,
+                                           "normative_basis_review_queue.json")
+        shortcount = basis_queue_clock_errors({**live, "queue": [{"id": "ZZZ-105"}, {"id": "ZZZ-109"}]},
+                                              V, PIN, today, "normative_basis_review_queue.json")
+    except NameError as e:
+        noread = stalepin = overrun = shortcount = f"NameError: {e}"
+    ok = (isinstance(noread, list) and any("last_reread" in e for e in noread) and
+          isinstance(stalepin, list) and any("deadbeef" in e for e in stalepin) and
+          isinstance(overrun, list) and any("2026-12-11" in e for e in overrun) and
+          isinstance(shortcount, list) and any("rows_reread" in e for e in shortcount))
+    bad += case("queue clock: a re-DATE without a recorded re-read FAILS — no `last_reread`, "
+                "a re-read at a drifted pin, a `review_by` beyond 90 d from the re-read, or a "
+                "record not covering every queued row each FAIL (decision 23: re-read, never re-date)",
+                ok, repr((noread, stalepin, overrun, shortcount))[:460])
+    # B6 follow-on: a REGENERATION must not drop the clock's own evidence. queue_doc()
+    # rebuilds the queue file from a fixed key list, so any field added beside the clock
+    # hands — notably the `last_reread` record a 90-day re-review writes, which is what
+    # distinguishes a re-READ from a re-DATE (decision 23) — vanished on the next
+    # `assign_normative_basis.py --apply`, silently, with the file still looking clocked.
+    # The clock hands themselves must still be PRESERVED, not refreshed, and the queue
+    # body must still be replaced by the freshly computed one.
+    if "nb" in dir():
+        import tempfile as _tf, os as _os
+        with _tf.TemporaryDirectory() as _td:
+            _qf = _os.path.join(_td, "normative_basis_review_queue.json")
+            _old = {"_about": "A", "version": V, "spec_pin": PIN, "review_by": "2026-12-09",
+                    "clock_tier": "pin-only", "converts_when": "D2-11b",
+                    "queue": [{"id": "STALE-1"}],
+                    "last_reread": {"date": "2026-11-28", "spec_pin": PIN, "rows_reread": 84}}
+            json.dump(_old, open(_qf, "w"))
+            _got = nb.queue_doc(_qf, V, [{"id": "FRESH-1"}])
+        ok = (_got.get("last_reread") == _old["last_reread"] and
+              _got.get("review_by") == "2026-12-09" and _got.get("spec_pin") == PIN and
+              _got.get("_about") == "A" and _got.get("queue") == [{"id": "FRESH-1"}] and
+              list(_got)[-1] == "queue")
+        bad += case("queue regeneration carries forward the `last_reread` re-review record "
+                    "(and every other unowned key), preserves the clock hands, replaces the "
+                    "queue body, and still writes `queue` last so the file bytes do not move",
+                    ok, f"lost {sorted(set(_old) - set(_got))}, keys {list(_got)}")
+        # A brand-new queue must be born stamped. The derivation IS a read of every row at
+        # the pin (that is what classify() just did to each one), so recording it is truthful,
+        # and leaving it unrecorded would red the build the moment anyone regenerated a queue.
+        with _tf.TemporaryDirectory() as _td:
+            _fresh = nb.queue_doc(_os.path.join(_td, "absent.json"), V, [{"id": "A"}, {"id": "B"}])
+        _rr = _fresh.get("last_reread") or {}
+        ok = (_rr.get("rows_reread") == 2 and str(_rr.get("spec_pin"))[:8] == PIN and
+              _rr.get("date") == date.today().isoformat() and
+              basis_queue_clock_errors(_fresh, V, PIN, date.today(), "fresh") == [])
+        bad += case("a brand-new queue is born with a `last_reread` record naming the derivation, "
+                    "the pin and the row count, so it passes the clock gate without an edit",
+                    ok, repr(_fresh)[:260])
+
+        # A queue is REGENERATED in place, so the write must keep the file's own form. One of
+        # the four carries its em dashes as real UTF-8 and three carry them escaped, so a
+        # writer with a fixed ensure_ascii churns whichever three it disagrees with, over
+        # punctuation, in a 500-line artifact that also has a bundle copy. dump_like already
+        # solved this for the register files; the queue writer did not use it. A file that
+        # does not exist yet has no form to keep, and must still be created.
+        _wq = getattr(nb, "write_queue", None)
+        with _tf.TemporaryDirectory() as _td:
+            _u = _os.path.join(_td, "u.json")
+            _d0 = {"_about": "dash \u2014 here", "queue": [{"id": "X"}]}
+            open(_u, "w").write(json.dumps(_d0, indent=1, ensure_ascii=False) + "\n")
+            _wq and _wq(_u, {**_d0, "queue": [{"id": "Y"}]})
+            _rawu = open(_u, encoding="utf-8").read()
+            _a = _os.path.join(_td, "a.json")
+            open(_a, "w").write(json.dumps(_d0, indent=1) + "\n")
+            _wq and _wq(_a, {**_d0, "queue": [{"id": "Y"}]})
+            _rawa = open(_a, encoding="utf-8").read()
+            _n = _os.path.join(_td, "new.json")
+            _wq and _wq(_n, _d0)
+            _rawn = open(_n, encoding="utf-8").read() if _os.path.exists(_n) else ""
+        ok = bool(_wq) and ("\u2014" in _rawu and "\\u2014" not in _rawu and
+              "\\u2014" in _rawa and "\u2014" not in _rawa and
+              json.loads(_rawn) == _d0 and _rawn.endswith("\n"))
+        bad += case("the queue writer keeps each file's own encoding (real dash stays real, "
+                    "escaped stays escaped) and still creates a queue that does not exist yet",
+                    ok, f"utf8={_rawu[:60]!r} ascii={_rawa[:60]!r} new={_rawn[:60]!r}")
+
     # and the real committed queues must carry a live clock (the gate's own data)
     try:
         real = []

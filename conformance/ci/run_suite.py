@@ -102,6 +102,23 @@ def gates(server, require_server=False):
         # roles themselves are gated by `register` (field, enum, lock consistency both
         # ways, empty review queue, agent-side one-lane rule, area map as register data).
         ("roles-selftest", _py(ROOT / "conformance" / "requirements" / "tools" / "assign_roles.py", "--selftest"), None, ()),
+        # decision 23 says a clock is re-READ, never re-DATED. The normative_basis review
+        # queues are the exemption registers that rule polices, and reread_basis_queue.py is
+        # what performs the read: it asks the machine its own question (classify() and
+        # check_row(), imported rather than restated, after a first version restated them and
+        # reported seven false findings against the SIG table rows) and stamps the result so
+        # `review_by` rests on recorded evidence instead of an edit.
+        ("basis-reread-selftest", _py(ROOT / "conformance" / "requirements" / "tools" / "reread_basis_queue.py", "--selftest"), None, ()),
+        # Three writers rewrite a whole tracked JSON artifact in place, and a writer with a
+        # fixed ensure_ascii reformats every file that disagrees with it: one basis queue
+        # carries real em dashes where three carry escapes, and wave1_targets_0825.json
+        # carries a real section sign. common/jsonform is the one implementation.
+        ("jsonform-selftest", _py(ROOT / "conformance" / "common" / "jsonform.py", "--selftest"), None, ()),
+        # The waiver register is how the coverage denominator is PROVEN complete, so its
+        # 90 day re-read (decision 49) is itself gated. It imports the completeness gate's
+        # own validate_waiver rather than restating it, and it separates what a machine
+        # settles from what a person must read instead of passing prose silently.
+        ("waiver-reread-selftest", _py(ROOT / "conformance" / "coverage" / "reread_completeness_waivers.py", "--selftest"), None, ()),
         ("register-complete", _py(SELF / "verify_register_completeness.py"),     None, ()),
         # D2-09 (A15): every 2026-04-08 row is accounted exactly once in 2026-08-25
         # (carried/renamed/reworded/dead/merged/downgraded); carried quotes byte-fresh or

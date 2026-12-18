@@ -27,7 +27,9 @@ import json
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.jsonform import dump_like  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONF = os.path.dirname(HERE)
@@ -81,7 +83,39 @@ def evaluate(doc, export, pins, today, allow_blocked, name):
     return (1 if fails else 0), fails, st
 
 
-def run(files, export_path=None, allow_blocked=False, today=None):
+HORIZON_DAYS = 90          # pin-only tier (decision 23); the wave files are pin-only
+
+
+def stamp(path, st, pin, today=None, findings=0, note=None, refuse=False):
+    """Record this read on a wave target file and re-clock it. Returns the new review_by,
+    or None when it refuses.
+
+    decision 49: the horizon is measured from a recorded re-read, so stamping is what moves
+    `review_by`, and the tool that performed the read is the tool that writes the record —
+    a record written anywhere else could claim a read that never ran. `refuse` is for a read
+    that found something: a clock is not re-dated on a failed review.
+    """
+    if refuse:
+        return None
+    today = today or date.today()
+    doc = json.load(open(path))
+    review_by = (today + timedelta(days=HORIZON_DAYS)).isoformat()
+    doc["review_by"] = review_by
+    rec = {"date": today.isoformat(), "spec_pin": pin, "ids": st["n"],
+           "ids_check": st["check"], "blocked": st["blocked"], "findings": findings,
+           "tool": "conformance/coverage/check_targets.py --stamp"}
+    if note:
+        rec["note"] = note
+    doc["last_reread"] = rec
+    # `ids` and `blocked` are the long fields and stay last, so the diff is the clock only
+    for key in ("ids", "blocked", "owner_tasks"):
+        if key in doc:
+            doc[key] = doc.pop(key)
+    dump_like(path, doc)
+    return review_by
+
+
+def run(files, export_path=None, allow_blocked=False, today=None, do_stamp=False, notes=None):
     today = date.fromisoformat(today) if today else date.today()
     if export_path:
         export = json.load(open(export_path))
@@ -98,6 +132,11 @@ def run(files, export_path=None, allow_blocked=False, today=None):
             print(f"  ✗ {l}")
         tail = "" if not st["blocked"] else (" (excused: --allow-blocked)" if allow_blocked else "")
         print(f"{name}: {st['check']}/{st['n']} ids CHECK at {doc.get('version')} · blocked {st['blocked']}{tail}")
+        if do_stamp:
+            pin = pins.get(doc.get("version"))
+            new_rb = stamp(f, st, pin, today=today, findings=0 if rc == 0 else 1,
+                           note=notes.get(name) if notes else None, refuse=rc != 0)
+            print(f"  {'stamped: review_by -> ' + new_rb if new_rb else 'NOT stamped: the read found something'}")
         rc_all |= rc
     print(f"wave-targets: {'PASS' if rc_all == 0 else 'FAIL'}")
     return rc_all
@@ -156,6 +195,45 @@ def selftest():
     missing = [r for r in rels if r not in registered]
     case("(i) every coverage/wave*_targets_*.json registered in expiry_registers.json",
          bool(files) and not missing, f"files={rels} missing={missing}")
+    # decision 49: the tool that performs a read is the tool that records it, so a
+    # `last_reread` beside the clock hands cannot drift from what was actually run. The
+    # horizon is measured from that record (validate_expiry_clocks), so stamping is what
+    # moves `review_by`; the record keeps the pin, the counts and this tool's name.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _td:
+        _f = os.path.join(_td, "w.json")
+        json.dump(base, open(_f, "w"), indent=1)
+        _rb = stamp(_f, {"check": 2, "n": 2, "blocked": 0}, "cd78fb38", today=today, findings=0)
+        _d = json.load(open(_f))
+        _rr = _d.get("last_reread") or {}
+        case("(s) --stamp records the read and moves review_by 90 d from it, keeping the "
+             "pin, the counts and the tool",
+             _rb == "2026-12-10" and _d["review_by"] == "2026-12-10"
+             and _rr.get("date") == "2026-09-11" and _rr.get("spec_pin") == "cd78fb38"
+             and _rr.get("ids_check") == 2 and _rr.get("ids") == 2 and _rr.get("blocked") == 0
+             and "check_targets.py" in str(_rr.get("tool")) and list(_d)[-1] != "last_reread",
+             json.dumps(_d)[:260])
+        # and a read that FAILED must not be allowed to move the clock
+        json.dump(base, open(_f, "w"), indent=1)
+        _before = json.load(open(_f))["review_by"]
+        _rb2 = stamp(_f, {"check": 1, "n": 2, "blocked": 0}, "cd78fb38", today=today, findings=1,
+                     refuse=True)
+        # the stamp rewrites the whole file, and wave1_targets_0825.json carries a real
+        # section sign in `_about`: a writer with a fixed ensure_ascii reformatted it over
+        # punctuation. This is the case that sees that, which the (s) fixture cannot.
+        _u = os.path.join(_td, "utf8.json")
+        _d0 = {**base, "_about": "Wave 1 (PLAN-v3 \u00a72.3) \u2014 the committed ids"}
+        with open(_u, "w", encoding="utf-8") as _fh:
+            json.dump(_d0, _fh, indent=1, ensure_ascii=False); _fh.write("\n")
+        stamp(_u, {"check": 2, "n": 2, "blocked": 0}, "cd78fb38", today=today)
+        _raw = open(_u, encoding="utf-8").read()
+        case("(s3) --stamp preserves the file's own encoding, so a real section sign and em "
+             "dash stay real",
+             "\u00a7" in _raw and "\u2014" in _raw and "\\u00a7" not in _raw, _raw[:120])
+        case("(s2) a read with findings does NOT move the clock",
+             _rb2 is None and json.load(open(_f))["review_by"] == _before,
+             f"{_rb2} / {json.load(open(_f))['review_by']}")
+
     print(f"\nwave-targets selftest: {'PASS' if not bad else f'FAIL ({bad} case(s))'}")
     return 1 if bad else 0
 
@@ -166,6 +244,8 @@ def main(argv=None):
     ap.add_argument("--export", help="coverage export JSON (default: a fresh matrix export)")
     ap.add_argument("--allow-blocked", action="store_true", help="mid-wave: excuse ids named in `blocked`")
     ap.add_argument("--today", help="ISO date override")
+    ap.add_argument("--stamp", action="store_true",
+                    help="record this read as `last_reread` and re-clock (decision 49); refuses on a finding")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -173,7 +253,7 @@ def main(argv=None):
     if not a.files:
         ap.print_usage(); return 2
     try:
-        return run(a.files, a.export, a.allow_blocked, a.today)
+        return run(a.files, a.export, a.allow_blocked, a.today, a.stamp)
     except NameError as e:
         print(f"wave-targets: FAIL — no gate yet ({e})"); return 1
 

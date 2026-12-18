@@ -7,7 +7,8 @@ last-reviewed: 2026-11-25
 | Path | What it is | Writes |
 |---|---|---|
 | `conformance/requirements/<version>/` | The requirement registers: one row per normative MUST/MUST NOT of a pinned spec version, quoted verbatim at `path#line`. Data, add-only. | humans (reviewed like code) |
-| `conformance/common/` | Version map (`spec_versions.VERSIONS`), shared helpers. The ONE list of supported versions. | humans |
+| `conformance/requirements/tools/` | The register's own maintenance tools, run by hand and gated by their selftests: `assign_roles.py` (the `role` seed), `assign_normative_basis.py` (the mechanical `normative_basis` fill and the review queues it derives), `reread_basis_queue.py` (the 90 day re-READ of those queues, which stamps `last_reread` so `review_by` rests on recorded evidence and not an edit), `backport_rows.py`. | `requirements/<version>/*.json`, `normative_basis_review_queue.json` |
+| `conformance/common/` | Version map (`spec_versions.VERSIONS`), the ONE list of supported versions; the mandatory keyword set (`keywords.MANDATORY`); the `role` vocabulary and its lanes (`roles.py`); the one JSON writer (`jsonform.dump_like`, which writes a tracked artifact back in the form it already has, so an edit churns only what was edited). | humans |
 | `conformance/checks/` | The engine: `MCheck` rows (`merchant_checks*.py`, `area_*.py`), `engine.py` (fetch, kill-by-mutation, served-version scoping), `merchant.py` (the CLI / Action entry point), the 08-25 struct/golden checks. | humans |
 | `conformance/coverage/` | Accounting: `matrix.py` (CHECK / EXEMPT / GAP per version → `public/coverage.json`), `evidence.py` (evidence classes, fail-closed), `coverage_gate.py`, locks and ratchets. | `matrix.py` → `public/coverage.json`, `docs/spec-coverage-matrix.md` |
 | `conformance/agent/` | The agent lane: agent checks, reference agent with modeled defects, `agent_matrix.py` → `public/agent-coverage.json`, governance. | `agent_matrix.py`, `run_agent.py --record` |
@@ -24,6 +25,21 @@ last-reviewed: 2026-11-25
 | `tests/web/` | node:test suites for the Pages functions and the DOM behaviour of the static pages (no dependencies) + the browser smoke. | none |
 | `docs/` | Hand-authored methodology docs; `docs/archive/` holds superseded documents with dated headings. | humans |
 | `ops/` (a directory holding the private repo `vishkaty/spck-ops`, ignored here) | The register of upstream threads and triggers, the backlog, filings, notes, the deploy log, the dead list. Never required by any public gate: a gate that needs it reports an honest SKIP (exit 2) when it is not mounted. | owner |
+
+## Branches, and where a retired one goes
+
+This repo keeps ONE branch, `main`. A branch exists only while it has an open pull
+request (decision 66). Work that is not on main and not in flight lives in one of two
+places, never on a branch:
+
+- an annotated tag `archive/<date>/<name>`, for commits that are already public. The
+  tag namespace is inert: `release.yml` fires on `v*` only, and nothing in packaging
+  reads `git describe`.
+- a patch under `ops/archive/<yyyy-mm>/`, for work that was never pushed.
+
+`ops/archive/<yyyy-mm>/BRANCH-ARCHIVE-<date>.md` indexes both, one row per retired
+branch with its reason and, where the work is PARKED rather than dead, its resume
+condition. Read that index before recreating a lane branch.
 
 ## The projection principle
 
