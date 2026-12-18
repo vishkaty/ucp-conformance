@@ -135,3 +135,44 @@ def test_a_transport_drop_counts_once_not_twice():
             "path": "/checkout-sessions/x"}
     ids = [iid for iid, _ in si.check(step)]
     assert ids == ["I8"], ids
+
+def test_freshness_check_fails_on_a_stale_or_missing_record(tmp_path):
+    """The 14-day rule is a gate, not a line of prose.
+
+    `report_line` has printed "[STALE - re-run]" since D4-07, but nothing read
+    it, so the one input that says the live fuzz actually ran could lapse with
+    the suite still green. `check_freshness` is what run_suite calls.
+    """
+    import json
+    import time
+
+    import seqfuzz_gate
+
+    fresh = tmp_path / "fresh.json"
+    fresh.write_text(json.dumps({"ran_at_epoch": time.time(), "violations": {}}))
+    rc, said = seqfuzz_gate.check_freshness(fresh)
+    assert rc == 0, said
+
+    stale = tmp_path / "stale.json"
+    old = time.time() - (seqfuzz_gate.STALE_DAYS + 1) * 86400
+    stale.write_text(json.dumps({"ran_at_epoch": old, "violations": {}}))
+    rc, said = seqfuzz_gate.check_freshness(stale)
+    assert rc == 1, said
+    assert "stale" in said.lower() and str(seqfuzz_gate.STALE_DAYS) in said
+
+    rc, said = seqfuzz_gate.check_freshness(tmp_path / "absent.json")
+    assert rc == 1, said
+    assert "--record" in said
+
+    unreadable = tmp_path / "bad.json"
+    unreadable.write_text("{not json")
+    rc, said = seqfuzz_gate.check_freshness(unreadable)
+    assert rc == 1, said
+
+    violating = tmp_path / "viol.json"
+    violating.write_text(
+        json.dumps({"ran_at_epoch": time.time(), "violations": {"I3": 2}})
+    )
+    rc, said = seqfuzz_gate.check_freshness(violating)
+    assert rc == 1, said
+    assert "violation" in said.lower()
