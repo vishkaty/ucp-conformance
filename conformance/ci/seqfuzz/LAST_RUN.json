@@ -1,53 +1,23 @@
 {
- "ran_at": "2026-11-18T03:46:21+00:00",
- "ran_at_epoch": 1794973581.383594,
- "golden_sha": "df95a40967b6",
- "seconds": 120.3,
- "seed": 1794973460,
+ "ran_at": "2026-12-18T05:26:32+00:00",
+ "ran_at_epoch": 1797571592.2368379,
+ "golden_sha": "075f903b31cb",
+ "seconds": 20.1,
+ "seed": 1797571571,
  "context": "golden_gates",
- "sequences": 4937,
- "requests": 28994,
+ "sequences": 858,
+ "requests": 5050,
  "violations": {},
  "examples": {},
  "reports": {},
  "pending": {
   "task": "D3-23",
-  "I10": 2939
+  "I10": 545
  },
  "stopped": null,
- "races": {
-  "same_bytes": {
-   "n": 8,
-   "status_2xx": 8,
-   "distinct_ids": 1,
-   "statuses": {
-    "201": 8
-   }
-  },
-  "mismatch": {
-   "n": 8,
-   "status_2xx": 1,
-   "status_409": 7,
-   "statuses": {
-    "201": 1,
-    "409": 7
-   }
-  },
-  "lost_response_retry": {
-   "status": [
-    200,
-    200
-   ],
-   "same_order_id": true
-  },
-  "fresh_key_after_ready": {
-   "status": 200,
-   "completed": true
-  },
-  "ok": true
- },
+ "races": null,
  "invariants_mode": {
   "I10": "enforce"
  },
- "summary": "0 violations / 9 invariants (I10 enforce: 2939 re-serialized replays cached PENDING D3-23) / 28994 requests / 4937 sequences / races: same-bytes 8/8 one id, mismatch 1x2xx+7x409"
+ "summary": "0 violations / 9 invariants (I10 enforce: 545 re-serialized replays cached PENDING D3-23) / 5050 requests / 858 sequences"
 }
