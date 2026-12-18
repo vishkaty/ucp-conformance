@@ -10,7 +10,7 @@ or your CI — and get an honest, capability-scoped conformance report. Every ch
 
 > **Independent, unofficial project.** Not affiliated with, endorsed by, or a substitute
 > for the official UCP conformance suite. It reports only the checks it actually runs and
-> never claims "certified."
+> never describes a result as certification.
 
 **→ Try it in your browser: [spck.dev/check](https://spck.dev/check)**
 
@@ -27,8 +27,10 @@ A UCP checkout takes two systems, and we test both:
   phishing defense, revoke-on-unlink — the reliability and security bugs a schema check can't
   see. **44 checks (45 defects modeled); watch six fail live at [spck.dev/sandbox](https://spck.dev/sandbox).**
 
-> Conformance is not reliability: ~99% of UCP stores pass conformance, yet real agent
-> checkouts still fail. Run it yourself: `python3 conformance/agent/run_agent.py`.
+> Conformance is not reliability: a store can pass conformance and still fail a real
+> agent checkout. That is what the agent lane above measures, and six of its checks
+> fail live against a conforming store. Run it yourself:
+> `python3 conformance/agent/run_agent.py`.
 
 Merchant-platform quick start below; agent-lane details in [`conformance/agent/`](conformance/agent/).
 
@@ -110,8 +112,12 @@ open **gap** — each requirement deep-linked to the pinned official spec line. 
 `conformance/coverage/matrix.py` and enforced by a CI gate: stale data, a coverage
 regression (ratchet), or a wrong check-count claim on the site fails the build.
 
-Currently **256 kill-rate-validated checks** account for **98% of 2026-04-08**, **89% of
-2026-01-23**, and **89% of 2026-01-11** normative MUSTs (check + documented exemption).
+Currently **256 merchant checks**, of which **247 are kill-rate validated** by an
+id-level gate, account for **98% of 2026-04-08**, **89% of 2026-01-23**, and **89% of
+2026-01-11** normative MUSTs (check + documented exemption); 2026-08-25 is counted
+separately above because it is still converting. The nine without an id-level gate are
+listed by name in `conformance/selfcheck/dormancy_exemptions.json` under
+`never_kill_tested` (3 AP2, 5 TLS variants, one discovery profile check).
 The denominator itself is now gated: a `register-complete` CI gate reconciles **every**
 mandatory keyword in the pinned prose against the register, so the percentage is a fraction
 of a *proven-complete* set of requirements, not an assumed one. The remaining gap is a
