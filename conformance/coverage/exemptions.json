@@ -24,8 +24,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Binds the PROVENANCE of platform-supplied signal values (catalog/index.md L87): a buyer-asserted value and a platform-measured value are byte-identical on the wire, so no protocol message can establish where a signal value came from.",
-  "review_by": "2026-12-09",
+  "reason": "Binds the PROVENANCE of platform-supplied signal values (catalog/index.md L87): a buyer-asserted value and a platform-measured value are byte-identical on the wire, so no protocol message can establish where a signal value came from. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-09",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -54,8 +54,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "The confirmation email (checkout.md L531) is dispatched on a channel the protocol does not define; no checkout response field evidences it, and a conformance run has no principled inbox oracle \u2014 non-receipt is indistinguishable from spam-filtering or asynchronous delay. [Scoped: at 2026-01-11/2026-01-23 this id is an unrelated SHOULD (cancelable sessions); the same email requirement there is CHK-035.]",
-  "review_by": "2026-12-09",
+  "reason": "The confirmation email (checkout.md L531) is dispatched on a channel the protocol does not define; no checkout response field evidences it, and a conformance run has no principled inbox oracle \u2014 non-receipt is indistinguishable from spam-filtering or asynchronous delay. [Scoped: at 2026-01-11/2026-01-23 this id is an unrelated SHOULD (cancelable sessions); the same email requirement there is CHK-035.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-10",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -89,8 +89,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1211-1213) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.]",
-  "review_by": "2026-12-09",
+  "reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1287-1289 @01-11 / L1211-1213 @01-23) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.] [2026-12-08 clock re-read] CORRECTED: this row carried ONE citation for both pins and it held only at 2026-01-23. Measured at each pin: the UCP-Agent rule is at L1287-1289 in the 1348 line 2026-01-11 file and at L1211-1213 in the 1273 line 2026-01-23 file, both reading the quoted sentence verbatim; L1211 at 2026-01-11 is a JSON example of a shipping option. Same defect class as IDL-006 and IDL-056, found by re-reading every citation at its own pin rather than trusting the single line number. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-12",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -127,8 +127,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.]",
-  "review_by": "2026-12-09",
+  "reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-15",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -167,8 +167,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored.",
-  "review_by": "2026-12-09",
+  "reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-16",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -208,8 +208,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST display provisional discounts to the buyer' (discount.md L200-201) is a platform UI rendering duty: whether the provisional entries in the applied array were actually painted for a human happens after the protocol exchange ends and leaves no wire trace the suite could observe from the business side \u2014 same family as the exempt ERR-011/TOT-001 display duties. [Scoped: at 2026-01-23 this id is the testable discounts-omitted-on-complete request annotation, which stays in the 01-23 testable grind.]",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST display provisional discounts to the buyer' (discount.md L200-201) is a platform UI rendering duty: whether the provisional entries in the applied array were actually painted for a human happens after the protocol exchange ends and leaves no wire trace the suite could observe from the business side \u2014 same family as the exempt ERR-011/TOT-001 display duties. [Scoped: at 2026-01-23 this id is the testable discounts-omitted-on-complete request annotation, which stays in the 01-23 testable grind.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-18",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -242,8 +242,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "The presentation field's rendering contract (message_warning.json L37-41: display, proximity, no auto-dismiss) binds the platform's UI; no protocol message reflects how a warning was actually rendered.",
-  "review_by": "2026-12-09",
+  "reason": "The presentation field's rendering contract (message_warning.json L37-41: display, proximity, no auto-dismiss) binds the platform's UI; no protocol message reflects how a warning was actually rendered. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-19",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -272,8 +272,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Proximity-to-path (checkout.md L359-362) is a UI LAYOUT obligation on the platform: the spatial association between a disclosure and its path-referenced component exists only in the rendered interface, never in a protocol message.",
-  "review_by": "2026-12-09",
+  "reason": "Proximity-to-path (checkout.md L359-362) is a UI LAYOUT obligation on the platform: the spatial association between a disclosure and its path-referenced component exists only in the rendered interface, never in a protocol message. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-22",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -302,8 +302,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Binds platforms whose UI cannot honor the disclosure contract (checkout.md L371-373): both the 'cannot honor' capability judgment and the escalate-vs-silently-downgrade choice are platform-internal; the business merely serves continue_url either way.",
-  "review_by": "2026-12-09",
+  "reason": "Binds platforms whose UI cannot honor the disclosure contract (checkout.md L371-373): both the 'cannot honor' capability judgment and the escalate-vs-silently-downgrade choice are platform-internal; the business merely serves continue_url either way. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-23",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -334,8 +334,8 @@
    "2026-01-23",
    "2026-04-08"
   ],
-  "reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it.",
-  "review_by": "2026-12-09",
+  "reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-24",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7",
@@ -382,8 +382,8 @@
    "2026-01-23",
    "2026-04-08"
   ],
-  "reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate.",
-  "review_by": "2026-12-09",
+  "reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-08",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7",
@@ -427,8 +427,8 @@
    "versions": [
     "2026-04-08"
    ],
-   "reason": "'Platforms MUST process WWW-Authenticate: Bearer challenges on 401 and 403 responses to user-authenticated operations' (identity-linking.md L124-126) binds the PLATFORM's response handling, not the business; challenge processing is internal client conduct with no merchant-observable signal. Requester-bound per policy F2; precedent CAT-034.",
-   "review_by": "2026-12-09",
+   "reason": "'Platforms MUST process WWW-Authenticate: Bearer challenges on 401 and 403 responses to user-authenticated operations' (identity-linking.md L124-126) binds the PLATFORM's response handling, not the business; challenge processing is internal client conduct with no merchant-observable signal. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+   "review_by": "2027-02-12",
    "spec_pin": "a25a4a24",
    "clock_tier": "pin-only"
   }
@@ -436,11 +436,15 @@
  "NEG-003": {
   "class": "client-bound",
   "versions": [
+   "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' (overview.md L453-454) binds the REQUEST AUTHOR on the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; not a row at 2026-01-11.]",
+  "reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction.",
   "review_by": "2027-01-07",
-  "spec_pin": "dcf7eac7",
+  "spec_pin": {
+   "2026-01-11": "806a5b74",
+   "2026-01-23": "dcf7eac7"
+  },
   "clock_tier": "pin-only"
  },
  "NEG-007": {
@@ -459,12 +463,12 @@
  },
  "NEG-008": {
   "class": "client-bound",
-  "reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change).",
+  "reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change). [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-01-11",
    "2026-01-23"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-18",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -505,8 +509,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.]",
-  "review_by": "2026-12-09",
+  "reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-24",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -547,8 +551,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.]",
-  "review_by": "2026-12-09",
+  "reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-09",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -584,8 +588,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'If using token credentials, the schema MUST include an expiration field (expiry, ttl, or similar)' (payment-handler-guide.md L626-628) binds authors of payment-handler credential schemas: a design requirement on a third-party specification document with an open-ended naming clause ('or similar') that no fixed predicate can arbitrate without false-flagging conforming handlers \u2014 the 04-08 twin of the exempt PAY-006@01-era. [Scoped: at 2026-01-11/2026-01-23 this id is the ap2 unresolvable-key/invalid-signature error duty, a needs-receiver row left to its own accounting.]",
-  "review_by": "2026-12-09",
+  "reason": "'If using token credentials, the schema MUST include an expiration field (expiry, ttl, or similar)' (payment-handler-guide.md L626-628) binds authors of payment-handler credential schemas: a design requirement on a third-party specification document with an open-ended naming clause ('or similar') that no fixed predicate can arbitrate without false-flagging conforming handlers \u2014 the 04-08 twin of the exempt PAY-006@01-era. [Scoped: at 2026-01-11/2026-01-23 this id is the ap2 unresolvable-key/invalid-signature error duty, a needs-receiver row left to its own accounting.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-11",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -614,8 +618,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Sensitive data (such as Payment Credentials or PII) MUST be handled according to PCI-DSS and GDPR guidelines' (overview.md Data Privacy, L1682-1684): compliance with PCI-DSS and GDPR is established by out-of-band audit and regulation \u2014 data-handling practices inside the business leave no trace in any protocol message the suite can observe. [Scoped: at 2026-01-11/2026-01-23 this id is the checkout-mandate-content rule, a needs-receiver row left to its own accounting.]",
-  "review_by": "2026-12-09",
+  "reason": "'Sensitive data (such as Payment Credentials or PII) MUST be handled according to PCI-DSS and GDPR guidelines' (overview.md Data Privacy, L1682-1684): compliance with PCI-DSS and GDPR is established by out-of-band audit and regulation \u2014 data-handling practices inside the business leave no trace in any protocol message the suite can observe. [Scoped: at 2026-01-11/2026-01-23 this id is the checkout-mandate-content rule, a needs-receiver row left to its own accounting.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-12",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -644,8 +648,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Prohibits substituting platform-computed totals in the RENDERED output (checkout.md L802-803): what the platform displays to the buyer is not observable from the business side of the protocol.",
-  "review_by": "2026-12-09",
+  "reason": "Prohibits substituting platform-computed totals in the RENDERED output (checkout.md L802-803): what the platform displays to the buyer is not observable from the business side of the protocol. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-19",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -675,8 +679,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-09",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -717,8 +721,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-16",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -760,8 +764,8 @@
     "2026-01-11",
     "2026-01-23"
    ],
-   "reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034.",
-   "review_by": "2026-12-09",
+   "reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+   "review_by": "2027-02-10",
    "spec_pin": {
     "2026-01-11": "806a5b74",
     "2026-01-23": "dcf7eac7"
@@ -794,8 +798,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Public clients MUST NOT embed a client_secret' (identity-linking.md L116-117; Security Considerations L581) is a property of the PLATFORM's distributed binary, not any protocol message the business sees. Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Public clients MUST NOT embed a client_secret' (identity-linking.md L116-117; Security Considerations L581) is a property of the PLATFORM's distributed binary, not any protocol message the business sees. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-11",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -824,8 +828,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST extract the scope parameter (when present) from the WWW-Authenticate challenge to construct subsequent authorization requests' (identity-linking.md L127-128) binds the PLATFORM's response handling; extracting the scope param is internal client conduct. Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST extract the scope parameter (when present) from the WWW-Authenticate challenge to construct subsequent authorization requests' (identity-linking.md L127-128) binds the PLATFORM's response handling; extracting the scope param is internal client conduct. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-15",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -854,8 +858,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST validate the iss parameter in the authorization response ... if it does not match they MUST abort and discard the authorization response' (identity-linking.md L138-144, Mix-Up defense) binds the PLATFORM's response handling; the business-side iss emission is IDL-018 (checked). Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST validate the iss parameter in the authorization response ... if it does not match they MUST abort and discard the authorization response' (identity-linking.md L138-144, Mix-Up defense) binds the PLATFORM's response handling; the business-side iss emission is IDL-018 (checked). Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-16",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -884,8 +888,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST NOT silently fall through on any error other than 404 in RFC 8414 discovery' (identity-linking.md L249-251) binds the PLATFORM's discovery fetch behavior. Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST NOT silently fall through on any error other than 404 in RFC 8414 discovery' (identity-linking.md L249-251) binds the PLATFORM's discovery fetch behavior. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-18",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -914,8 +918,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST treat any scope listed in config.scopes (well-known or custom) as gating its operations behind user authentication' (identity-linking.md L348-350) binds the PLATFORM's interpretation duty. Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST treat any scope listed in config.scopes (well-known or custom) as gating its operations behind user authentication' (identity-linking.md L348-350) binds the PLATFORM's interpretation duty. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-19",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -944,8 +948,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST process the structured scope and error parameters to drive authorization flow decisions; error_description MUST NOT be used for control-flow decisions' (identity-linking.md L596-599) binds the PLATFORM's flow logic. Requester-bound per policy F2; precedent CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST process the structured scope and error parameters to drive authorization flow decisions; error_description MUST NOT be used for control-flow decisions' (identity-linking.md L596-599) binds the PLATFORM's flow logic. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-22",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -974,8 +978,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'Platforms MUST include the UCP-Agent header with profile URL on all order requests' (order.md L395; order-rest.md L252) binds the PLATFORM's outbound requests; the order spec places no duty on the business to reject requests lacking UCP-Agent, and the tester sends it on all order requests. Same subject-binding as CAT-008/CAT-034.",
-  "review_by": "2026-12-09",
+  "reason": "'Platforms MUST include the UCP-Agent header with profile URL on all order requests' (order.md L395; order-rest.md L252) binds the PLATFORM's outbound requests; the order spec places no duty on the business to reject requests lacking UCP-Agent, and the tester sends it on all order requests. Same subject-binding as CAT-008/CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-19",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1004,8 +1008,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "'After verifying the signature, the platform MUST confirm the signer is authorized to send events for the referenced order (profile matches order's business; reject otherwise)' (order.md L512, Webhook Signature Verification) is receiver-side authorization conduct, not a business obligation observable on the merchant. Same subject-binding as ORD-032; the 01-era twin is ORD-019.",
-  "review_by": "2026-12-09",
+  "reason": "'After verifying the signature, the platform MUST confirm the signer is authorized to send events for the referenced order (profile matches order's business; reject otherwise)' (order.md L512, Webhook Signature Verification) is receiver-side authorization conduct, not a business obligation observable on the merchant. Same subject-binding as ORD-032; the 01-era twin is ORD-019. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-22",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1031,11 +1035,11 @@
  },
  "CART-020": {
   "class": "client-bound",
-  "reason": "Platform-bound MUST NOT: platforms provide signal values from direct observation; a business cannot be tested for the provenance of platform-supplied signals (overview.md #signals). No business-observable dual.",
+  "reason": "Platform-bound MUST NOT: platforms provide signal values from direct observation; a business cannot be tested for the provenance of platform-supplied signals (overview.md #signals). No business-observable dual. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-04-08"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-08",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1061,11 +1065,11 @@
  },
  "SIG-022": {
   "class": "client-bound",
-  "reason": "Client/signer-bound MUST: the client generating the Idempotency-Key chooses >=128-bit entropy; entropy of one observed key is unmeasurable on a business response.",
+  "reason": "Client/signer-bound MUST: the client generating the Idempotency-Key chooses >=128-bit entropy; entropy of one observed key is unmeasurable on a business response. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-04-08"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-18",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1091,11 +1095,11 @@
  },
  "PAY-010": {
   "class": "client-bound",
-  "reason": "Platform-bound MUST (@04-08 only; covered at 01-era): platforms treat available_instruments as authoritative. Business emission checked by PAY-005/007.",
+  "reason": "Platform-bound MUST (@04-08 only; covered at 01-era): platforms treat available_instruments as authoritative. Business emission checked by PAY-005/007. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-04-08"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-08",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1121,11 +1125,11 @@
  },
  "CHK-023": {
   "class": "client-bound",
-  "reason": "Request-author (platform) obligation to send the entire checkout resource on PUT; the business full-replacement semantics are checked by the update checks. Not observable on a business response.",
+  "reason": "Request-author (platform) obligation to send the entire checkout resource on PUT; the business full-replacement semantics are checked by the update checks. Not observable on a business response. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-04-08"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-11",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1155,12 +1159,12 @@
  },
  "PAY-020": {
   "class": "client-bound",
-  "reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035.",
+  "reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
   "versions": [
    "2026-01-11",
    "2026-01-23"
   ],
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-10",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -1197,8 +1201,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement.",
-  "review_by": "2026-12-09",
+  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-15",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -1239,8 +1243,8 @@
    "2026-01-11",
    "2026-01-23"
   ],
-  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement.",
-  "review_by": "2026-12-09",
+  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-16",
   "spec_pin": {
    "2026-01-11": "806a5b74",
    "2026-01-23": "dcf7eac7"
@@ -1272,8 +1276,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement.",
-  "review_by": "2026-12-09",
+  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-23",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1304,8 +1308,8 @@
   "versions": [
    "2026-04-08"
   ],
-  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement.",
-  "review_by": "2026-12-09",
+  "reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]",
+  "review_by": "2027-02-15",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1325,9 +1329,9 @@
    "2026-04-08"
   ],
   "role": "both",
-  "reason": "party: the Business and Platform (ucp:source/schemas/common/loyalty.json#L132 \u2014 \"\"required\": [\"id\", \"name\", \"provisional\"],\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business and Platform (ucp:source/schemas/common/loyalty.json#L132 \u2014 \"\"required\": [\"id\", \"name\", \"provisional\"],\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-23",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1337,9 +1341,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L131 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L131 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-24",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1349,9 +1353,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L168 \u2014 \"All loyalty keys MUST use reverse-domain naming to ensure provenance and prevent collision\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L168 \u2014 \"All loyalty keys MUST use reverse-domain naming to ensure provenance and prevent collision\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-08",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1361,9 +1365,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L144 \u2014 \"MUST NOT be set if the membership has not been verified.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L144 \u2014 \"MUST NOT be set if the membership has not been verified.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-09",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1373,9 +1377,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L209 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L209 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-10",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1385,9 +1389,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L216 \u2014 \"In this case, the map key MUST be the same reverse-domain identifier the business would ac\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L216 \u2014 \"In this case, the map key MUST be the same reverse-domain identifier the business would ac\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-11",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1397,9 +1401,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L219 \u2014 \"When a business verifies a membership claim or determines membership from   authenticated \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L219 \u2014 \"When a business verifies a membership claim or determines membership from   authenticated \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-12",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1409,9 +1413,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"When a membership claim in the request is recognized and accepted but not verified by   th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"When a membership claim in the request is recognized and accepted but not verified by   th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-15",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1421,9 +1425,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L229 \u2014 \"the business   MUST communicate the failure via a recoverable `message` with `type: \"error\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L229 \u2014 \"the business   MUST communicate the failure via a recoverable `message` with `type: \"error\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-16",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1433,9 +1437,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L234 \u2014 \"At checkout completion, all accepted but unverified loyalty claims MUST be resolved per th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L234 \u2014 \"At checkout completion, all accepted but unverified loyalty claims MUST be resolved per th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-18",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1445,9 +1449,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L241 \u2014 \"Businesses MUST evaluate those conditions before applying the benefit.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L241 \u2014 \"Businesses MUST evaluate those conditions before applying the benefit.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-19",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1457,9 +1461,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L244 \u2014 \"When the benefit applies, businesses MUST surface the price impact through the base capabi\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L244 \u2014 \"When the benefit applies, businesses MUST surface the price impact through the base capabi\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-22",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1469,9 +1473,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L252 \u2014 \"If the discount still requires verification, for example because one or more accepted loya\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L252 \u2014 \"If the discount still requires verification, for example because one or more accepted loya\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-23",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1481,9 +1485,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L258 \u2014 \"Businesses MUST NOT put inapplicable benefits in the discount extension.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L258 \u2014 \"Businesses MUST NOT put inapplicable benefits in the discount extension.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-24",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1493,9 +1497,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L665 \u2014 \"Loyalty extension response MUST be data-minimized and MUST NOT expose raw stable member id\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L665 \u2014 \"Loyalty extension response MUST be data-minimized and MUST NOT expose raw stable member id\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-08",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1505,9 +1509,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L667 \u2014 \"Loyalty extension response MUST only include `display_id` after verified/authenticated mem\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L667 \u2014 \"Loyalty extension response MUST only include `display_id` after verified/authenticated mem\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-09",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1517,9 +1521,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L669 \u2014 \"Loyalty extension response MUST treat all `context.eligibility` values in the request as b\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L669 \u2014 \"Loyalty extension response MUST treat all `context.eligibility` values in the request as b\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-10",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1529,9 +1533,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"* When a membership claim in the request is recognized and accepted but not verified by   \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"* When a membership claim in the request is recognized and accepted but not verified by   \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-11",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1541,9 +1545,9 @@
    "2026-04-08"
   ],
   "role": "business",
-  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L406 \u2014 \"If the claim cannot be verified, the business MUST return a recoverable error via `message\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded.",
+  "reason": "party: the Business (ucp:docs/specification/loyalty.md#L406 \u2014 \"If the claim cannot be verified, the business MUST return a recoverable error via `message\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]",
   "converts_when": "D3-26b (loyalty host serving 2026-04-08 + dev.ucp.common.loyalty)",
-  "review_by": "2026-12-09",
+  "review_by": "2027-02-12",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  },
@@ -1578,6 +1582,66 @@
   "reason": "party: the MCP server of the Business (overview.md L915-L917 'When using Streamable HTTP transport, servers MUST return the corresponding HTTP status code alongside the JSON-RPC error'). observable: only against a 2026-04-08 target that serves a JSON-RPC error under its corresponding HTTP status. No such target exists today: the pinned flower shop golden advertises no mcp transport at 2026-04-08, and the /ucp/mcp endpoint of the controlled fixture returns every JSON-RPC error under HTTP 200 (conformance/fixtures/merchant/server.py sends 200 around mcp_dispatch, which maps all failures to -32602), so a check here would deviate on our own fixture rather than grade a merchant. why-not-now: the 2026-08-25 twin IS checked, by mcp.error_http_status against golden-0825; bringing that to 2026-04-08 is fixture work plus a new MCheck with its kill set, coverage lock, sign-off and expected_skips populations, which is its own lane. Rowed 2026-11-19 in place of a false `duplicate` waiver that claimed MCP is outside the 2026-04-08 surface, while MCP-001 to MCP-006 are rows at that version.",
   "converts_when": "conformance/fixtures/merchant/server.py maps MCP negotiation and protocol errors to their REST status (version_unsupported to 422 with JSON-RPC -32001, the mcp.error_http_status shape) AND a 2026-04-08 MCheck citing OVR-060 lands with it; or a 2026-04-08 golden that declares transport mcp",
   "review_by": "2027-02-17",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "MCP-015": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The prohibition is on what the PLATFORM puts in the MCP request payload (no `id` inside the `cart` object); a business cannot be observed obeying or breaking it.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-032": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Client-side schema resolution: fetching and composing base and extension schemas happens inside the platform before any request is made.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-038": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The ORDER of the platform's own resolution steps leaves no wire trace. The sequence at this pin has SIX steps (Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate, overview.md L332 to L342); an earlier version of this reason and of the row requirement listed the 01 era five and omitted Version Compatibility, corrected 2026-12-07.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "OVR-055": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR over MCP: the platform must put a `meta` object on each tool call. The platform side leaves no business response to grade, so the suite probe satisfies it and the row is exempt for the platform duty. What this exemption does NOT cover, stated because an earlier version of it said no business response carries a trace at all, which is false: the business half IS observable over MCP, because overview.md L696 gives `invalid_profile_url` the MCP code -32001 beside REST 400, and `source/services/shopping/mcp.openrpc.json` marks `meta` required on every tool. That half is rowed as NEG-005, and at this pin only its REST column is graded: both of its checks assert an HTTP 400 (`negotiation.missing_profile_url_400` and `signature.signer_profile_url_malformed_400`), and -32001 appears in no 2026-04-08 check. The ungraded MCP column is recorded in docs/LIMITATIONS.md. Corrected 2026-12-07.",
+  "review_by": "2027-03-07",
+  "spec_pin": "a25a4a24",
+  "clock_tier": "pin-only"
+ },
+ "DISC-015": {
+  "class": "spec-authoring",
+  "versions": [
+   "2026-01-23"
+  ],
+  "reason": "Binds extension-schema AUTHORS: a composed type name is a property of the schema document a capability authority publishes, not of any implementation behaviour the suite can elicit, exactly as its sibling author rules DISC-009 and DISC-010 at this pin. Added 2026-12-07 with the row (DECISIONS row 57).",
+  "review_by": "2027-03-07",
+  "spec_pin": "dcf7eac7",
+  "clock_tier": "pin-only"
+ },
+ "OVR-077": {
+  "class": "client-bound",
+  "versions": [
+   "2026-04-08"
+  ],
+  "reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Platform-side validation of the spec-origin binding before fetching. The business-side half, that the URL origin must match the namespace authority, is OVR-003 and is graded.",
+  "review_by": "2027-03-07",
   "spec_pin": "a25a4a24",
   "clock_tier": "pin-only"
  }

@@ -134,7 +134,7 @@
     },
     {
       "id": "DSC-007",
-      "requirement": "A rejected discount code still appears in discounts.codes (echoed back) but not in discounts.applied.",
+      "requirement": "A rejected discount code does not appear in discounts.applied",
       "keyword": "MUST",
       "source": "ucp:docs/specification/discount.md#L313-L314",
       "quote": "The code still appears in `discounts.codes` (echoed back)\nbut not in `discounts.applied`.",
@@ -148,7 +148,7 @@
       "official_oracle": true,
       "browser_capable": true,
       "schema_enforced": false,
-      "notes": "Asserted indirectly by BusinessLogicTest.test_multiple_discounts_one_rejected (rejected code absent from applied).",
+      "notes": "Asserted indirectly by BusinessLogicTest.test_multiple_discounts_one_rejected (rejected code absent from applied). [2026-12-06 owner decision 55, with AMB-014] Requirement text corrected: it previously restated the whole quoted sentence, including that the rejected code still appears in `discounts.codes` (echoed back). That echo clause is NOT graded in either direction and no test may assert it, which the owner sign-off of 2026-12-04 on normative-basis-adjudication-2026-11-18 ruled and decision 49 carried into the suite; until this correction `public/checks/DSC-007.html` and `public/coverage.json` presented the echo as the requirement the suite checks, which was false of the tree. The QUOTE is unchanged and remains the full sentence, so the `inferred` basis, which was written against that quote, stands unaltered and no sign-off is re-opened.",
       "role": "business",
       "role_provenance": "review:role-adjudication-2026-09-11",
       "normative_basis": "inferred",

@@ -24,7 +24,9 @@
     "disposition": "reworded"
    },
    "role": "both",
-   "role_provenance": "review:role-adjudication-2026-09-11"
+   "role_provenance": "review:role-adjudication-2026-09-11",
+   "normative_basis": "inferred",
+   "normative_basis_justification": "[normative-basis-adjudication-2026-12-07] The quote is the first sentence of the paragraph L34 to L41 under `## Overview` (L22) of `# Identity Linking Capability` (L17), bold from L34 to the end of L35 and ending on L36. `sentence`, `schema` and `pseudocode` are ruled out: no keyword in the quote (the MAY at L39 is outside it and is not mandatory), source under `docs/`, not fenced; no queue defect. `table` is ruled out: prose; the Participants table below it (header row L45, UCP Role, Identity Role, Description) has no Required column. `bullet` is ruled out: not a list item. `definition` fails on the only place test: the mechanism is stated again at L328 (\"Identity linking uses the OAuth 2.0 Authorization Code flow with PKCE.\") and, as obligations, in two keyworded list items. `inferred` holds from those two rules at this pin, both in `common/identity-linking/index.md`: for platforms L164 to L166 under `### For Platforms` (L127), \"* **MUST** implement the OAuth 2.0 Authorization Code flow\" continuing through the RFC 6749 §4.1 link to \"as the account linking mechanism.\"; for businesses L200 to L201 under `### For Businesses` (L198), \"* **MUST** implement OAuth 2.0\" followed by the RFC 6749 link. A party that links identity by any other mechanism breaks one of the two. Overlap, as at 2026-04-08: both rules are rows with basis `sentence` at this pin, IDL-010 (L164 to L166) and IDL-015 (L200 to L201), so this row restates them for role both and adds no conduct of its own. FLAG REQUIREMENT: everything inside the parenthesis of the requirement goes beyond the quote. \"direct OAuth 2.0 against the business domain via Discovery is always available\" is L36 to L37 and \"the Accelerated IdP Flow as an additional OAuth-based fast path\" is L37 to L41, both outside the cited span, and the second is a MAY for platforms (L39). \"the 'v1 auth mechanism' framing was dropped\" is lineage commentary. The quote supports the first clause only."
   },
   {
    "id": "IDL-002",
@@ -2047,6 +2049,28 @@
    "role": "both",
    "role_provenance": "review:role-adjudication-2026-09-11",
    "normative_basis": "sentence"
+  },
+  {
+   "id": "IDL-086",
+   "keyword": "MUST NOT",
+   "requirement": "At the token endpoint, platforms MUST NOT treat `error_description` as machine-readable.",
+   "quote": "Businesses **MAY** include `error_description` and `error_uri` to aid\ndiagnosis or to point to onboarding documentation; platforms **MUST NOT**\ntreat `error_description` as machine-readable.",
+   "source": "ucp:docs/specification/common/identity-linking/index.md#L631-L633",
+   "testability": "testable",
+   "transport": [
+    "rest"
+   ],
+   "schema_enforced": false,
+   "official_oracle": false,
+   "browser_capable": false,
+   "versions": [
+    "2026-08-25"
+   ],
+   "notes": "New row under the waiver re-review of 2026-12-06: the token-endpoint application of the non-machine-readable rule, which the waiver discharged against IDL-051, whose source is the WWW-Authenticate challenge bullet and whose agent check exercises that path. The quote is the whole sentence, so it carries the MAY clause too; the obligation this row states is the MUST NOT half. Replaces waivers[103] and waivers[104] covers L640 the same way.",
+   "_completeness_batch": "completeness-2026-12-07-waiver-review",
+   "normative_basis": "sentence",
+   "role": "platform",
+   "role_provenance": "review:role-adjudication-waiver-review-2026-12-07"
   }
  ],
  "notes": [

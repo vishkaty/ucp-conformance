@@ -176,8 +176,17 @@ def idempotency_raw(ctx):
     c = _client(ctx)
     key = str(uuid.uuid4())
     args = _create_args(ctx, **{"idempotency-key": key})
-    first = c.call("create_checkout", args)
-    second = c.call("create_checkout", args)
+    # ONE pinned JSON-RPC id across all three calls. The client increments the id per
+    # call, so two calls carrying the same arguments still differ in their raw body
+    # bytes, and the pin matches payloads by the SHA-256 of exactly those bytes
+    # (signatures.md L837-L841, L909). Without this the second call is a DIFFERENT
+    # payload to a conformant business, it answers the mismatch code, the replay
+    # precondition below fails, and this check reports a REPLAY-001 deviation against a
+    # server that followed the specification. Measured before the fix: a stub hashing
+    # raw bytes gave `deviation`, one hashing parsed arguments gave clean-pass.
+    rid = 1
+    first = c.call("create_checkout", args, rpc_id=rid)
+    second = c.call("create_checkout", args, rpc_id=rid)
     first_id = ((first.result or {}).get("structuredContent") or {}).get("id")
     second_id = ((second.result or {}).get("structuredContent") or {}).get("id")
     if not first_id or first_id != second_id:
@@ -185,7 +194,7 @@ def idempotency_raw(ctx):
                                                 "checkout", "first": first.doc, "second": second.doc}).encode())
     mismatched = json.loads(json.dumps(args))
     mismatched["checkout"]["line_items"][0]["quantity"] = 2
-    return c.call("create_checkout", mismatched).as_resp()
+    return c.call("create_checkout", mismatched, rpc_id=rid).as_resp()
 
 
 # ---- predicates ------------------------------------------------------------------

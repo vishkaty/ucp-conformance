@@ -147,10 +147,10 @@
  ],
  "suspensions": {
   "2026-08-25": {
-   "reason": "attribution suspended pending D3-11 (decision 10): the 51 locked 2026-08-25 ids were locked by extending ACheck.versions on 2026-09-01, never by a run \u2014 agent_run_evidence.json declares 2026-08-25 unrun, so these ids read GAP until an 08-25 sandbox run writes evidence; the lock rows stay (add-only) and re-arm when the suspension is lifted",
+   "reason": "attribution suspended pending D3-11 (decision 10): the locked 2026-08-25 ids were locked by extending ACheck.versions on 2026-09-01, never by a run \u2014 agent_run_evidence.json declares 2026-08-25 unrun, so these ids read GAP until an 08-25 sandbox run writes evidence; the lock rows stay (add-only) and re-arm when the suspension is lifted [2026-12-08 clock re-read] D3-11 has NOT landed: conformance/agent/sandbox.py names only 2026-04-08, so no 2026-08-25 sandbox exists and the suspension still stands. CORRECTED in the same read: this reason said 51 locked ids. The file carries 50 `check` and 3 `exempt` at 2026-08-25, and it is byte-identical to e5c51b4, the commit that introduced this suspension, so 51 never matched the data in any reading. It was wrong when written rather than drifted.",
    "since": "2026-09-10",
    "converts_when": "D3-11",
-   "review_by": "2026-12-09"
+   "review_by": "2027-03-04"
   }
  }
 }

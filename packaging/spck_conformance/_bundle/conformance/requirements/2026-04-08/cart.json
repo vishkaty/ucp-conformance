@@ -326,8 +326,8 @@
       "id": "CART-017",
       "requirement": "For Update Cart (full replacement), the platform MUST send the entire cart resource",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/cart.md#L176",
-      "quote": "the entire cart resource. The provided resource replaces the existing cart",
+      "source": "ucp:docs/specification/cart.md#L176-L178",
+      "quote": "Performs a full replacement of the cart session. The platform **MUST** send\nthe entire cart resource. The provided resource replaces the existing cart\nstate on the business side.",
       "versions": [
         "2026-04-08"
       ],
@@ -338,9 +338,10 @@
       "official_oracle": false,
       "browser_capable": true,
       "schema_enforced": false,
-      "notes": "Sender-side full-replacement obligation on PUT /carts/{id}; not enforceable by JSON-Schema. Quote spans the MUST sentence across L176-L177. Suite pinned to 2026-01-23 has no cart oracle. Un-exempted 2026-07-03 (adversarial-review F10): the quote's second clause \u2014 'the provided resource replaces the existing cart state on the business side' \u2014 IS merchant-observable (PUT a smaller cart, GET shows replaced-not-merged state). The requester-bound first clause is satisfied by the suite's own probes. Needs fixture PUT /carts/{id} (wave-2 backlog).",
+      "notes": "Sender-side full-replacement obligation on PUT /carts/{id}; not enforceable by JSON-Schema. Quote is the whole paragraph, L176-L178, as the 2026-08-25 twin quotes it; widened 2026-12-06 from a clip that began after the keyword, which is the only reason the row was ever queued as nokw (DECISIONS row 50 (d)). Suite pinned to 2026-01-23 has no cart oracle. Un-exempted 2026-07-03 (adversarial-review F10): the quote's second clause \u2014 'the provided resource replaces the existing cart state on the business side' \u2014 IS merchant-observable (PUT a smaller cart, GET shows replaced-not-merged state). The requester-bound first clause is satisfied by the suite's own probes. Needs fixture PUT /carts/{id} (wave-2 backlog).",
       "role": "both",
-      "role_provenance": "agent-lock"
+      "role_provenance": "agent-lock",
+      "normative_basis": "sentence"
     },
     {
       "id": "CART-018",

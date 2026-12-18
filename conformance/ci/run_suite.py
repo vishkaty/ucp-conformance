@@ -90,6 +90,13 @@ def gates(server, require_server=False):
         # unique-id invariant (reach_report / probe-hygiene key by check id).
         ("register-selftest", _py(SELF / "verify_register.py", "--selftest"),   None, ()),
         ("merchant-checks-selftest", _py(SELF / "validate_merchant_checks.py", "--selftest"), None, ()),
+        # The two concurrency guards of signature.idempotency_concurrent_single_result:
+        # the barrier server's listen backlog must reach the KERNEL (it is a class
+        # attribute because TCPServer.__init__ calls listen), and a dropped connection
+        # must not buy a merchant an amnesty on what the answered racers prove. Both
+        # were wrong on 2026-12-03/04, in opposite directions, with every gate green.
+        # Hermetic; carries its own five mutants.
+        ("idem-concurrency-guards", _py(SELF / "validate_idem_concurrency_guards.py"), None, ()),
         # D2-08: the role seed/heuristic (requirements/tools/assign_roles.py) reproduces its
         # 7-row fixture — lock/NAB/client-bound/subject/direction/queue — hermetically; the
         # roles themselves are gated by `register` (field, enum, lock consistency both

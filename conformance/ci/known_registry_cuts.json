@@ -1,0 +1,24 @@
+{
+ "_about": "Observed latest PUBLISHED cut per package registry, for every registry this repo makes a published-cut claim about. A pinned source is a git sha and a moved tag is caught by sources_age tag identity; a published package is neither, so a claim like `npm latest is 0.5.1` can go false without any pin changing. On 2026-12-04 PyPI, npm and crates.io all published new cuts and three known-issues rows stated the old ones for four days. sources_age.py --check compares every entry here against the live registry and FAILS when the registry is AHEAD of the record, which is the signal to re-read the rows named in `claims` and then refresh `observed`. A record that is AHEAD of the registry (a yank, a pre-release we noted) is not a finding: the rule is only that the record must not lag. `pypi:ucp-sdk` is deliberately NOT here — it lives in known_sdk_drops.json `sdk.pypi_latest_observed`, because there it also drives `expires_on.pypi_ucp_sdk_gt`, and one value with two homes is a value that disagrees with itself.",
+ "npm:@ucp-js/sdk": {
+  "observed": "20260825.0.0",
+  "observed_on": "2026-12-08",
+  "note": "Read from the npm registry on 2026-12-08: dist-tags.latest = 20260825.0.0, published 2026-12-04T09:53:49Z, superseding 0.5.1 of 2026-09-02. This cut is types-only (no runtime validators), which is what made KI-002 and KI-003 not-applicable at it.",
+  "claims": [
+   "KI-002",
+   "KI-003"
+  ],
+  "clock_tier": "moving",
+  "review_by": "2027-01-05"
+ },
+ "crates:ucp-schema": {
+  "observed": "2.2.0",
+  "observed_on": "2026-12-17",
+  "note": "Read from the crates.io API on 2026-12-17: newest_version = 2.2.0, published 2026-12-15, superseding 2.1.1 of 2026-12-04. This record was refreshed BECAUSE the drift check caught it: on its first live run after an eight day break sources_age --check reported REGISTRY AHEAD crates:ucp-schema, recorded 2.1.1 but the registry serves 2.2.0. That is the first real catch by that gate; every earlier red was a planted control. KI-004 was re-derived against 2.2.0 the same hour and still clears both recipes.",
+  "claims": [
+   "KI-004"
+  ],
+  "clock_tier": "moving",
+  "review_by": "2027-01-14"
+ }
+}
