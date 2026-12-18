@@ -292,7 +292,7 @@
    "n_kills_floor": 3
   },
   "area_discount:discount.accept_one_reject_one": {
-   "hash": "614421ad4c7bd28d2e9f2f346f249242422fa422b622edcb7003e2236e308412",
+   "hash": "d5ce3203e58bf0357de170a0153fbf25b16995ef8329d1f80b625fe05caa4d6a",
    "kind": "engine",
    "n_kills": 8,
    "n_kills_floor": 8
@@ -316,10 +316,10 @@
    "n_kills_floor": 8
   },
   "area_discount:discount.unknown_code_rejected": {
-   "hash": "373307993e56b5bc3c36024af73fa86c69f82280ac05ad4754e36a3aa6d9f573",
+   "hash": "511acf0e172e2d52e6dbe592e6d10a22103dbfefbb283ec6951026972803d2b9",
    "kind": "engine",
-   "n_kills": 6,
-   "n_kills_floor": 6
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "area_lifecycle2:checkout.canceled_not_cancelable": {
    "hash": "6259c6c4981f1c4ab5bfa25968eb9a8785d65db8200ce9c7f8e488a909ba369f",
@@ -886,7 +886,7 @@
    "n_kills_floor": 3
   },
   "merchant_checks:discount.accept_one_reject_one": {
-   "hash": "5b6fe78e0befdb8878c722ea7966cbfaa85d9f75fe75a7c64a93ae798f74319d",
+   "hash": "185d5c26412a9f4743e9f0d6f41a1db0c740161a2f0d90ee466d29f56d3bed74",
    "kind": "MCheck",
    "n_kills": 7,
    "n_kills_floor": 7
@@ -904,16 +904,16 @@
    "n_kills_floor": 3
   },
   "merchant_checks:discount.multiple_accept_both": {
-   "hash": "652d82751fff86e3f0326a54237da10ca8482169105e70f6511fe054f6450f65",
+   "hash": "31788e6c1266d5b3a21b538a704321504329a5975397f9b3919562c5bf862583",
    "kind": "MCheck",
-   "n_kills": 5,
-   "n_kills_floor": 5
+   "n_kills": 6,
+   "n_kills_floor": 6
   },
   "merchant_checks:discount.rejected_via_messages": {
-   "hash": "f0901689ae8065160248cf7763ff4da975895a48def91d1fdabba4c6b7f55058",
+   "hash": "77a80a03d7fadc28110a6aff9a1a7f4586df44803f226e8d3c01da4aa1c02b3e",
    "kind": "MCheck",
-   "n_kills": 7,
-   "n_kills_floor": 7
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "merchant_checks:discount.single_applied": {
    "hash": "73419218cea2646fe27b0c948d9c9cc8f7e5e0dd6dacba95f97ef506a7edff63",
@@ -922,10 +922,10 @@
    "n_kills_floor": 8
   },
   "merchant_checks:discount.unknown_code_rejected": {
-   "hash": "fbd29b715341535b0e2f5e1ccc2c4caadfd9cdd81e6bf04621eb133cbcd6deaf",
+   "hash": "25b5ded0571ab46cc5d7f520edbad7dc545a8ccd409a53bba2b3ad89ac7887b6",
    "kind": "MCheck",
-   "n_kills": 6,
-   "n_kills_floor": 6
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "merchant_checks:discovery.profile_schema": {
    "hash": "f0de5a27b3c98445dde1b2bd88de099d36c09ba873b932538346013bbdf39759",
@@ -1114,10 +1114,10 @@
    "n_kills_floor": 6
   },
   "merchant_checks_01_11_01_23:discount.codes_replacement": {
-   "hash": "e967aedeb774c931ee3339d86524ecdd5a3d043ab1ce4e85c0a4ab1de620d5c5",
+   "hash": "afa10fecafd9d0f8088dddd631d060d85b4c28a5461a557b4b70d7c94435c982",
    "kind": "MCheck",
-   "n_kills": 5,
-   "n_kills_floor": 5
+   "n_kills": 7,
+   "n_kills_floor": 7
   },
   "merchant_checks_01_11_01_23:discovery.capability_origin_binding_01_11": {
    "hash": "aea61d3bb47c577fecd6394c3a25a674888191e14b4a2c9847a48bca1b241a67",
@@ -1348,10 +1348,10 @@
    "n_kills_floor": 5
   },
   "merchant_checks_04_08:discount.codes_replacement_0408": {
-   "hash": "5a5bff9a228bb7cb0d90b674d63287c2edbd8398ee716d9d5349aeff0fdc550e",
+   "hash": "606e782e0b1e3af12e53dea6b675e64e332e82408b40a52e986965c9fe7ddd50",
    "kind": "MCheck",
-   "n_kills": 5,
-   "n_kills_floor": 5
+   "n_kills": 8,
+   "n_kills_floor": 8
   },
   "merchant_checks_04_08:discount.items_discount_invariant_0408": {
    "hash": "8df2f80221a8ffc71c61e01a15198c9c10903f6fe98eba9b857933509b076397",
@@ -2944,7 +2944,7 @@
    "n_kills_floor": 1
   },
   "struct_check_08_25:capability.authority_prefix_derivation": {
-   "hash": "16cb3e00657d0c41c77d99f7e6aa544d55b2c6105afd5f753e070c9a3fcf05e7",
+   "hash": "788d344e32a2d31dee7008fbf215443c8e0b4b48359231a403cf069916d466b2",
    "kind": "struct",
    "n_kills": 1,
    "n_kills_floor": 1
@@ -3304,7 +3304,7 @@
    "n_kills_floor": 2
   }
  },
- "generated": "2026-11-11",
+ "generated": "2026-12-07",
  "pins": {
   "ap2_reference": "e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
   "reference_sample_server": "52319dffc1e4c521debc68fcc841e48c7a8bf80d",

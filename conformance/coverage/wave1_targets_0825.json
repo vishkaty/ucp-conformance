@@ -1,9 +1,9 @@
 {
- "_about": "Wave 1 target list (D1-14, PLAN-v3 §2.3): the register ids the wave COMMITS to convert to CHECK at 2026-08-25 — the 47 core MChecks' 08-25 ids (D1-10 spec anchors; DSC-029 dropped: merged away by D2-02; CHK-034 added: mapped by checkout.response_fields). check_targets.py reds any listed id that is not CHECK unless `blocked` names it with a task id AND --allow-blocked is given (mid-wave); at wave close `blocked` must be empty. Clocked + pinned (expiry_registers.json, pin-only tier).",
+ "_about": "Wave 1 target list (D1-14, PLAN-v3 §2.3): the register ids the wave COMMITS to convert to CHECK at 2026-08-25 — the 47 core MChecks' 08-25 ids (D1-10 spec anchors; DSC-029 dropped: merged away by D2-02; CHK-034 added: mapped by checkout.response_fields). check_targets.py reds any listed id that is not CHECK unless `blocked` names it with a task id AND --allow-blocked is given (mid-wave); at wave close `blocked` must be empty. Clocked + pinned (expiry_registers.json, pin-only tier). RE-REVIEWED 2026-12-06: the list is fully delivered. check_targets.py measures 27 of 27 ids CHECK at 2026-08-25 with `blocked` empty and the spec_pin unmoved at cd78fb38, so the wave close condition this file states (blocked must be empty at close) is met. The clock is re-set from 2026-12-05 to 2027-03-06, the full pin-only horizon, and from here it guards against a delivered target being de-converted rather than tracking open work; the file is kept rather than retired for that reason.",
  "wave": 1,
  "version": "2026-08-25",
  "spec_pin": "cd78fb38",
- "review_by": "2026-12-05",
+ "review_by": "2027-03-06",
  "clock_tier": "pin-only",
  "ids": [
   "CART-029",

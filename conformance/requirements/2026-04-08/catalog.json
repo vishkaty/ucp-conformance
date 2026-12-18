@@ -240,7 +240,9 @@
       "schema_enforced": false,
       "notes": "L200: \"This is not an error - the query was valid but returned no results.\" Phrased as instruction, not RFC keyword",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The sentence is a one line paragraph directly under the heading `#### Empty Search` (L189), inside `### Common Scenarios` (L187) and `## Messages and Error Handling` (L153). None of those headings carries a keyword and there is no lead in sentence. Table is ruled out: the quote is not a table cell. Bullet is ruled out: it is not a list item. Definition is ruled out: the sentence is an imperative instruction, not the definition of a shape or a term, and the shape of a search response is stated in the schema, so this is not the only place. Inferred holds in part, from a schema constraint: `source/schemas/shopping/catalog_search.json` L35 to L38 make `\"products\"` a required member of `search_response` beside `ucp`, and L43 to L44 type it as an array, so a search with no matches still has to return `products`, and the only array that holds no matches is the empty one. The `messages` member (L53 to L59) is absent from that required list, so leaving it out is permitted by the schema but not compelled by it. For the second half of the requirement (no messages, not an error) I found no keyword bearing rule and no schema constraint at this pin: the mandatory keywords in `catalog/search.md` are at L40, L47 and L75 and none concerns an empty result, and the only supporting text is the fenced example at L193 to L198 and the indicative line at L200, `This is not an error - the query was valid but returned no results.` So the empty array half is inferred from the schema and the no messages half rests on the imperative sentence alone. The same sentence at 2026-08-25 (CAT-012 there) was ruled inferred, so the class agrees; that ruling leaned on CAT-020, which carries no keyword itself, where this one names a schema clause. FLAG for the owner: the row is a candidate for narrowing to the half the schema backs."
     },
     {
       "id": "CAT-013",
@@ -372,7 +374,7 @@
       "id": "CAT-019",
       "requirement": "For get_product / catalog/product, an unknown identifier (NOT_FOUND) returns HTTP 200 with ucp.status:\"error\" and a descriptive message",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/catalog/rest.md#L464",
+      "source": "ucp:docs/specification/catalog/rest.md#L464-L467",
       "quote": "When the identifier does not resolve to a product, the server returns HTTP 200\nwith `ucp.status: \"error\"` and a descriptive message. This is an application\noutcome, not a transport error \u2014 the handler executed and reports its result\nvia the UCP envelope.",
       "versions": [
         "2026-04-08"
@@ -386,13 +388,15 @@
       "schema_enforced": false,
       "notes": "Stated descriptively; MUST keyword inferred from \"returns HTTP 200\". Conformance L575 reinforces HTTP 200 for lookup",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The queue cuts the requirement at 120 characters; the register row ends with the words `and a descriptive message`. The quote is a paragraph directly under the heading `#### Product Not Found` (L462), inside `` ### `POST /catalog/product` `` (L338) under `## Endpoints` (L60). No heading in that chain carries a keyword and there is no lead in sentence; the verbs are descriptive present tense. Table is ruled out: not a table cell. Bullet is ruled out: not a list item. Definition is ruled out on the only place test: the same behaviour is stated in `catalog/lookup.md` L141 to L143 (`` When the identifier is not found, the server returns `ucp.status: \"error\"` with a `messages` array containing the error detail. ``), also without a keyword, and the error shape is stated in the schema. Inferred holds, from schema constraints plus this indicative text. First, `source/services/shopping/rest.openapi.json` L685 to L687 declare `/catalog/product` as a POST with the operationId `get_product`, its responses object (L712 to L713) declares the single status `\"200\"`, and the response schema `catalog_get_product_response` (L1014 to L1018) is a oneOf of the product response and `types/error_response.json`; so a request that resolves no product can only be answered on 200 with the error shape. Second, `source/schemas/shopping/types/error_response.json` L7 requires `ucp` and `messages`, L11 to L12 bind `ucp` to the error branch with the description `UCP protocol metadata. Status MUST be 'error' for error response.`, and L19 sets `\"minItems\": 1` on `messages`, which is the descriptive message of the requirement. A keyword bearing rule also sits nearby: the Conformance list lead in at L570 (`A conforming REST transport implementation **MUST**:`) with item 1 at L572 requiring that `` both `/catalog/lookup` and `/catalog/product` MUST be available `` and item 4 at L575 (CAT-025) requiring HTTP 200 for lookup requests. The text does not say whether a get product call counts as a lookup request, so this ruling rests on the schema clauses and cites the list only as support. The same sentence at 2026-08-25 (CAT-019 there) was ruled inferred; this agrees. CHK-053 is the checkout row on the same error shape and is ruled the same class."
     },
     {
       "id": "CAT-020",
       "requirement": "All application-level outcomes (incl. not-found) return HTTP 200 with the UCP envelope and optional messages array",
       "keyword": "MUST",
-      "source": "ucp:docs/specification/catalog/rest.md#L513",
+      "source": "ucp:docs/specification/catalog/rest.md#L513-L514",
       "quote": "All application-level outcomes return HTTP 200 with the UCP envelope and optional\n`messages` array.",
       "versions": [
         "2026-04-08"
@@ -406,7 +410,9 @@
       "schema_enforced": false,
       "notes": "",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is the first sentence of the paragraph directly under `### Business Outcomes` (L511), inside `## Error Handling` (L496), whose opening line at L498 is `UCP uses a two-layer error model separating transport errors from business outcomes.` No heading or lead in carries a keyword. Table is ruled out: the nearby table at L504 to L509 belongs to the sibling section Transport Errors, has the columns Status and Meaning, and the quote is not in it. Bullet is ruled out: not a list item. Definition is ruled out on the only place test: the same statement is repeated at L548 (`Business outcomes use the standard HTTP 200 status with messages in the response body.`) and for checkout at `checkout-rest.md` L1275 (CHK-051 below), and the envelope is stated in the schemas. Inferred holds. The schema constraints: `source/services/shopping/rest.openapi.json` declares exactly one response status, 200, for each of the three catalog operations (`/catalog/search` at L564 with its responses at L591 to L592, `/catalog/lookup` at L608 with L635 to L636, `/catalog/product` at L685 with L712 to L713), so every outcome the handler reports is reported on 200; each response schema requires `ucp` (`catalog_search.json` L35 to L38, `catalog_lookup.json` L54 to L57 and L155 to L158) and leaves `messages` out of its required list, which is the optional messages array of the quote. The keyword bearing rules: `overview.md` L641 to L642, `` Businesses **MUST** include the `ucp` field in every response ``, and for lookup the Conformance item at L575 under the MUST lead in at L570 (CAT-025). The search operation has no keyword bearing rule for the 200 status, so for search the status rests on the OpenAPI clause alone. CHK-051 is the checkout twin of this sentence and is ruled the same class."
     },
     {
       "id": "CAT-021",
@@ -486,7 +492,9 @@
       "schema_enforced": false,
       "notes": "Conformance item; default 10 also in pagination.json#L19",
       "role": "business",
-      "role_provenance": "review:role-adjudication-2026-09-11"
+      "role_provenance": "review:role-adjudication-2026-09-11",
+      "normative_basis": "bullet",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 3 of the numbered list directly under the heading `## Conformance` (L568). The lead in is L570, `A conforming REST transport implementation **MUST**:`, and it carries the keyword MUST itself, ending in a colon that opens the list at L572 to L576. Bullet holds literally: a list item under a lead in that itself carries a mandatory keyword. Table is ruled out: no table is involved. Definition is ruled out: the item is an instruction of conduct, not the definition of a shape, a binding or a term. Inferred is not needed: the keyword in the lead in governs the item directly, with no inference step. Sibling check: item 1 at L572 carries an inline MUST of its own in addition to the lead in, items 2 to 5 carry none, and that makes no difference here because the keyword is in the lead in. CAT-024, CAT-025 and CAT-026 are items 3, 4 and 5 of this one list under this one lead in and are ruled identically. The house precedent for the class is the numbered list under `When provided, the server **MUST**:` in `checkout-rest.md` (IDM-002 to IDM-004 at the 2026-01-11 and 2026-01-23 pins, ruled bullet). Observation that does not change the basis: `catalog/search.md` L72 says `Implementations SHOULD accept a page size of at least 10.` and `types/pagination.json` L19 sets `\"default\": 10`, so the default limit in this item is also a schema fact, while the page size floor elsewhere is only a SHOULD."
     },
     {
       "id": "CAT-025",
@@ -506,7 +514,9 @@
       "schema_enforced": false,
       "notes": "",
       "role": "business",
-      "role_provenance": "direction"
+      "role_provenance": "direction",
+      "normative_basis": "bullet",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 4 of the numbered list directly under the heading `## Conformance` (L568). The lead in is L570, `A conforming REST transport implementation **MUST**:`, and it carries the keyword MUST itself, ending in a colon that opens the list at L572 to L576. Bullet holds literally: a list item under a lead in that itself carries a mandatory keyword. Table is ruled out: no table is involved. Definition is ruled out: the item is an instruction of conduct, not the definition of a shape, a binding or a term. Inferred is not needed: the keyword in the lead in governs the item directly, with no inference step. Sibling check: item 1 at L572 carries an inline MUST of its own in addition to the lead in, items 2 to 5 carry none, and that makes no difference here because the keyword is in the lead in. CAT-024, CAT-025 and CAT-026 are items 3, 4 and 5 of this one list under this one lead in and are ruled identically. The house precedent for the class is the numbered list under `When provided, the server **MUST**:` in `checkout-rest.md` (IDM-002 to IDM-004 at the 2026-01-11 and 2026-01-23 pins, ruled bullet). Note on the item text: it contains the word MAY in its closing parenthesis. MAY is outside the mandatory keyword class, which is why the mechanical classifier still found no mandatory keyword in the quote, and it governs only the optional informational messages, not the HTTP 200 obligation. Supporting text that does not change the basis: the example lead at L519, `` When all requested identifiers fail lookup, the `products` array is empty. ``"
     },
     {
       "id": "CAT-026",
@@ -526,7 +536,9 @@
       "schema_enforced": false,
       "notes": "Lookup.md#L77 restates MUST reject; HTTP 400 request_too_large for REST",
       "role": "business",
-      "role_provenance": "direction"
+      "role_provenance": "direction",
+      "normative_basis": "bullet",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] Item 5 of the numbered list directly under the heading `## Conformance` (L568). The lead in is L570, `A conforming REST transport implementation **MUST**:`, and it carries the keyword MUST itself, ending in a colon that opens the list at L572 to L576. Bullet holds literally: a list item under a lead in that itself carries a mandatory keyword. Table is ruled out: no table is involved. Definition is ruled out: the item is an instruction of conduct, not the definition of a shape, a binding or a term. Inferred is not needed: the keyword in the lead in governs the item directly, with no inference step. Sibling check: item 1 at L572 carries an inline MUST of its own in addition to the lead in, items 2 to 5 carry none, and that makes no difference here because the keyword is in the lead in. CAT-024, CAT-025 and CAT-026 are items 3, 4 and 5 of this one list under this one lead in and are ruled identically. The house precedent for the class is the numbered list under `When provided, the server **MUST**:` in `checkout-rest.md` (IDM-002 to IDM-004 at the 2026-01-11 and 2026-01-23 pins, ruled bullet). Observation that does not change the basis: the same obligation is stated with its own keyword in `catalog/lookup.md` L76 to L79 (`` MUST reject requests exceeding their limit with an appropriate error (HTTP 400 `request_too_large` for REST, JSON-RPC `-32602` for MCP). ``), where enforcing a maximum batch size is itself a MAY, so the obligation is conditional on the business enforcing a limit."
     },
     {
       "id": "CAT-027",
@@ -760,7 +772,7 @@
       "id": "CAT-038",
       "requirement": "Disclosure warnings (presentation:\"disclosure\") carry notices that platforms must not hide or dismiss",
       "keyword": "MUST NOT",
-      "source": "ucp:docs/specification/catalog/index.md#L168",
+      "source": "ucp:docs/specification/catalog/index.md#L168-L169",
       "quote": "Warnings with `presentation: \"disclosure\"` carry notices (e.g., allergen\ndeclarations, safety warnings) that platforms must not hide or dismiss.",
       "versions": [
         "2026-04-08"
@@ -774,7 +786,9 @@
       "schema_enforced": false,
       "notes": "Lowercase \"must not\"; rendering contract is in checkout.md (out of scope here)",
       "role": "platform",
-      "role_provenance": "agent-lock"
+      "role_provenance": "agent-lock",
+      "normative_basis": "inferred",
+      "normative_basis_justification": "[normative-basis-adjudication-2026-12-06] The quote is a paragraph that follows the Message Types table under `### Message Types` (L158); the lead in of that section at L160 is `Messages communicate business outcomes and provide context:`, with no keyword. The words must not in the quote are lower case, outside the all caps keyword class the suite accounts by, which is why the row was queued. Table is ruled out: the quote is not a cell of the table at L162 to L166, and that table has the columns Type, When to Use and Example Codes, with no Required or Cond. column. Bullet is ruled out: not a list item. Definition is ruled out on the only place test: the disclosure presentation and its contract are stated in `checkout.md` from L329, and the quoted paragraph itself defers there in its next sentence, `See [Warning Presentation](../checkout.md#warning-presentation) for the full rendering contract.` Inferred holds, from keyword bearing rules in the section it points to: `checkout.md` L363, `* **MUST NOT** hide, collapse, or auto-dismiss the warning.`, an item of the list under `**Platform requirements:**` (L356) in the section `` #### `disclosure` `` (L350); the contract table row at L339, `| Dismissible | **MAY** | **MUST NOT** |`; and L352 to L354, where disclosure notices `**MUST** follow the prescribed rendering contract below.` Two measurements for the reviewer. The catalog sentence says `hide or dismiss` while the keyword rule says `hide, collapse, or auto-dismiss`, so the keyword rule is the wider of the two. And the keyword at L363 sits inside the item, not in its lead in at L356, which is a question for the basis of the checkout row and not for this one."
     }
   ],
   "notes": [

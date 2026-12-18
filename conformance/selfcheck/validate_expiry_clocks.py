@@ -20,8 +20,8 @@ Usage:
   ... --lock PATH                                                   # alternate lock (drift proof)
   ... --selftest                                                    # hermetic kill-tests
 """
-import argparse, json, os, sys
-from datetime import date, timedelta
+import argparse, json, os, pathlib, sys
+from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -326,15 +326,26 @@ def count_entries(registers, load):
     return n
 
 
+def default_today(now=None):
+  """The gate's default clock, in UTC, because CI runs in UTC and this machine does not.
+
+  `date.today()` is LOCAL. From 19:00 EST the CI day is already tomorrow, so a clock
+  whose review_by is "today" here is EXPIRED there. That is how 7bfb904 passed a full
+  local preflight on 2026-12-06 and redded CI minutes later on two scope exclusions
+  dated that day. `now` is injectable so the selftest can pin a moment where the local
+  and UTC dates differ; without that the test could only pass by accident of the hour.
+  """
+  return (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="expiry-clock gate")
-    ap.add_argument("--today", help="ISO date override (default: today)")
+    ap.add_argument("--today", help="ISO date override (default: today in UTC, as CI sees it)")
     ap.add_argument("--lock", default=LOCK, help="alternate SOURCES.lock.json (re-pin proof)")
     ap.add_argument("--registers", default=REGISTERS)
     ap.add_argument("--histogram", action="store_true",
                     help="tier counts + the largest same-day expiry share; FAIL above 25%%")
     a = ap.parse_args(argv)
-    today = date.fromisoformat(a.today) if a.today else date.today()
+    today = date.fromisoformat(a.today) if a.today else default_today()
     regs = load_registers(a.registers)["registers"]
     load = _repo_loader()
     findings = evaluate(regs, load, lock_pins(a.lock), today)
@@ -417,6 +428,42 @@ def selftest():
     fk3 = evaluate(regs_k, {"x.json": {"golden": "x", "version": "2026-08-25", "spec_pin": "deadbeef",
                                        "review_by": "2026-10-01", "expected_skips": {}}}.get, pins, today)
     case("(k'') root-clocked register spec_pin drift -> pin-drift", [x["kind"] for x in fk3] == ["pin-drift"], fk3)
+    # (u) the default clock is UTC, not local. Pinned at a moment where the two differ:
+    # 2026-12-07 23:30 UTC is 18:30 EST on 2026-12-07, but 2026-12-08 00:30 CET. The
+    # gate must read the UTC date whatever the host zone, or a local green means nothing.
+    # (u0) THE CALL SITE, not just the helper. The three injected cases below pass with
+    # `today = ... else date.today()` restored at the call site, because none of them
+    # exercises `now=None` and none binds main() to default_today. So the control that
+    # actually matters is static: no local-date call may survive anywhere in this module
+    # outside this selftest. That kills both a call-site revert and a helper body that
+    # falls back to date.today() when `now` is None.
+    import ast as _ast
+    _tree = _ast.parse(pathlib.Path(__file__).read_text())
+    _local = []
+    for _node in _ast.walk(_tree):
+        if isinstance(_node, _ast.FunctionDef) and _node.name == "selftest":
+            continue
+        if isinstance(_node, _ast.Call) and isinstance(_node.func, _ast.Attribute) \
+           and _node.func.attr == "today" and isinstance(_node.func.value, _ast.Name) \
+           and _node.func.value.id == "date":
+            _local.append(_node.lineno)
+    _sel = next((n for n in _ast.walk(_tree)
+                 if isinstance(n, _ast.FunctionDef) and n.name == "selftest"), None)
+    _lo, _hi = ((_sel.lineno, max(getattr(x, 'lineno', 0) for x in _ast.walk(_sel)))
+                if _sel else (0, 0))
+    _local = [n for n in _local if not (_lo <= n <= _hi)]
+    case("(u0) no date.today() CALL survives outside the selftest", _local == [], _local)
+    _utc_eve = datetime(2026, 12, 7, 23, 30, tzinfo=timezone.utc)
+    case("(u) default_today() reads the UTC date at 23:30 UTC",
+         default_today(_utc_eve) == date(2026, 12, 7), default_today(_utc_eve))
+    _past_mid = datetime(2026, 12, 8, 0, 30, tzinfo=timezone.utc)
+    case("(u') and rolls at UTC midnight, not local midnight",
+         default_today(_past_mid) == date(2026, 12, 8), default_today(_past_mid))
+    from datetime import timezone as _tz
+    _est = datetime(2026, 12, 8, 0, 30, tzinfo=timezone.utc).astimezone(
+        _tz(timedelta(hours=-5)))
+    case("(u'') a UTC moment expressed in EST still gives the UTC date",
+         default_today(_est) == date(2026, 12, 8), (str(_est), default_today(_est)))
     f2 = evaluate(regs, docs.get, pins, date(2026, 1, 1))
     case("(e) --today override: 2026-01-01 sees no expiry",
          not any(x["kind"] == "expired" for x in f2), [x["kind"] for x in f2])

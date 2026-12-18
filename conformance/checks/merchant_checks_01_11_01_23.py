@@ -186,12 +186,19 @@ def p_codes_replaced(r, ctx):
     if r.status != 200 or not isinstance(r.json, dict):
         return DEVIATION
     d = r.json.get("discounts")
-    codes = d.get("codes") if isinstance(d, dict) else None
-    if not isinstance(codes, list):
+    ap = d.get("applied") if isinstance(d, dict) else None
+    if not isinstance(ap, list):
         return DEVIATION
-    up = [c.upper() for c in codes if isinstance(c, str)]
+    applied = {x["code"].upper() for x in ap if isinstance(x, dict) and isinstance(x.get("code"), str)}
     first, second = (_dvalid(ctx) or "").upper(), (_dsecond(ctx) or "").upper()
-    return CLEAN if second in up and first not in up else DEVIATION
+    if first in applied:
+        return DEVIATION                          # replaced code still applied
+    # discounts.codes is input; a business need not return it, so its absence is not
+    # graded. Where it IS returned, the replaced code must be gone from it too.
+    codes = d.get("codes")
+    if isinstance(codes, list) and first in [c.upper() for c in codes if isinstance(c, str)]:
+        return DEVIATION
+    return CLEAN if second in applied else DEVIATION
 
 # ---- DSC-016 / DSC-017: allocation-sum invariant + positive amounts --------------
 def _item_cart_resp(ctx, extra_codes=()):
@@ -483,8 +490,10 @@ CHECKS_01_11_01_23 = [
     # --- discounts ---
     MCheck("discount.codes_replacement", ["DSC-001"], "MUST",
            dsc001_resp, p_codes_replaced,
-           ["set:discounts.codes=[$DVALID,$DSECOND]",      # previous code kept -> not replaced
-            "set:discounts.codes=[$DVALID]",               # submitted set ignored
+           ["set:discounts.codes=[$DVALID,$DSECOND]",      # where echoed: previous code kept
+            "set:discounts.codes=[$DVALID]",               # where echoed: submitted set ignored
+            "set:discounts.applied=[{\"code\":$DVALID,\"title\":\"t\",\"amount\":100},{\"code\":$DSECOND,\"title\":\"t\",\"amount\":100}]",  # old code still applied
+            "set:discounts.applied=[]",                    # new code NOT applied
             "drop:discounts", "corrupt-json", "status:500"],
            capability="dev.ucp.shopping.discount", needs=("product",),
            cfg_needs=("discount.valid_code", "discount.second_valid_code"),

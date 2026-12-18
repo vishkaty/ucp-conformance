@@ -752,6 +752,27 @@ class _BarrierProfile(BaseHTTPRequestHandler):
 
 _IDEM_RACERS = 8
 
+class _BacklogServer(ThreadingHTTPServer):
+    """A barrier server whose listen backlog is above the racer count.
+
+    `request_queue_size` MUST be a class attribute: `TCPServer.__init__` calls
+    `server_activate()`, which calls `socket.listen(self.request_queue_size)`,
+    so an assignment made on the instance afterwards never reaches the kernel.
+    That exact mistake was shipped on 2026-12-03 and measured as a no-op on
+    2026-12-04, which is why this is a type and not two adjacent statements.
+    `_IDEM_RACERS` connections arrive at once while earlier handlers are still
+    parked at the barrier, so the stdlib default of 5 drops the surplus and the
+    client sees ECONNRESET / EINVAL.
+    """
+    request_queue_size = 128
+
+
+def _barrier_server():
+    """Build the barrier profile server. One factory, so the backlog is set in
+    exactly one place and `validate_idem_concurrency_guards.py` can measure the
+    value the kernel is actually given."""
+    return _BacklogServer(("127.0.0.1", 0), _BarrierProfile)
+
 def idem_concurrent_resp(ctx):
     """N identical creates (same body bytes, same Idempotency-Key) issued at once
     from N threads, each naming a barrier-served platform profile in UCP-Agent (the
@@ -760,7 +781,7 @@ def idem_concurrent_resp(ctx):
     stored result (samples#245 python, samples#265 nodejs: read, await the profile
     fetch, then INSERT OR REPLACE, so every racer stored its own checkout)."""
     n = _IDEM_RACERS
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), _BarrierProfile)
+    srv = _barrier_server()
     srv.cv, srv.arrived, srv.n, srv.hold = threading.Condition(), 0, n, 5.0
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/profiles/platform-profile.json"
@@ -786,9 +807,19 @@ def idem_concurrent_resp(ctx):
 def p_idem_concurrent_single_result(r):
     """SIG-025 ("On duplicate: return cached response, do not re-execute"), with
     the duplicates arriving TOGETHER: every racer is answered 2xx with the SAME
-    checkout id (the one stored result). Deviation: more than one id (each racer
-    executed and stored its own), a 409 on an identical payload (a duplicate is a
-    cached-response case, never a conflict), a 5xx, or a transport failure."""
+    checkout id (the one stored result).
+
+    DEVIATION, judged over the racers that were ANSWERED: more than one id (each
+    racer executed and stored its own), a 409 on an identical payload (a
+    duplicate is a cached-response case, never a conflict), a 5xx, or a
+    malformed id.
+
+    A transport failure (status 0) is NOT a deviation. The connection was
+    refused or reset, which says nothing about this merchant, and grading it is
+    what made this check intermittent. It is not an amnesty either: it only
+    withholds that racer from the judgement. INCONCLUSIVE is reserved for the
+    cases where nothing about duplicates was observed at all, meaning fewer than
+    two racers answered, or the barrier recorded no arrival."""
     j = r.json if isinstance(r.json, dict) else None
     if j is None:
         return DEVIATION
@@ -797,11 +828,32 @@ def p_idem_concurrent_single_result(r):
         return DEVIATION
     if len(sts) != n or len(ids) != n or n < 2:
         return DEVIATION
-    if any(s not in (200, 201) for s in sts):
-        return DEVIATION                    # 409 on identical bodies, 5xx, status 0
-    if any(not isinstance(i, str) or not i for i in ids):
+    # A status of 0 is a transport failure, not an answer: the connection was
+    # refused or reset, which says nothing about this merchant. It is NOT an
+    # amnesty either. Everything provable from the racers that WERE answered is
+    # judged first, and INCONCLUSIVE is kept for the case where nothing about
+    # duplicates was observed at all. Grading a dropped racer as a deviation is
+    # what made this check intermittent until 2026-12-03; returning
+    # INCONCLUSIVE on sight of a drop is what hid seven distinct ids behind one
+    # dropped connection until 2026-12-04. Both are wrong, in opposite
+    # directions. Pinned case by case in
+    # selfcheck/validate_idem_concurrency_guards.py.
+    answered = [(s, i) for s, i in zip(sts, ids) if s != 0]
+    if any(s not in (200, 201) for s, _ in answered):
+        return DEVIATION                    # 409 on identical bodies, 5xx
+    if any(not isinstance(i, str) or not i for _, i in answered):
         return DEVIATION
-    return CLEAN if len(set(ids)) == 1 else DEVIATION
+    if len({i for _, i in answered}) > 1:
+        return DEVIATION                    # each racer stored its own checkout
+    if len(answered) < 2:
+        # One answer, or none, so no duplicate pair reached this merchant and
+        # the requirement was neither demonstrated nor broken.
+        return INCONCLUSIVE
+    if j.get("fetches_arrived") in (None, 0):
+        # The barrier recorded no arrival at all, so no create was parked in its
+        # window and the concurrency this check exists to force never happened.
+        return INCONCLUSIVE
+    return CLEAN
 
 _WH_GATES = ("webhooks.simulate", "complete_payment")
 # The SIGNING cluster (ORD-026/027/028, SIG-014/015/017/027 — order.md "Webhook

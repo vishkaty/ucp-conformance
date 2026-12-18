@@ -20,15 +20,15 @@
   "2026-01-11": {
    "state": "converting",
    "no_further_work": true,
-   "musts": 178,
+   "musts": 179,
    "check": 121,
-   "exempt": 38,
+   "exempt": 39,
    "gap": 19,
    "accounted_pct": 89,
    "roles": {
     "summary": {
      "merchant": 148,
-     "agent": 49,
+     "agent": 50,
      "both": 28,
      "other": 9
     },
@@ -43,10 +43,10 @@
      }
     },
     "agent": {
-     "musts": 49,
+     "musts": 50,
      "check": 0,
      "exempt": 0,
-     "gap": 49
+     "gap": 50
     },
     "other": {
      "musts": 9,
@@ -67,9 +67,9 @@
      "gap": 17
     },
     "mcp": {
-     "musts": 2,
+     "musts": 3,
      "check": 0,
-     "exempt": 1,
+     "exempt": 2,
      "gap": 1
     },
     "a2a": {
@@ -95,12 +95,12 @@
     "prose": {
      "pin": "806a5b74",
      "mandatory_hits": 201,
-     "covered_by_rows": 96,
+     "covered_by_rows": 97,
      "scope_excluded": 90,
      "waived": {
       "duplicate": 7,
-      "non-normative": 6,
-      "spec-authoring": 2
+      "non-normative": 3,
+      "spec-authoring": 4
      },
      "missed": 0,
      "census_mode": "gate"
@@ -173,10 +173,10 @@
     {
      "area": "discovery-negotiation",
      "check": 18,
-     "exempt": 11,
+     "exempt": 12,
      "gap": 1,
      "gap_needs-receiver": 1,
-     "musts": 30
+     "musts": 31
     },
     {
      "area": "errors-validation-security",
@@ -602,7 +602,7 @@
      "requirement": "All requests MUST include the UCP-Agent header containing the platform profile URI (RFC 8941 dictionary syntax)",
      "source": "ucp:docs/specification/checkout-rest.md#L1211",
      "covered_by": [],
-     "exempt_reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1211-1213) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.]"
+     "exempt_reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1287-1289 @01-11 / L1211-1213 @01-23) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.] [2026-12-08 clock re-read] CORRECTED: this row carried ONE citation for both pins and it held only at 2026-01-23. Measured at each pin: the UCP-Agent rule is at L1287-1289 in the 1348 line 2026-01-11 file and at L1211-1213 in the 1273 line 2026-01-23 file, both reading the quoted sentence verbatim; L1211 at 2026-01-11 is a JSON example of a shipping option. Same defect class as IDL-006 and IDL-056, found by re-reading every citation at its own pin rather than trusting the single line number. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-001",
@@ -677,7 +677,7 @@
      "requirement": "Vendors MUST use their own reverse-domain namespace for custom capabilities",
      "source": "ucp:docs/specification/overview.md#L94",
      "covered_by": [],
-     "exempt_reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.]"
+     "exempt_reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-006",
@@ -719,7 +719,7 @@
      "requirement": "Transport definitions MUST NOT enumerate fields or define payload shapes inline",
      "source": "ucp:docs/specification/overview.md#L191",
      "covered_by": [],
-     "exempt_reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored."
+     "exempt_reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-010",
@@ -886,7 +886,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "A rejected discount code still appears in discounts.codes (echoed back) but not in discounts.applied.",
+     "requirement": "A rejected discount code does not appear in discounts.applied",
      "source": "ucp:docs/specification/discount.md#L313-L314",
      "covered_by": [
       "area_discount.py",
@@ -1287,7 +1287,7 @@
      "requirement": "options[].title MUST distinguish this option from its siblings",
      "source": "ucp:docs/specification/fulfillment.md#L179",
      "covered_by": [],
-     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it."
+     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-012",
@@ -1338,7 +1338,7 @@
      "requirement": "available_methods[].description MUST be a standalone sentence explaining what, when, and where",
      "source": "ucp:docs/specification/fulfillment.md#L192",
      "covered_by": [],
-     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate."
+     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-026",
@@ -1396,7 +1396,7 @@
      "requirement": "Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens.",
      "source": "ucp:docs/specification/identity-linking.md#L42",
      "covered_by": [],
-     "exempt_reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
+     "exempt_reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-002",
@@ -1409,7 +1409,7 @@
      "requirement": "Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism.",
      "source": "ucp:docs/specification/identity-linking.md#L52",
      "covered_by": [],
-     "exempt_reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-005",
@@ -1627,7 +1627,7 @@
      "requirement": "MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` parameter",
      "source": "ucp:docs/specification/checkout-mcp.md#L95",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "MCP-002",
@@ -1668,6 +1668,19 @@
      "exempt_reason": "'For HTTP transport, platforms MUST use Dictionary Structured Field syntax (RFC 8941) in the UCP-Agent header' (overview.md L441@01-23 / L411@01-11) binds the PLATFORM: RFC 8941 header syntax is authored by the platform and is not observable as a business obligation. Requester-bound per policy F2; precedent CHK-046@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
     },
     {
+     "id": "NEG-003",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Over MCP transport, Platforms MUST use the native dictionary structure in `_meta.ucp` to carry the profile.",
+     "source": "ucp:docs/specification/overview.md#L424-L425",
+     "covered_by": [],
+     "exempt_reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction."
+    },
+    {
      "id": "NEG-004",
      "area": "discovery-negotiation",
      "keyword": "MUST",
@@ -1678,7 +1691,7 @@
      "requirement": "Platforms MUST include their profile URI in every request using the transport-appropriate mechanism",
      "source": "ucp:docs/specification/overview.md#L446",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
+     "exempt_reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "NEG-007",
@@ -1704,7 +1717,7 @@
      "requirement": "Platforms MUST fetch and compose schemas for negotiated capabilities before making requests",
      "source": "ucp:docs/specification/overview.md#L453",
      "covered_by": [],
-     "exempt_reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change)."
+     "exempt_reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change). [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "NEG-009",
@@ -2253,7 +2266,7 @@
      "requirement": "A payment handler specification must define which credential types are accepted by the handler.",
      "source": "ucp:docs/specification/payment-handler-guide.md#L265",
      "covered_by": [],
-     "exempt_reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.]"
+     "exempt_reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-006",
@@ -2357,7 +2370,7 @@
      "requirement": "The card credential type must not be used for checkout, only with payment handlers that tokenize or encrypt credentials.",
      "source": "ucp:source/schemas/shopping/types/card_credential.json#L5",
      "covered_by": [],
-     "exempt_reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.]"
+     "exempt_reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-014",
@@ -2459,7 +2472,7 @@
      "requirement": "Platforms must provide cryptographically signed proofs (Mandates) for autonomous/non-repudiable authorization.",
      "source": "ucp:docs/specification/ap2-mandates.md#L33",
      "covered_by": [],
-     "exempt_reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035."
+     "exempt_reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-021",
@@ -2686,7 +2699,7 @@
      "requirement": "The trusted platform provider must ensure that mandates are not created without explicit user consent from trusted, deterministic channels.",
      "source": "ucp:docs/specification/ap2-mandates.md#L300",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "SEC-001",
@@ -2907,56 +2920,57 @@
   "2026-01-23": {
    "state": "converting",
    "no_further_work": true,
-   "musts": 188,
+   "musts": 190,
    "check": 129,
-   "exempt": 39,
-   "gap": 20,
+   "exempt": 40,
+   "gap": 21,
    "accounted_pct": 89,
    "roles": {
     "summary": {
      "merchant": 159,
-     "agent": 55,
+     "agent": 56,
      "both": 35,
-     "other": 9
+     "other": 10
     },
     "merchant": {
      "musts": 159,
      "check": 129,
-     "exempt": 16,
-     "gap": 14,
+     "exempt": 15,
+     "gap": 15,
      "gap_by_testability": {
       "manual": 2,
-      "needs-receiver": 12
+      "needs-receiver": 12,
+      "testable": 1
      }
     },
     "agent": {
-     "musts": 55,
+     "musts": 56,
      "check": 0,
      "exempt": 0,
-     "gap": 55
+     "gap": 56
     },
     "other": {
-     "musts": 9,
+     "musts": 10,
      "check": 0,
-     "exempt": 9,
+     "exempt": 10,
      "gap": 0,
      "gap_by_testability": {},
      "by_role": {
-      "spec-author": 9
+      "spec-author": 10
      }
     }
    },
    "by_transport": {
     "rest": {
-     "musts": 184,
+     "musts": 185,
      "check": 129,
      "exempt": 38,
-     "gap": 17
+     "gap": 18
     },
     "mcp": {
-     "musts": 3,
+     "musts": 4,
      "check": 0,
-     "exempt": 1,
+     "exempt": 2,
      "gap": 2
     },
     "a2a": {
@@ -2982,11 +2996,12 @@
     "prose": {
      "pin": "dcf7eac7",
      "mandatory_hits": 204,
-     "covered_by_rows": 97,
+     "covered_by_rows": 99,
      "scope_excluded": 92,
      "waived": {
       "duplicate": 8,
-      "non-normative": 7
+      "non-normative": 3,
+      "spec-authoring": 2
      },
      "missed": 0,
      "census_mode": "gate"
@@ -3039,7 +3054,8 @@
    },
    "gap_by_testability": {
     "manual": 2,
-    "needs-receiver": 18
+    "needs-receiver": 18,
+    "testable": 1
    },
    "areas": [
     {
@@ -3059,10 +3075,11 @@
     {
      "area": "discovery-negotiation",
      "check": 18,
-     "exempt": 12,
-     "gap": 1,
+     "exempt": 13,
+     "gap": 2,
      "gap_needs-receiver": 1,
-     "musts": 31
+     "gap_testable": 1,
+     "musts": 33
     },
     {
      "area": "errors-validation-security",
@@ -3558,7 +3575,7 @@
      "requirement": "All requests MUST include the UCP-Agent header containing the platform profile URI (RFC 8941 dictionary syntax)",
      "source": "ucp:docs/specification/checkout-rest.md#L1211",
      "covered_by": [],
-     "exempt_reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1211-1213) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.]"
+     "exempt_reason": "'All requests MUST include the UCP-Agent header containing the platform profile URI' (checkout-rest.md L1287-1289 @01-11 / L1211-1213 @01-23) binds the REQUEST AUTHOR \u2014 the platform \u2014 per the suite-wide F2 policy (adversarial review 2026-07-03, register note applied): the spec mandates no business-side rejection of header-less requests, so no merchant response can prove or refute the platform's compliance; the tester, being the platform, simply sends the header. [Scoped: at 2026-04-08 this id is an unrelated SHOULD (severity unrecoverable when no resource exists); the 04-08 twin of this header rule is CHK-046.] [2026-12-08 clock re-read] CORRECTED: this row carried ONE citation for both pins and it held only at 2026-01-23. Measured at each pin: the UCP-Agent rule is at L1287-1289 in the 1348 line 2026-01-11 file and at L1211-1213 in the 1273 line 2026-01-23 file, both reading the quoted sentence verbatim; L1211 at 2026-01-11 is a JSON example of a shipping option. Same defect class as IDL-006 and IDL-056, found by re-reading every citation at its own pin rather than trusting the single line number. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-001",
@@ -3633,7 +3650,7 @@
      "requirement": "Vendors MUST use their own reverse-domain namespace for custom capabilities",
      "source": "ucp:docs/specification/overview.md#L94",
      "covered_by": [],
-     "exempt_reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.]"
+     "exempt_reason": "'Vendors MUST use their own reverse-domain namespace for custom capabilities' (overview.md Governance Model, L94-95) turns on OWNERSHIP: whether com.example.* is really 'their own' is a domain-registration/governance fact established by registrars and the UCP governing body's reservation of dev.ucp.*, not by any protocol message \u2014 a payload shows the namespace string but never who owns it. [Scoped: at 2026-04-08 this id is 'service endpoint MUST be a valid HTTPS URL', testable and covered by merchant_checks_04_08_discovery.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-006",
@@ -3676,7 +3693,7 @@
      "requirement": "Transport definitions MUST NOT enumerate fields or define payload shapes inline",
      "source": "ucp:docs/specification/overview.md#L198",
      "covered_by": [],
-     "exempt_reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored."
+     "exempt_reason": "Binds authors of capability transport-definition documents (OpenAPI/OpenRPC, overview.md Requirements L191-192) \u2014 the namespace authority publishing the capability, a party distinct from the business or platform under test; no runtime message reflects how those documents were authored. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DISC-010",
@@ -3736,6 +3753,19 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "DISC-015",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "spec-author",
+     "normative_basis": "sentence",
+     "requirement": "Composed type names in an extension schema MUST use the pattern {capability-name}.{TypeName}.",
+     "source": "ucp:docs/specification/overview.md#L230",
+     "covered_by": [],
+     "exempt_reason": "Binds extension-schema AUTHORS: a composed type name is a property of the schema document a capability authority publishes, not of any implementation behaviour the suite can elicit, exactly as its sibling author rules DISC-009 and DISC-010 at this pin. Added 2026-12-07 with the row (DECISIONS row 57)."
     },
     {
      "id": "DSC-001",
@@ -3844,7 +3874,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "A rejected discount code still appears in discounts.codes (echoed back) but not in discounts.applied.",
+     "requirement": "A rejected discount code does not appear in discounts.applied",
      "source": "ucp:docs/specification/discount.md#L314-L315",
      "covered_by": [
       "area_discount.py",
@@ -4278,7 +4308,7 @@
      "requirement": "options[].title MUST distinguish this option from its siblings",
      "source": "ucp:docs/specification/fulfillment.md#L179",
      "covered_by": [],
-     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it."
+     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-012",
@@ -4329,7 +4359,7 @@
      "requirement": "available_methods[].description MUST be a standalone sentence explaining what, when, and where",
      "source": "ucp:docs/specification/fulfillment.md#L192",
      "covered_by": [],
-     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate."
+     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-026",
@@ -4387,7 +4417,7 @@
      "requirement": "Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens.",
      "source": "ucp:docs/specification/identity-linking.md#L42",
      "covered_by": [],
-     "exempt_reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
+     "exempt_reason": "'Platforms must authenticate using their client_id and client_secret through HTTP Basic Authentication when exchanging codes for tokens' (identity-linking.md L42, RFC 6749 2.3.1 / RFC 7617) binds the PLATFORM as the token-request author, not the business under test; HTTP Basic client authentication is the platform's request authoring and no merchant response can prove or refute it. The business-side enforcement duty is IDL-007 (checked). Requester-bound per suite policy F2; precedent CAT-034. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-002",
@@ -4400,7 +4430,7 @@
      "requirement": "Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism.",
      "source": "ucp:docs/specification/identity-linking.md#L52",
      "covered_by": [],
-     "exempt_reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms must implement the OAuth 2.0 Authorization Code flow (RFC 6749 4.1) as the primary linking mechanism' (identity-linking.md L52) binds the PLATFORM's client implementation \u2014 a flow choice authored by the platform, not the business; no merchant response can prove or refute it. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-005",
@@ -4619,7 +4649,7 @@
      "requirement": "MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` parameter",
      "source": "ucp:docs/specification/checkout-mcp.md#L117",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: MCP request payloads MUST NOT carry an `id` inside the `checkout` object; the target resource is identified by a top-level `id` pa \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "MCP-002",
@@ -4677,12 +4707,12 @@
      "keyword": "MUST",
      "testability": "manual",
      "status": "exempt",
-     "role": "business",
+     "role": "platform",
      "normative_basis": "sentence",
      "requirement": "For MCP transport, platforms MUST include a meta object containing request metadata",
      "source": "ucp:docs/specification/overview.md#L453",
      "covered_by": [],
-     "exempt_reason": "'MCP Transport: Platforms MUST include a meta object containing request metadata' (overview.md L453-454) binds the REQUEST AUTHOR on the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; not a row at 2026-01-11.]"
+     "exempt_reason": "The MCP binding duty binds the REQUEST AUTHOR, and it is worded DIFFERENTLY at the two pins this entry covers, so both are cited rather than one standing in for both. At 2026-01-23, overview.md L453 to L454: 'MCP Transport: Platforms MUST include a `meta` object containing request metadata'. At 2026-01-11, overview.md L424 to L425: 'MCP Transport: Platforms MUST use native dictionary structure in `_meta.ucp`'. Corrected 2026-12-07: an earlier version of this reason quoted the 2026-01-23 sentence and its line numbers for both pins, and that sentence has 0 hits in the 2026-01-11 tree. On the MCP binding: the business only receives whatever the platform sent, the spec mandates no business-side rejection of meta-less calls, and the tester \u2014 being the platform \u2014 simply includes meta. No merchant response can prove or refute a third-party platform's compliance. [Scoped: at 2026-04-08 this id is the profile_unreachable/HTTP 424 mapping, testable and covered by merchant_checks_04_08_discovery; and at 2026-01-11 it became a row on 2026-12-07 (DECISIONS row 57), carrying the same client-bound character as here, which is why this entry is widened rather than duplicated; the earlier note saying it is not a row at 2026-01-11 was true when written and is corrected here.] One further fact, recorded because it bears on the class rather than against it: no check under conformance/checks sends `_meta.ucp`, the 2026-01-11 form, and the probes send `meta.ucp-agent`, so the 2026-01-11 wording is unexercised by the suite in either direction."
     },
     {
      "id": "NEG-004",
@@ -4695,7 +4725,7 @@
      "requirement": "Platforms MUST include their profile URI in every request using the transport-appropriate mechanism",
      "source": "ucp:docs/specification/overview.md#L479",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.]"
+     "exempt_reason": "'Platforms MUST include their profile URI in every request using the transport-appropriate mechanism' (overview.md L479@01-23 / L446@01-11) binds the PLATFORM's request authoring; profile-URI advertisement is the platform's duty and the tester satisfies it on every request. Requester-bound per policy F2; precedent DISC-006@04-08. [Scoped: at 2026-04-08 this id is a different, already-covered requirement.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "NEG-007",
@@ -4721,7 +4751,7 @@
      "requirement": "Platforms MUST fetch and compose schemas for negotiated capabilities before making requests",
      "source": "ucp:docs/specification/overview.md#L486",
      "covered_by": [],
-     "exempt_reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change)."
+     "exempt_reason": "Binds the platform: fetching and composing schemas happens BEFORE requests are made (overview.md Platform Requirements); the business only sees the resulting traffic, which is identical whether or not the platform resolved schemas. [2026-09-10 D2-04] scoped explicitly to ['2026-01-11', '2026-01-23'] (the versions it applied at unscoped; no numeric change). [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "NEG-009",
@@ -4926,6 +4956,18 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "NEG-022",
+     "area": "discovery-negotiation",
+     "keyword": "MUST",
+     "testability": "testable",
+     "status": "gap",
+     "role": "business",
+     "normative_basis": "sentence",
+     "requirement": "Businesses MUST validate capability version compatibility using the protocol version-negotiation logic.",
+     "source": "ucp:docs/specification/overview.md#L1223-L1224",
+     "covered_by": []
     },
     {
      "id": "ORD-001",
@@ -5286,7 +5328,7 @@
      "requirement": "A payment handler specification must define which credential types are accepted by the handler.",
      "source": "ucp:docs/specification/payment-handler-guide.md#L525",
      "covered_by": [],
-     "exempt_reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.]"
+     "exempt_reason": "'The specification MUST define which credential types are accepted' (payment-handler-guide.md L265@01-11 / L525@01-23) binds handler-spec AUTHORS \u2014 whether a third-party handler document declares its accepted credential types is decided by reading that document, not by any protocol exchange with the business under test. [Scoped: at 2026-04-08 this id is the testable available_instruments minItems-1 schema requirement, covered by schema_check_04_08_payment; the 04-08 twin of this requirement is PAY-029.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-006",
@@ -5390,7 +5432,7 @@
      "requirement": "The card credential type must not be used for checkout, only with payment handlers that tokenize or encrypt credentials.",
      "source": "ucp:source/schemas/shopping/types/card_credential.json#L5",
      "covered_by": [],
-     "exempt_reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.]"
+     "exempt_reason": "Prohibits a USAGE by the credential sender \u2014 the platform submitting raw PANs at checkout (card_credential.json description). The spec places no rejection duty on the receiving business (the official sample suite itself accepts a raw card credential at checkout with 200), so no merchant response can prove or refute the prohibition. [Scoped: at 2026-04-08 this id is an unrelated SHOULD NOT (intermediary touching raw credentials); the 04-08 twin of this requirement is PAY-022.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-014",
@@ -5492,7 +5534,7 @@
      "requirement": "Platforms must provide cryptographically signed proofs (Mandates) for autonomous/non-repudiable authorization.",
      "source": "ucp:docs/specification/ap2-mandates.md#L33",
      "covered_by": [],
-     "exempt_reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035."
+     "exempt_reason": "Platform-bound MUST (@01-era only; covered at 04-08): platforms provide cryptographically signed AP2 Mandates. The business AP2 duties are checked by PAY-019/021/026/027/035. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-021",
@@ -5722,7 +5764,7 @@
      "requirement": "A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile.",
      "source": "ucp:docs/specification/ap2-mandates.md#L100",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-038",
@@ -5959,16 +6001,16 @@
   "2026-04-08": {
    "state": "converting",
    "no_further_work": false,
-   "musts": 390,
+   "musts": 395,
    "check": 279,
-   "exempt": 103,
+   "exempt": 108,
    "gap": 8,
    "accounted_pct": 98,
    "roles": {
     "summary": {
      "merchant": 316,
-     "agent": 137,
-     "both": 67,
+     "agent": 143,
+     "both": 68,
      "other": 4
     },
     "merchant": {
@@ -5982,10 +6024,10 @@
      }
     },
     "agent": {
-     "musts": 137,
+     "musts": 143,
      "check": 55,
      "exempt": 3,
-     "gap": 79
+     "gap": 85
     },
     "other": {
      "musts": 4,
@@ -6000,15 +6042,15 @@
    },
    "by_transport": {
     "rest": {
-     "musts": 364,
+     "musts": 367,
      "check": 272,
-     "exempt": 84,
+     "exempt": 87,
      "gap": 8
     },
     "mcp": {
-     "musts": 8,
+     "musts": 10,
      "check": 6,
-     "exempt": 2,
+     "exempt": 4,
      "gap": 0
     },
     "a2a": {
@@ -6034,13 +6076,13 @@
     "prose": {
      "pin": "a25a4a24",
      "mandatory_hits": 495,
-     "covered_by_rows": 257,
+     "covered_by_rows": 263,
      "scope_excluded": 173,
      "waived": {
-      "duplicate": 40,
-      "non-normative": 18,
+      "duplicate": 37,
+      "non-normative": 11,
       "schema-enforced": 1,
-      "spec-authoring": 6
+      "spec-authoring": 10
      },
      "missed": 0,
      "census_mode": "gate"
@@ -6062,8 +6104,8 @@
      "not_recommended": 0,
      "rows": 67,
      "hit_lines": 154,
-     "hit_lines_under_a_row_quote": 65,
-     "uncovered": 89,
+     "hit_lines_under_a_row_quote": 66,
+     "uncovered": 88,
      "scope": "report-only (decision 8)"
     }
    },
@@ -6118,9 +6160,9 @@
     },
     {
      "area": "discounts-consent",
-     "check": 28,
+     "check": 27,
      "exempt": 1,
-     "musts": 29
+     "musts": 28
     },
     {
      "area": "discovery-and-profile",
@@ -6165,11 +6207,11 @@
     },
     {
      "area": "overview",
-     "check": 12,
-     "exempt": 5,
+     "check": 13,
+     "exempt": 9,
      "gap": 2,
      "gap_manual": 2,
-     "musts": 19
+     "musts": 24
     },
     {
      "area": "payment",
@@ -6200,8 +6242,8 @@
     {
      "area": "transports",
      "check": 6,
-     "exempt": 1,
-     "musts": 7
+     "exempt": 2,
+     "musts": 8
     },
     {
      "area": "version-negotiation-and-protocol-errors",
@@ -6265,9 +6307,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "sentence",
      "requirement": "For Update Cart (full replacement), the platform MUST send the entire cart resource",
-     "source": "ucp:docs/specification/cart.md#L176",
+     "source": "ucp:docs/specification/cart.md#L176-L178",
      "covered_by": [
       "merchant_checks_04_08_cartupdate.py"
      ],
@@ -6301,7 +6343,7 @@
      "requirement": "Signal values MUST NOT be buyer-asserted claims",
      "source": "ucp:docs/specification/cart.md#L229",
      "covered_by": [],
-     "exempt_reason": "Platform-bound MUST NOT: platforms provide signal values from direct observation; a business cannot be tested for the provenance of platform-supplied signals (overview.md #signals). No business-observable dual."
+     "exempt_reason": "Platform-bound MUST NOT: platforms provide signal values from direct observation; a business cannot be tested for the provenance of platform-supplied signals (overview.md #signals). No business-observable dual. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "CART-022",
@@ -6568,7 +6610,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Empty search returns products:[] with no messages (not an error)",
      "source": "ucp:docs/specification/catalog/index.md#L191",
      "covered_by": [
@@ -6682,9 +6724,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "For get_product / catalog/product, an unknown identifier (NOT_FOUND) returns HTTP 200 with ucp.status:\"error\" and a descriptive message",
-     "source": "ucp:docs/specification/catalog/rest.md#L464",
+     "source": "ucp:docs/specification/catalog/rest.md#L464-L467",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -6698,9 +6740,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "All application-level outcomes (incl. not-found) return HTTP 200 with the UCP envelope and optional messages array",
-     "source": "ucp:docs/specification/catalog/rest.md#L513",
+     "source": "ucp:docs/specification/catalog/rest.md#L513-L514",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -6746,7 +6788,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST support cursor-based pagination with default limit of 10",
      "source": "ucp:docs/specification/catalog/rest.md#L574",
      "covered_by": [
@@ -6762,7 +6804,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 200 for lookup requests; unknown identifiers result in fewer products returned",
      "source": "ucp:docs/specification/catalog/rest.md#L575",
      "covered_by": [
@@ -6778,7 +6820,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 400 with request_too_large error for requests exceeding batch size limits",
      "source": "ucp:docs/specification/catalog/rest.md#L576",
      "covered_by": [
@@ -6935,7 +6977,7 @@
      "requirement": "Signal values MUST NOT be buyer-asserted claims",
      "source": "ucp:docs/specification/catalog/index.md#L87",
      "covered_by": [],
-     "exempt_reason": "Binds the PROVENANCE of platform-supplied signal values (catalog/index.md L87): a buyer-asserted value and a platform-measured value are byte-identical on the wire, so no protocol message can establish where a signal value came from."
+     "exempt_reason": "Binds the PROVENANCE of platform-supplied signal values (catalog/index.md L87): a buyer-asserted value and a platform-measured value are byte-identical on the wire, so no protocol message can establish where a signal value came from. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "CAT-038",
@@ -6944,9 +6986,9 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Disclosure warnings (presentation:\"disclosure\") carry notices that platforms must not hide or dismiss",
-     "source": "ucp:docs/specification/catalog/index.md#L168",
+     "source": "ucp:docs/specification/catalog/index.md#L168-L169",
      "covered_by": [],
      "exempt_reason": "Binds platform rendering of disclosure-presentation catalog warnings (index.md L168): hiding or dismissing a notice happens in the platform's UI after the protocol exchange ends, leaving no wire trace the suite could observe."
     },
@@ -7006,7 +7048,7 @@
      "requirement": "Business MUST send a confirmation email after the checkout has been completed",
      "source": "ucp:docs/specification/checkout.md#L531",
      "covered_by": [],
-     "exempt_reason": "The confirmation email (checkout.md L531) is dispatched on a channel the protocol does not define; no checkout response field evidences it, and a conformance run has no principled inbox oracle \u2014 non-receipt is indistinguishable from spam-filtering or asynchronous delay. [Scoped: at 2026-01-11/2026-01-23 this id is an unrelated SHOULD (cancelable sessions); the same email requirement there is CHK-035.]"
+     "exempt_reason": "The confirmation email (checkout.md L531) is dispatched on a channel the protocol does not define; no checkout response field evidences it, and a conformance run has no principled inbox oracle \u2014 non-receipt is indistinguishable from spam-filtering or asynchronous delay. [Scoped: at 2026-01-11/2026-01-23 this id is an unrelated SHOULD (cancelable sessions); the same email requirement there is CHK-035.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "CHK-013",
@@ -7066,9 +7108,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "After a checkout session reaches state completed it is considered immutable",
-     "source": "ucp:docs/specification/checkout.md#L540",
+     "source": "ucp:docs/specification/checkout.md#L540-L541",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -7085,7 +7127,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Create Checkout initiates a new checkout session via POST /checkout-sessions",
      "source": "ucp:docs/specification/checkout-rest.md#L48",
      "covered_by": [
@@ -7104,7 +7146,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Get Checkout retrieves current state via GET /checkout-sessions/{id}",
      "source": "ucp:docs/specification/checkout-rest.md#L49",
      "covered_by": [
@@ -7123,7 +7165,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Update Checkout updates a session via PUT /checkout-sessions/{id}",
      "source": "ucp:docs/specification/checkout-rest.md#L50",
      "covered_by": [
@@ -7142,7 +7184,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Complete Checkout places the order via POST /checkout-sessions/{id}/complete",
      "source": "ucp:docs/specification/checkout-rest.md#L51",
      "covered_by": [
@@ -7161,7 +7203,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Cancel Checkout cancels a session via POST /checkout-sessions/{id}/cancel",
      "source": "ucp:docs/specification/checkout-rest.md#L52",
      "covered_by": [
@@ -7184,7 +7226,7 @@
      "requirement": "Update Checkout performs a full replacement of the checkout resource; platform is REQUIRED to send the entire checkout resource",
      "source": "ucp:docs/specification/checkout.md#L585",
      "covered_by": [],
-     "exempt_reason": "Request-author (platform) obligation to send the entire checkout resource on PUT; the business full-replacement semantics are checked by the update checks. Not observable on a business response."
+     "exempt_reason": "Request-author (platform) obligation to send the entire checkout resource on PUT; the business full-replacement semantics are checked by the update checks. Not observable on a business response. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "CHK-024",
@@ -7193,9 +7235,9 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Each PUT replaces the entire session; clients must include all previously set fields they wish to retain",
-     "source": "ucp:docs/specification/checkout-rest.md#L197",
+     "source": "ucp:docs/specification/checkout-rest.md#L196-L197",
      "covered_by": [],
      "exempt_reason": "Client obligation: clients MUST include all previously set fields on PUT. Not observable on a business response."
     },
@@ -7206,9 +7248,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Complete Checkout response is the checkout object with the order field populated",
-     "source": "ucp:docs/specification/checkout.md#L595",
+     "source": "ucp:docs/specification/checkout.md#L595-L598",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -7422,9 +7464,9 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Protocol errors return appropriate HTTP status (401/403/409/429/503) with JSON body containing code and content",
-     "source": "ucp:docs/specification/checkout-rest.md#L1273",
+     "source": "ucp:docs/specification/checkout-rest.md#L1273-L1274",
      "covered_by": [
       "merchant_checks_04_08_receiver.py"
      ],
@@ -7441,7 +7483,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Business outcomes (including unavailable merchandise) return HTTP 200 with the UCP envelope and messages array",
      "source": "ucp:docs/specification/checkout-rest.md#L1275",
      "covered_by": [
@@ -7457,9 +7499,9 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On create with all items unavailable, response carries ucp.status:error with messages and no resource body",
-     "source": "ucp:docs/specification/checkout.md#L141",
+     "source": "ucp:docs/specification/checkout.md#L141-L144",
      "covered_by": [
       "merchant_checks_04_08_receiver.py"
      ],
@@ -7608,7 +7650,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Submitting discounts.codes replaces any previously submitted codes (replacement semantics)",
      "source": "ucp:docs/specification/discount.md#L133",
      "covered_by": [
@@ -7627,7 +7669,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Sending an empty array codes:[] removes all discount codes",
      "source": "ucp:docs/specification/discount.md#L134",
      "covered_by": [
@@ -7646,7 +7688,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount codes are matched case-insensitively by the business",
      "source": "ucp:docs/specification/discount.md#L135",
      "covered_by": [
@@ -7665,7 +7707,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "discounts.applied contains all active discounts (code-based + automatic)",
      "source": "ucp:docs/specification/discount.md#L139",
      "covered_by": [
@@ -7684,7 +7726,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Rejected codes are communicated via the messages[] array",
      "source": "ucp:docs/specification/discount.md#L140",
      "covered_by": [
@@ -7700,7 +7742,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts are reflected in totals[] and line_items[].totals[]",
      "source": "ucp:docs/specification/discount.md#L141",
      "covered_by": [
@@ -7734,7 +7776,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts appear in discounts.applied with automatic:true and no code field",
      "source": "ucp:docs/specification/discount.md#L189",
      "covered_by": [
@@ -7750,7 +7792,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts cannot be removed by the platform",
      "source": "ucp:docs/specification/discount.md#L191",
      "covered_by": [
@@ -7786,7 +7828,7 @@
      "requirement": "Platforms MUST display provisional discounts to the buyer",
      "source": "ucp:docs/specification/discount.md#L201",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST display provisional discounts to the buyer' (discount.md L200-201) is a platform UI rendering duty: whether the provisional entries in the applied array were actually painted for a human happens after the protocol exchange ends and leaves no wire trace the suite could observe from the business side \u2014 same family as the exempt ERR-011/TOT-001 display duties. [Scoped: at 2026-01-23 this id is the testable discounts-omitted-on-complete request annotation, which stays in the 01-23 testable grind.]"
+     "exempt_reason": "'Platforms MUST display provisional discounts to the buyer' (discount.md L200-201) is a platform UI rendering duty: whether the provisional entries in the applied array were actually painted for a human happens after the protocol exchange ends and leaves no wire trace the suite could observe from the business side \u2014 same family as the exempt ERR-011/TOT-001 display duties. [Scoped: at 2026-01-23 this id is the testable discounts-omitted-on-complete request annotation, which stays in the 01-23 testable grind.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "DSC-016",
@@ -7827,9 +7869,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "If a discount has allocations pointing to line items it contributes to items_discount; otherwise (no allocations, or shipping/fees allocations) it contributes to discount",
-     "source": "ucp:docs/specification/discount.md#L298",
+     "source": "ucp:docs/specification/discount.md#L298-L300",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7843,9 +7885,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invariant: totals[type=items_discount].amount equals sum of line_items[].totals[type=items_discount].amount",
-     "source": "ucp:docs/specification/discount.md#L307",
+     "source": "ucp:docs/specification/discount.md#L307-L308",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7859,9 +7901,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts in discounts.applied are positive integers (value of the discount)",
-     "source": "ucp:docs/specification/discount.md#L313",
+     "source": "ucp:docs/specification/discount.md#L313-L314",
      "covered_by": [
       "merchant_checks_04_08.py"
      ],
@@ -7875,9 +7917,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount entries in totals[] are negative (strictly < 0); the sign is schema-enforced",
-     "source": "ucp:docs/specification/discount.md#L314",
+     "source": "ucp:docs/specification/discount.md#L314-L315",
      "covered_by": [
       "area_04_08_discount.py"
      ],
@@ -7891,7 +7933,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Invariant: sum of allocations[].amount equals applied_discount.amount",
      "source": "ucp:docs/specification/discount.md#L124",
      "covered_by": [
@@ -8001,34 +8043,15 @@
      "reach": []
     },
     {
-     "id": "DSC-029",
-     "area": "discounts-consent",
-     "keyword": "MUST",
-     "testability": "testable",
-     "status": "check",
-     "role": "business",
-     "normative_basis": null,
-     "requirement": "Multiple valid discount codes are both applied (accept-both)",
-     "source": "ucp:docs/specification/discount.md#L139",
-     "covered_by": [
-      "merchant_checks.py"
-     ],
-     "evidence": "live-wire",
-     "reach": [
-      "flower-shop-official-sample",
-      "nodejs-reference-sample"
-     ]
-    },
-    {
      "id": "DSC-030",
      "area": "discounts-consent",
      "keyword": "MUST",
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When multiple codes are submitted and one is invalid, only the valid discount is applied (accept-one-reject-one); rejected appears in messages[] not applied",
-     "source": "ucp:docs/specification/discount.md#L490",
+     "source": "ucp:docs/specification/discount.md#L490-L491",
      "covered_by": [
       "merchant_checks.py"
      ],
@@ -8045,9 +8068,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When the consent extension is supported, the buyer object in checkout is extended with a consent field containing boolean consent states",
-     "source": "ucp:docs/specification/buyer-consent.md#L27",
+     "source": "ucp:docs/specification/buyer-consent.md#L27-L28",
      "covered_by": [
       "area_04_08_discount.py"
      ],
@@ -8234,7 +8257,7 @@
      "requirement": "Warning presentation is the rendering contract; 'notice' (default) platform MUST display, MAY dismiss; 'disclosure' platform MUST display in proximity to path, MUST NOT hide or auto-dismiss.",
      "source": "ucp:source/schemas/shopping/types/message_warning.json#L37",
      "covered_by": [],
-     "exempt_reason": "The presentation field's rendering contract (message_warning.json L37-41: display, proximity, no auto-dismiss) binds the platform's UI; no protocol message reflects how a warning was actually rendered."
+     "exempt_reason": "The presentation field's rendering contract (message_warning.json L37-41: display, proximity, no auto-dismiss) binds the platform's UI; no protocol message reflects how a warning was actually rendered. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "ERR-013",
@@ -8273,7 +8296,7 @@
      "requirement": "For disclosure warnings, platforms MUST display the warning in proximity to the path-referenced component; when path is omitted the disclosure applies to the response as a whole.",
      "source": "ucp:docs/specification/checkout.md#L359",
      "covered_by": [],
-     "exempt_reason": "Proximity-to-path (checkout.md L359-362) is a UI LAYOUT obligation on the platform: the spatial association between a disclosure and its path-referenced component exists only in the rendered interface, never in a protocol message."
+     "exempt_reason": "Proximity-to-path (checkout.md L359-362) is a UI LAYOUT obligation on the platform: the spatial association between a disclosure and its path-referenced component exists only in the rendered interface, never in a protocol message. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "ERR-016",
@@ -8312,7 +8335,7 @@
      "requirement": "Platforms that cannot honor the disclosure rendering contract MUST escalate to merchant UI via continue_url rather than silently downgrading to a notice.",
      "source": "ucp:docs/specification/checkout.md#L371",
      "covered_by": [],
-     "exempt_reason": "Binds platforms whose UI cannot honor the disclosure contract (checkout.md L371-373): both the 'cannot honor' capability judgment and the escalate-vs-silently-downgrade choice are platform-internal; the business merely serves continue_url either way."
+     "exempt_reason": "Binds platforms whose UI cannot honor the disclosure contract (checkout.md L371-373): both the 'cannot honor' capability judgment and the escalate-vs-silently-downgrade choice are platform-internal; the business merely serves continue_url either way. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "ERR-021",
@@ -8443,9 +8466,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "ucp.status is the shape discriminator: 'success' carries the expected payload, 'error' carries error information instead.",
-     "source": "ucp:docs/specification/checkout.md#L120",
+     "source": "ucp:docs/specification/checkout.md#L120-L122",
      "covered_by": []
     },
     {
@@ -8538,7 +8561,7 @@
      "testability": "manual",
      "status": "exempt",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].title is the required primary label that distinguishes the option from its siblings",
      "source": "ucp:docs/specification/fulfillment.md#L168",
      "covered_by": [],
@@ -8555,7 +8578,7 @@
      "requirement": "options[].title MUST distinguish this option from its siblings",
      "source": "ucp:docs/specification/fulfillment.md#L177",
      "covered_by": [],
-     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it."
+     "exempt_reason": "Whether a title lets a human buyer tell one option from its siblings (fulfillment.md Business Responsibilities) is a comprehension judgment: string uniqueness neither proves it (trivially-differing strings do not distinguish) nor is literally required by it. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-012",
@@ -8590,7 +8613,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].total is the required price in minor units and may be null if not yet available",
      "source": "ucp:docs/specification/fulfillment.md#L170",
      "covered_by": []
@@ -8606,7 +8629,7 @@
      "requirement": "available_methods[].description MUST be a standalone sentence explaining what, when, and where",
      "source": "ucp:docs/specification/fulfillment.md#L190",
      "covered_by": [],
-     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate."
+     "exempt_reason": "Whether a description is 'a standalone sentence explaining what, when, and where' is a natural-language completeness judgment (does it actually explain all three?) that a parser cannot arbitrate. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "FUL-026",
@@ -8667,9 +8690,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Identity linking uses OAuth 2.0 as the v1 auth mechanism.",
-     "source": "ucp:docs/specification/identity-linking.md#L34-L35",
+     "source": "ucp:docs/specification/identity-linking.md#L34-L36",
      "covered_by": [
       "merchant_checks_04_08_oauth.py"
      ],
@@ -8713,7 +8736,7 @@
      "requirement": "Public clients MUST NOT embed a client_secret.",
      "source": "ucp:docs/specification/identity-linking.md#L116-L117",
      "covered_by": [],
-     "exempt_reason": "'Public clients MUST NOT embed a client_secret' (identity-linking.md L116-117; Security Considerations L581) is a property of the PLATFORM's distributed binary, not any protocol message the business sees. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Public clients MUST NOT embed a client_secret' (identity-linking.md L116-117; Security Considerations L581) is a property of the PLATFORM's distributed binary, not any protocol message the business sees. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-006",
@@ -8752,7 +8775,7 @@
      "requirement": "Platforms MUST process WWW-Authenticate: Bearer challenges on 401 and 403 responses to user-authenticated operations.",
      "source": "ucp:docs/specification/identity-linking.md#L124-L126",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST process WWW-Authenticate: Bearer challenges on 401 and 403 responses to user-authenticated operations' (identity-linking.md L124-126) binds the PLATFORM's response handling, not the business; challenge processing is internal client conduct with no merchant-observable signal. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST process WWW-Authenticate: Bearer challenges on 401 and 403 responses to user-authenticated operations' (identity-linking.md L124-126) binds the PLATFORM's response handling, not the business; challenge processing is internal client conduct with no merchant-observable signal. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-009",
@@ -8765,7 +8788,7 @@
      "requirement": "Platforms MUST extract the scope parameter (when present) from the WWW-Authenticate challenge to construct subsequent authorization requests.",
      "source": "ucp:docs/specification/identity-linking.md#L127-L128",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST extract the scope parameter (when present) from the WWW-Authenticate challenge to construct subsequent authorization requests' (identity-linking.md L127-128) binds the PLATFORM's response handling; extracting the scope param is internal client conduct. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST extract the scope parameter (when present) from the WWW-Authenticate challenge to construct subsequent authorization requests' (identity-linking.md L127-128) binds the PLATFORM's response handling; extracting the scope param is internal client conduct. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-010",
@@ -8804,7 +8827,7 @@
      "requirement": "Platforms MUST validate the iss parameter in the authorization response to prevent Mix-Up Attacks, verifying it matches the AS issuer URI; if it does not match they MUST abort and discard the authorization response.",
      "source": "ucp:docs/specification/identity-linking.md#L138-L144",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST validate the iss parameter in the authorization response ... if it does not match they MUST abort and discard the authorization response' (identity-linking.md L138-144, Mix-Up defense) binds the PLATFORM's response handling; the business-side iss emission is IDL-018 (checked). Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST validate the iss parameter in the authorization response ... if it does not match they MUST abort and discard the authorization response' (identity-linking.md L138-144, Mix-Up defense) binds the PLATFORM's response handling; the business-side iss emission is IDL-018 (checked). Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-014",
@@ -9083,7 +9106,7 @@
      "requirement": "Platforms MUST NOT silently fall through on any error other than 404 in RFC 8414 discovery.",
      "source": "ucp:docs/specification/identity-linking.md#L249-L251",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST NOT silently fall through on any error other than 404 in RFC 8414 discovery' (identity-linking.md L249-251) binds the PLATFORM's discovery fetch behavior. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST NOT silently fall through on any error other than 404 in RFC 8414 discovery' (identity-linking.md L249-251) binds the PLATFORM's discovery fetch behavior. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-033",
@@ -9170,7 +9193,7 @@
      "requirement": "Platforms MUST treat any scope listed in config.scopes (well-known or custom) as gating its operations behind user authentication.",
      "source": "ucp:docs/specification/identity-linking.md#L348-L350",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST treat any scope listed in config.scopes (well-known or custom) as gating its operations behind user authentication' (identity-linking.md L348-350) binds the PLATFORM's interpretation duty. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST treat any scope listed in config.scopes (well-known or custom) as gating its operations behind user authentication' (identity-linking.md L348-350) binds the PLATFORM's interpretation duty. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-039",
@@ -9353,7 +9376,7 @@
      "requirement": "Platforms MUST process the structured scope and error parameters to drive authorization flow decisions; error_description MUST NOT be used for control-flow decisions.",
      "source": "ucp:docs/specification/identity-linking.md#L596-L599",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST process the structured scope and error parameters to drive authorization flow decisions; error_description MUST NOT be used for control-flow decisions' (identity-linking.md L596-599) binds the PLATFORM's flow logic. Requester-bound per policy F2; precedent CAT-034."
+     "exempt_reason": "'Platforms MUST process the structured scope and error parameters to drive authorization flow decisions; error_description MUST NOT be used for control-flow decisions' (identity-linking.md L596-599) binds the PLATFORM's flow logic. Requester-bound per policy F2; precedent CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "IDL-052",
@@ -9518,7 +9541,7 @@
      "requirement": "A loyalty_membership object MUST include `id`, `name`, and `provisional`",
      "source": "ucp:source/schemas/common/loyalty.json#L132",
      "covered_by": [],
-     "exempt_reason": "party: the Business and Platform (ucp:source/schemas/common/loyalty.json#L132 \u2014 \"\"required\": [\"id\", \"name\", \"provisional\"],\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business and Platform (ucp:source/schemas/common/loyalty.json#L132 \u2014 \"\"required\": [\"id\", \"name\", \"provisional\"],\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-002",
@@ -9531,7 +9554,7 @@
      "requirement": "Programs that can be joined independently MUST be modeled as separate sibling entries under the loyalty map, distinguished by reverse-domain naming",
      "source": "ucp:source/schemas/common/loyalty.json#L131",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L131 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L131 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-003",
@@ -9544,7 +9567,7 @@
      "requirement": "All loyalty map keys MUST use reverse-domain naming to ensure provenance and prevent collisions when multiple extensions contribute to the shared namespace",
      "source": "ucp:source/schemas/common/loyalty.json#L168",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L168 \u2014 \"All loyalty keys MUST use reverse-domain naming to ensure provenance and prevent collision\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L168 \u2014 \"All loyalty keys MUST use reverse-domain naming to ensure provenance and prevent collision\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-004",
@@ -9557,7 +9580,7 @@
      "requirement": "`display_id` MUST NOT be set if the membership has not been verified",
      "source": "ucp:source/schemas/common/loyalty.json#L144",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L144 \u2014 \"MUST NOT be set if the membership has not been verified.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:source/schemas/common/loyalty.json#L144 \u2014 \"MUST NOT be set if the membership has not been verified.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-006",
@@ -9570,7 +9593,7 @@
      "requirement": "Programs that can be joined independently MUST be modeled as separate sibling top-level keys in the loyalty extension map, namespaced by reverse-domain naming",
      "source": "ucp:docs/specification/loyalty.md#L209",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L209 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L209 \u2014 \"Programs that can be joined independently MUST be modeled as separate sibling entries unde\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-007",
@@ -9583,7 +9606,7 @@
      "requirement": "When a business populates the loyalty extension from authenticated identity without an explicit eligibility claim, the map key MUST be the same reverse-domain identifier the business would accept as a claim value",
      "source": "ucp:docs/specification/loyalty.md#L216",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L216 \u2014 \"In this case, the map key MUST be the same reverse-domain identifier the business would ac\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L216 \u2014 \"In this case, the map key MUST be the same reverse-domain identifier the business would ac\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-008",
@@ -9596,7 +9619,7 @@
      "requirement": "When a business verifies a membership claim or determines membership from authenticated identity, it MUST return `provisional: false` and MUST populate the active tier(s) in `tiers` when the program has tier structure (tier-less programs MAY omit `tiers`)",
      "source": "ucp:docs/specification/loyalty.md#L219",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L219 \u2014 \"When a business verifies a membership claim or determines membership from   authenticated \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L219 \u2014 \"When a business verifies a membership claim or determines membership from   authenticated \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-009",
@@ -9609,7 +9632,7 @@
      "requirement": "When a membership claim is recognized and accepted but not verified, the business MUST return `provisional: true` and MUST NOT return `display_id` until the membership is verified",
      "source": "ucp:docs/specification/loyalty.md#L225",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"When a membership claim in the request is recognized and accepted but not verified by   th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"When a membership claim in the request is recognized and accepted but not verified by   th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-010",
@@ -9622,7 +9645,7 @@
      "requirement": "When a membership claim is accepted but cannot be verified, the business MUST communicate the failure via a recoverable message with `type: \"error\"` and `code: \"eligibility_invalid\"`",
      "source": "ucp:docs/specification/loyalty.md#L229",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L229 \u2014 \"the business   MUST communicate the failure via a recoverable `message` with `type: \"error\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L229 \u2014 \"the business   MUST communicate the failure via a recoverable `message` with `type: \"error\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-011",
@@ -9635,7 +9658,7 @@
      "requirement": "At checkout completion, all accepted-but-unverified loyalty claims MUST be resolved per the Eligibility Verification at Completion contract",
      "source": "ucp:docs/specification/loyalty.md#L234",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L234 \u2014 \"At checkout completion, all accepted but unverified loyalty claims MUST be resolved per th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L234 \u2014 \"At checkout completion, all accepted but unverified loyalty claims MUST be resolved per th\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-012",
@@ -9648,7 +9671,7 @@
      "requirement": "Businesses MUST evaluate conditions beyond membership (e.g. a minimum purchase threshold) before applying a monetary loyalty benefit",
      "source": "ucp:docs/specification/loyalty.md#L241",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L241 \u2014 \"Businesses MUST evaluate those conditions before applying the benefit.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L241 \u2014 \"Businesses MUST evaluate those conditions before applying the benefit.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-013",
@@ -9661,7 +9684,7 @@
      "requirement": "When a monetary loyalty benefit applies, businesses MUST surface the price impact through the base capability's price fields (catalog price/list_price/price_range, or cart/checkout totals / line_items[].totals)",
      "source": "ucp:docs/specification/loyalty.md#L244",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L244 \u2014 \"When the benefit applies, businesses MUST surface the price impact through the base capabi\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L244 \u2014 \"When the benefit applies, businesses MUST surface the price impact through the base capabi\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-014",
@@ -9674,7 +9697,7 @@
      "requirement": "If a discount extension applied discount still requires verification because one or more accepted loyalty claims remain unverified, the corresponding applied discount MUST set `provisional: true`",
      "source": "ucp:docs/specification/loyalty.md#L252",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L252 \u2014 \"If the discount still requires verification, for example because one or more accepted loya\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L252 \u2014 \"If the discount still requires verification, for example because one or more accepted loya\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-015",
@@ -9687,7 +9710,7 @@
      "requirement": "Businesses MUST NOT put inapplicable monetary loyalty benefits in the discount extension",
      "source": "ucp:docs/specification/loyalty.md#L258",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L258 \u2014 \"Businesses MUST NOT put inapplicable benefits in the discount extension.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L258 \u2014 \"Businesses MUST NOT put inapplicable benefits in the discount extension.\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-016",
@@ -9700,7 +9723,7 @@
      "requirement": "Loyalty extension response MUST be data-minimized and MUST NOT expose raw stable member identifiers, since that would allow the platform to uniquely identify individual buyers",
      "source": "ucp:docs/specification/loyalty.md#L665",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L665 \u2014 \"Loyalty extension response MUST be data-minimized and MUST NOT expose raw stable member id\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L665 \u2014 \"Loyalty extension response MUST be data-minimized and MUST NOT expose raw stable member id\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-017",
@@ -9713,7 +9736,7 @@
      "requirement": "Loyalty extension response MUST only include `display_id` after verified/authenticated memberships",
      "source": "ucp:docs/specification/loyalty.md#L667",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L667 \u2014 \"Loyalty extension response MUST only include `display_id` after verified/authenticated mem\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L667 \u2014 \"Loyalty extension response MUST only include `display_id` after verified/authenticated mem\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-018",
@@ -9726,7 +9749,7 @@
      "requirement": "Loyalty extension response MUST treat all `context.eligibility` values in the request as buyer claims rather than proof",
      "source": "ucp:docs/specification/loyalty.md#L669",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L669 \u2014 \"Loyalty extension response MUST treat all `context.eligibility` values in the request as b\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L669 \u2014 \"Loyalty extension response MUST treat all `context.eligibility` values in the request as b\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-019",
@@ -9739,7 +9762,7 @@
      "requirement": "When a membership claim is recognized and accepted but not yet verified, the business MUST return provisional: true and MAY return display-safe tier context for the state accepted during the session, but MUST NOT return display_id until the membership is verified.",
      "source": "ucp:docs/specification/loyalty.md#L225",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"* When a membership claim in the request is recognized and accepted but not verified by   \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L225 \u2014 \"* When a membership claim in the request is recognized and accepted but not verified by   \u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "LOY-020",
@@ -9752,7 +9775,7 @@
      "requirement": "If a loyalty eligibility claim cannot be verified, the business MUST return a recoverable error via messages[] with code: \"eligibility_invalid\".",
      "source": "ucp:docs/specification/loyalty.md#L406",
      "covered_by": [],
-     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L406 \u2014 \"If the claim cannot be verified, the business MUST return a recoverable error via `message\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded."
+     "exempt_reason": "party: the Business (ucp:docs/specification/loyalty.md#L406 \u2014 \"If the claim cannot be verified, the business MUST return a recoverable error via `message\u2026\"). observable: only against a 2026-04-08 target that DECLARES dev.ucp.common.loyalty and serves the loyalty extension; no 2026-04-08 golden, reference sample or third-party store declares it (ucp#813 backported the extension into the tag on 2026-09-09; every 04-08 implementation predates it). why-not-now: decision 3 (CLOSED 2026-09-10) \u2014 the 19 backported LOY rows enter as EXEMPT needs-target-capability so the re-pin does not turn 2026-04-08 into a version with new testable GAPs; converts when D3-26b's loyalty host exists, at which point this entry is deleted and the row is graded. [re-read 2026-12-08: the precondition was re-measured, not assumed. No target declares dev.ucp.common.loyalty: it appears only in our own register and coverage exports, and D3-26b has no loyalty host, so this row stays EXEMPT as a block with its 18 siblings]"
     },
     {
      "id": "MCP-001",
@@ -9848,6 +9871,19 @@
      "reach": []
     },
     {
+     "id": "MCP-015",
+     "area": "transports",
+     "keyword": "MUST NOT",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "For MCP cart operations on existing carts, the `cart` object in the request payload MUST NOT contain an `id` field; the target resource is identified by the top-level `id` parameter.",
+     "source": "ucp:docs/specification/cart-mcp.md#L100-L102",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The prohibition is on what the PLATFORM puts in the MCP request payload (no `id` inside the `cart` object); a business cannot be observed obeying or breaking it."
+    },
+    {
      "id": "NEG-001",
      "area": "version-negotiation-and-protocol-errors",
      "keyword": "MUST",
@@ -9890,7 +9926,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A resolved-but-unfetchable profile (timeout/non-2xx) maps to profile_unreachable, HTTP 424.",
      "source": "ucp:docs/specification/overview.md#L697",
      "covered_by": [
@@ -9906,7 +9942,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A fetched profile that is not valid JSON or violates schema maps to profile_malformed, HTTP 422.",
      "source": "ucp:docs/specification/overview.md#L698",
      "covered_by": [
@@ -9923,7 +9959,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A request whose platform profile URL is malformed, MISSING, or unresolvable is rejected with invalid_profile_url (REST 400 / MCP -32001)",
      "source": "ucp:docs/specification/overview.md#L696",
      "covered_by": [
@@ -10043,9 +10079,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
-     "source": "ucp:docs/specification/order.md#L107",
+     "source": "ucp:docs/specification/order.md#L107-L108",
      "covered_by": [
       "merchant_checks_04_08_order.py"
      ],
@@ -10111,7 +10147,7 @@
      "requirement": "Platforms MUST include the UCP-Agent header with profile URL on all order requests",
      "source": "ucp:docs/specification/order.md#L395",
      "covered_by": [],
-     "exempt_reason": "'Platforms MUST include the UCP-Agent header with profile URL on all order requests' (order.md L395; order-rest.md L252) binds the PLATFORM's outbound requests; the order spec places no duty on the business to reject requests lacking UCP-Agent, and the tester sends it on all order requests. Same subject-binding as CAT-008/CAT-034."
+     "exempt_reason": "'Platforms MUST include the UCP-Agent header with profile URL on all order requests' (order.md L395; order-rest.md L252) binds the PLATFORM's outbound requests; the order spec places no duty on the business to reject requests lacking UCP-Agent, and the tester sends it on all order requests. Same subject-binding as CAT-008/CAT-034. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "ORD-018",
@@ -10344,7 +10380,7 @@
      "requirement": "After verifying the signature, the platform MUST confirm the signer is authorized to send events for the referenced order (profile matches order's business; reject otherwise)",
      "source": "ucp:docs/specification/order.md#L512",
      "covered_by": [],
-     "exempt_reason": "'After verifying the signature, the platform MUST confirm the signer is authorized to send events for the referenced order (profile matches order's business; reject otherwise)' (order.md L512, Webhook Signature Verification) is receiver-side authorization conduct, not a business obligation observable on the merchant. Same subject-binding as ORD-032; the 01-era twin is ORD-019."
+     "exempt_reason": "'After verifying the signature, the platform MUST confirm the signer is authorized to send events for the referenced order (profile matches order's business; reject otherwise)' (order.md L512, Webhook Signature Verification) is receiver-side authorization conduct, not a business obligation observable on the merchant. Same subject-binding as ORD-032; the 01-era twin is ORD-019. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "OVR-001",
@@ -10468,7 +10504,7 @@
      "requirement": "On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT do so more than once per TTL floor per origin",
      "source": "ucp:docs/specification/overview.md#L1108",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: On signature-verification failure with an unknown kid, an implementation that force-refreshes the cached platform profile MUST NOT \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "OVR-008",
@@ -10578,6 +10614,19 @@
      "covered_by": []
     },
     {
+     "id": "OVR-032",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST resolve schemas client-side by fetching and composing base schemas with active extension schemas.",
+     "source": "ucp:docs/specification/overview.md#L220-L221",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Client-side schema resolution: fetching and composing base and extension schemas happens inside the platform before any request is made."
+    },
+    {
      "id": "OVR-037",
      "area": "overview",
      "keyword": "MUST",
@@ -10589,6 +10638,32 @@
      "source": "ucp:docs/specification/overview.md#L306-L309",
      "covered_by": [],
      "exempt_reason": "party: platforms AND businesses (overview.md L306-L309 'If `requires` is present, platforms and businesses MUST verify the negotiated protocol version and capability versions satisfy the declared constraints during schema resolution'). observable on the merchant axis: only against a target that declares an extension whose `requires` constraints are NOT satisfied at the negotiated ucp.version, so that the active capability set of the response provably excludes it; no golden or reference target at 2026-04-08 declares such an extension, which is the same gap OVR-011 records for version-incompatible capabilities. why-not-now: rowed 2026-11-19 in place of a false `duplicate` waiver that pointed at OVR-011, a different obligation (2026-08-25 rows OVR-011 and OVR-037 separately). The platform half is the business of the agent lane and is not exempted here."
+    },
+    {
+     "id": "OVR-038",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST resolve schemas following the defined sequence: Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate.",
+     "source": "ucp:docs/specification/overview.md#L330",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. The ORDER of the platform's own resolution steps leaves no wire trace. The sequence at this pin has SIX steps (Discovery, Negotiation, Schema Fetch, Version Compatibility, Compose, Validate, overview.md L332 to L342); an earlier version of this reason and of the row requirement listed the 01 era five and omitted Version Compatibility, corrected 2026-12-07."
+    },
+    {
+     "id": "OVR-055",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Over MCP transport, Platforms MUST include a `meta` object containing request metadata with each tool call.",
+     "source": "ucp:docs/specification/overview.md#L594-L595",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR over MCP: the platform must put a `meta` object on each tool call. The platform side leaves no business response to grade, so the suite probe satisfies it and the row is exempt for the platform duty. What this exemption does NOT cover, stated because an earlier version of it said no business response carries a trace at all, which is false: the business half IS observable over MCP, because overview.md L696 gives `invalid_profile_url` the MCP code -32001 beside REST 400, and `source/services/shopping/mcp.openrpc.json` marks `meta` required on every tool. That half is rowed as NEG-005, and at this pin only its REST column is graded: both of its checks assert an HTTP 400 (`negotiation.missing_profile_url_400` and `signature.signer_profile_url_malformed_400`), and -32001 appears in no 2026-04-08 check. The ungraded MCP column is recorded in docs/LIMITATIONS.md. Corrected 2026-12-07."
     },
     {
      "id": "OVR-057",
@@ -10650,6 +10725,38 @@
      ],
      "evidence": "self-referenced",
      "reach": []
+    },
+    {
+     "id": "OVR-068",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "testable",
+     "status": "check",
+     "role": "both",
+     "normative_basis": "sentence",
+     "requirement": "All UCP communication MUST occur over HTTPS.",
+     "source": "ucp:docs/specification/overview.md#L1678",
+     "covered_by": [
+      "merchant_checks_04_08_discovery.py"
+     ],
+     "evidence": "live-wire",
+     "reach": [
+      "flower-shop-official-sample",
+      "nodejs-reference-sample"
+     ]
+    },
+    {
+     "id": "OVR-077",
+     "area": "overview",
+     "keyword": "MUST",
+     "testability": "manual",
+     "status": "exempt",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "Platforms MUST validate the spec-origin/namespace binding of each capability, and SHOULD reject capabilities whose spec origin does not match the namespace authority.",
+     "source": "ucp:docs/specification/overview.md#L90-L91",
+     "covered_by": [],
+     "exempt_reason": "Binds the REQUEST AUTHOR or the platform's own internal processing, so the suite's own probe traffic satisfies it and no business response carries a trace of it. Added 2026-12-07 with the row (DECISIONS row 57), which replaced a waiver that did not survive review; the obligation is now rowed rather than excused, and this exemption records what about it the suite cannot observe. Platform-side validation of the spec-origin binding before fetching. The business-side half, that the URL origin must match the namespace authority, is OVR-003 and is graded."
     },
     {
      "id": "PAY-001",
@@ -10797,7 +10904,7 @@
      "requirement": "Platforms MUST treat the available_instruments in the checkout response as authoritative for that checkout",
      "source": "ucp:docs/specification/overview.md#L1203",
      "covered_by": [],
-     "exempt_reason": "Platform-bound MUST (@04-08 only; covered at 01-era): platforms treat available_instruments as authoritative. Business emission checked by PAY-005/007."
+     "exempt_reason": "Platform-bound MUST (@04-08 only; covered at 01-era): platforms treat available_instruments as authoritative. Business emission checked by PAY-005/007. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-011",
@@ -10841,7 +10948,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses MUST validate handler_id before processing (ensure handler is in the advertised set)",
      "source": "ucp:docs/specification/overview.md#L1513",
      "covered_by": [
@@ -11002,7 +11109,7 @@
      "requirement": "If using token credentials, the handler schema MUST include an expiration field (expiry, ttl, or similar) so platforms know when to refresh credentials",
      "source": "ucp:docs/specification/payment-handler-guide.md#L626",
      "covered_by": [],
-     "exempt_reason": "'If using token credentials, the schema MUST include an expiration field (expiry, ttl, or similar)' (payment-handler-guide.md L626-628) binds authors of payment-handler credential schemas: a design requirement on a third-party specification document with an open-ended naming clause ('or similar') that no fixed predicate can arbitrate without false-flagging conforming handlers \u2014 the 04-08 twin of the exempt PAY-006@01-era. [Scoped: at 2026-01-11/2026-01-23 this id is the ap2 unresolvable-key/invalid-signature error duty, a needs-receiver row left to its own accounting.]"
+     "exempt_reason": "'If using token credentials, the schema MUST include an expiration field (expiry, ttl, or similar)' (payment-handler-guide.md L626-628) binds authors of payment-handler credential schemas: a design requirement on a third-party specification document with an open-ended naming clause ('or similar') that no fixed predicate can arbitrate without false-flagging conforming handlers \u2014 the 04-08 twin of the exempt PAY-006@01-era. [Scoped: at 2026-01-11/2026-01-23 this id is the ap2 unresolvable-key/invalid-signature error duty, a needs-receiver row left to its own accounting.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-026",
@@ -11073,7 +11180,7 @@
      "requirement": "Sensitive data such as Payment Credentials or PII MUST be handled according to PCI-DSS and GDPR guidelines",
      "source": "ucp:docs/specification/overview.md#L1682",
      "covered_by": [],
-     "exempt_reason": "'Sensitive data (such as Payment Credentials or PII) MUST be handled according to PCI-DSS and GDPR guidelines' (overview.md Data Privacy, L1682-1684): compliance with PCI-DSS and GDPR is established by out-of-band audit and regulation \u2014 data-handling practices inside the business leave no trace in any protocol message the suite can observe. [Scoped: at 2026-01-11/2026-01-23 this id is the checkout-mandate-content rule, a needs-receiver row left to its own accounting.]"
+     "exempt_reason": "'Sensitive data (such as Payment Credentials or PII) MUST be handled according to PCI-DSS and GDPR guidelines' (overview.md Data Privacy, L1682-1684): compliance with PCI-DSS and GDPR is established by out-of-band audit and regulation \u2014 data-handling practices inside the business leave no trace in any protocol message the suite can observe. [Scoped: at 2026-01-11/2026-01-23 this id is the checkout-mandate-content rule, a needs-receiver row left to its own accounting.] [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-031",
@@ -11115,7 +11222,7 @@
      "requirement": "A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile.",
      "source": "ucp:docs/specification/ap2-mandates.md#L98",
      "covered_by": [],
-     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement."
+     "exempt_reason": "Client/platform-bound obligation surfaced by the register-completeness pass: A platform in the trusted-platform-provider model must publish at least one key in the top-level signing_keys array of its profile \u2014 binds the platform/agent (or is a spec-authoring rule), not the merchant server under test; a merchant check would be fake coverage. Same treatment as the existing client-bound PAY exemptions. Version-scoped so it never collides with a version where this id names a checked requirement. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "PAY-034",
@@ -11566,9 +11673,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "UCP signs and verifies HTTP messages using RFC 9421 HTTP Message Signatures across all HTTP-based transports.",
-     "source": "ucp:docs/specification/signatures.md#L42",
+     "source": "ucp:docs/specification/signatures.md#L42-L43",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11598,9 +11705,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The algorithm is derived from the key's crv field in the JWK; alg is NOT included in Signature-Input parameters.",
-     "source": "ucp:docs/specification/signatures.md#L97",
+     "source": "ucp:docs/specification/signatures.md#L97-L98",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11630,9 +11737,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Public keys are published in the signing_keys array of the party's UCP profile at /.well-known/ucp.",
-     "source": "ucp:docs/specification/signatures.md#L135",
+     "source": "ucp:docs/specification/signatures.md#L135-L136",
      "covered_by": [
       "merchant_checks_04_08_signatures.py"
      ],
@@ -11646,7 +11753,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "During key rotation, continue accepting signatures from old keys for a grace period of minimum 7 days.",
      "source": "ucp:docs/specification/signatures.md#L146",
      "covered_by": [
@@ -11691,7 +11798,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Content-Digest header is required when a request/response has a body.",
      "source": "ucp:docs/specification/signatures.md#L172",
      "covered_by": [
@@ -11707,7 +11814,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Signature-Input and Signature headers are required on requests and responses.",
      "source": "ucp:docs/specification/signatures.md#L170",
      "covered_by": [
@@ -11723,7 +11830,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include @method, @authority, and @path (all Required).",
      "source": "ucp:docs/specification/signatures.md#L193",
      "covered_by": [
@@ -11742,7 +11849,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include content-digest and content-type when the request has a body.",
      "source": "ucp:docs/specification/signatures.md#L199",
      "covered_by": [
@@ -11761,7 +11868,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "idempotency-key MUST be a signed component for POST, PUT, DELETE, PATCH requests.",
      "source": "ucp:docs/specification/signatures.md#L198",
      "covered_by": [
@@ -11780,7 +11887,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "@query MUST be a signed component if the request has query parameters.",
      "source": "ucp:docs/specification/signatures.md#L196",
      "covered_by": [
@@ -11799,7 +11906,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "ucp-agent MUST be a signed component if the UCP-Agent header is present.",
      "source": "ucp:docs/specification/signatures.md#L197",
      "covered_by": [
@@ -11834,7 +11941,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components use @status instead of @method (Required).",
      "source": "ucp:docs/specification/signatures.md#L285",
      "covered_by": [
@@ -11850,7 +11957,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components MUST include content-digest and content-type if the response has a body.",
      "source": "ucp:docs/specification/signatures.md#L292",
      "covered_by": [
@@ -11866,11 +11973,11 @@
      "testability": "manual",
      "status": "exempt",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Idempotency-Key must have minimum 128 bits of entropy (e.g., UUID v4, 22+ char alphanumeric).",
      "source": "ucp:docs/specification/signatures.md#L482",
      "covered_by": [],
-     "exempt_reason": "Client/signer-bound MUST: the client generating the Idempotency-Key chooses >=128-bit entropy; entropy of one observed key is unmeasurable on a business response."
+     "exempt_reason": "Client/signer-bound MUST: the client generating the Idempotency-Key chooses >=128-bit entropy; entropy of one observed key is unmeasurable on a business response. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "SIG-023",
@@ -11879,7 +11986,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Server storage of idempotency keys must be a minimum of 24 hours, recommended 48 hours.",
      "source": "ucp:docs/specification/signatures.md#L484",
      "covered_by": [
@@ -11895,7 +12002,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On idempotency storage failure, fail closed (reject request with 503).",
      "source": "ucp:docs/specification/signatures.md#L486",
      "covered_by": [
@@ -11911,7 +12018,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On duplicate idempotency key, return cached response and do not re-execute.",
      "source": "ucp:docs/specification/signatures.md#L485",
      "covered_by": [
@@ -11949,7 +12056,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_missing maps to HTTP 401 (required signature header/field not present).",
      "source": "ucp:docs/specification/signatures.md#L551",
      "covered_by": [
@@ -11965,7 +12072,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_invalid maps to HTTP 401 (signature verification failed).",
      "source": "ucp:docs/specification/signatures.md#L552",
      "covered_by": [
@@ -11981,7 +12088,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "key_not_found maps to HTTP 401 (key ID not found in signer's signing_keys).",
      "source": "ucp:docs/specification/signatures.md#L553",
      "covered_by": [
@@ -11997,7 +12104,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "digest_mismatch maps to HTTP 400 (body digest doesn't match Content-Digest header).",
      "source": "ucp:docs/specification/signatures.md#L554",
      "covered_by": [
@@ -12013,7 +12120,7 @@
      "testability": "needs-receiver",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "algorithm_unsupported maps to HTTP 400 (signature algorithm not supported).",
      "source": "ucp:docs/specification/signatures.md#L555",
      "covered_by": [
@@ -12208,7 +12315,7 @@
      "requirement": "Platforms MUST NOT substitute their own computed totals for the business values",
      "source": "ucp:docs/specification/checkout.md#L802",
      "covered_by": [],
-     "exempt_reason": "Prohibits substituting platform-computed totals in the RENDERED output (checkout.md L802-803): what the platform displays to the buyer is not observable from the business side of the protocol."
+     "exempt_reason": "Prohibits substituting platform-computed totals in the RENDERED output (checkout.md L802-803): what the platform displays to the buyer is not observable from the business side of the protocol. [re-read 2026-12-08: citation re-resolved at its pin and the class reason re-affirmed]"
     },
     {
      "id": "TOT-010",
@@ -12345,35 +12452,35 @@
   "2026-08-25": {
    "state": "converting",
    "no_further_work": false,
-   "musts": 781,
+   "musts": 782,
    "check": 106,
    "exempt": 0,
-   "gap": 675,
+   "gap": 676,
    "accounted_pct": 14,
    "roles": {
     "summary": {
-     "merchant": 527,
-     "agent": 305,
-     "both": 70,
+     "merchant": 528,
+     "agent": 306,
+     "both": 71,
      "other": 19
     },
     "merchant": {
-     "musts": 527,
+     "musts": 528,
      "check": 106,
      "exempt": 0,
-     "gap": 421,
+     "gap": 422,
      "gap_by_testability": {
       "manual": 52,
       "needs-oauth": 12,
       "needs-receiver": 98,
-      "testable": 259
+      "testable": 260
      }
     },
     "agent": {
-     "musts": 305,
+     "musts": 306,
      "check": 0,
      "exempt": 3,
-     "gap": 302
+     "gap": 303
     },
     "other": {
      "musts": 19,
@@ -12392,10 +12499,10 @@
    },
    "by_transport": {
     "rest": {
-     "musts": 523,
+     "musts": 524,
      "check": 83,
      "exempt": 0,
-     "gap": 440
+     "gap": 441
     },
     "mcp": {
      "musts": 19,
@@ -12426,14 +12533,14 @@
     "prose": {
      "pin": "cd78fb38",
      "mandatory_hits": 922,
-     "covered_by_rows": 718,
+     "covered_by_rows": 719,
      "scope_excluded": 79,
      "waived": {
-      "duplicate": 27,
-      "non-normative": 7,
+      "duplicate": 26,
+      "non-normative": 4,
       "out-of-scope-transport": 89,
       "schema-enforced": 1,
-      "spec-authoring": 1
+      "spec-authoring": 4
      },
      "missed": 0,
      "census_mode": "gate"
@@ -12488,7 +12595,7 @@
     "manual": 131,
     "needs-oauth": 15,
     "needs-receiver": 165,
-    "testable": 364
+    "testable": 365
    },
    "areas": [
     {
@@ -12579,11 +12686,11 @@
     },
     {
      "area": "identity-linking",
-     "gap": 80,
+     "gap": 81,
      "gap_manual": 12,
      "gap_needs-oauth": 13,
-     "gap_testable": 55,
-     "musts": 80
+     "gap_testable": 56,
+     "musts": 81
     },
     {
      "area": "location",
@@ -12836,9 +12943,9 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "An extension can declare Action type keys only within a reverse-domain namespace controlled by its schema authority (the same Namespace Governance rule as capability names)",
-     "source": "ucp:docs/specification/overview/index.md#L721",
+     "source": "ucp:docs/specification/overview/index.md#L721-L723",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -12924,9 +13031,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The common Actions contract defines no generic execution machinery (no URL scheme/origin/delegate policy, no sandbox/permission/presentation model, no timeout/failure/recovery model, no callback/result/state/polling/executor); each concrete Action type must add only the machinery its own processing requires",
-     "source": "ucp:docs/specification/overview/index.md#L801",
+     "source": "ucp:docs/specification/overview/index.md#L802-L805",
      "covered_by": []
     },
     {
@@ -13000,9 +13107,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "The platform derives `authority_prefix` by normalizing the schema URL's hostname (lowercase, strip trailing dot, IDN in A-label/punycode) and reversing its labels",
-     "source": "ucp:docs/specification/overview/index.md#L889",
+     "source": "ucp:docs/specification/overview/index.md#L889-L892",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -13016,9 +13123,9 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "The authority binding is valid only if the entity `name` equals `authority_prefix` (exact match) or `name` is `authority_prefix` followed by a `.` and further labels (label-aligned prefix match)",
-     "source": "ucp:docs/specification/overview/index.md#L893",
+     "source": "ucp:docs/specification/overview/index.md#L893-L894",
      "covered_by": [
       "struct_check_08_25.py"
      ],
@@ -13032,9 +13139,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The authority check treats a public suffix (e.g. co.uk, or a private-section suffix like github.io) as an ordinary authority; declare entities only under a registrable domain (a public suffix plus one label) that you exclusively control",
-     "source": "ucp:docs/specification/overview/index.md#L940",
+     "source": "ucp:docs/specification/overview/index.md#L946-L947",
      "covered_by": []
     },
     {
@@ -13068,9 +13175,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Authority binding is not a fetch-safety control: fetching the `schema` URL is additionally subject to the protocol's URL fetch-safety requirements guarding the resolved address against SSRF toward special-use/cloud-metadata addresses and DNS rebinding; the hostname check and the resolved-address check are independent and both apply",
-     "source": "ucp:docs/specification/overview/index.md#L963",
+     "source": "ucp:docs/specification/overview/index.md#L963-L964",
      "covered_by": []
     },
     {
@@ -13498,7 +13605,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "All application-level outcomes (incl. not-found) return HTTP 200 with the UCP envelope and optional messages array",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L543-L544",
      "covered_by": []
@@ -13534,7 +13641,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST support cursor-based pagination for Search per the shared pagination contract",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L605-L606",
      "covered_by": []
@@ -13546,7 +13653,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 200 for lookup requests; unknown identifiers result in fewer products returned",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L607",
      "covered_by": []
@@ -13558,7 +13665,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "bullet",
      "requirement": "REST transport MUST return HTTP 400 with request_too_large error for requests exceeding batch size limits",
      "source": "ucp:docs/specification/shopping/catalog/rest.md#L608",
      "covered_by": []
@@ -13710,7 +13817,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Disclosure warnings (presentation:\"disclosure\") carry notices that platforms must not hide or dismiss",
      "source": "ucp:docs/specification/shopping/catalog/index.md#L348-L349",
      "covered_by": []
@@ -13950,7 +14057,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Create Checkout initiates a new checkout session via POST /checkout-sessions",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L83",
      "covered_by": [
@@ -13966,7 +14073,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Get Checkout retrieves current state via GET /checkout-sessions/{id}",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L84",
      "covered_by": [
@@ -13982,7 +14089,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Update Checkout updates a session via PUT /checkout-sessions/{id}",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L85",
      "covered_by": [
@@ -13998,7 +14105,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Complete Checkout places the order via POST /checkout-sessions/{id}/complete",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L86",
      "covered_by": [
@@ -14014,7 +14121,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Cancel Checkout cancels a session via POST /checkout-sessions/{id}/cancel",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L87",
      "covered_by": [
@@ -14220,7 +14327,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Protocol errors return appropriate HTTP status (401/403/409/429/503) with JSON body containing code and content",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L1342-L1343",
      "covered_by": []
@@ -14232,7 +14339,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Business outcomes (including unavailable merchandise) return HTTP 200 with the UCP envelope and messages array",
      "source": "ucp:docs/specification/shopping/checkout/rest.md#L1344",
      "covered_by": []
@@ -14244,7 +14351,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On create with all items unavailable, response carries ucp.status:error with messages and no resource body",
      "source": "ucp:docs/specification/shopping/checkout/index.md#L515-L518",
      "covered_by": []
@@ -14363,7 +14470,7 @@
      "keyword": "MUST",
      "testability": "testable",
      "status": "gap",
-     "role": "platform",
+     "role": "both",
      "normative_basis": "sentence",
      "requirement": "During complete_in_progress, the Platform MUST NOT start a new Update Checkout operation; if the Business receives one anyway, it MUST leave the Checkout unchanged and return the current Checkout with a recoverable error Message.",
      "source": "ucp:docs/specification/shopping/checkout/index.md#L451",
@@ -14588,9 +14695,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The consent extension is bounded to one level of nesting: purposes have segments; segments do not nest further",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L38",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L38-L39",
      "covered_by": []
     },
     {
@@ -14600,9 +14707,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses are responsible for selecting the initial `granted` value according to their applicable policy before advertising consent options; the advertised value with `source: \"business\"` is the business's authoritative default",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L51",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L51-L52",
      "covered_by": []
     },
     {
@@ -14612,9 +14719,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "`description` and `links` are response-only; the platform does not echo them on confirm. `granted` and `source` are required in both directions",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L146",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L146-L147",
      "covered_by": []
     },
     {
@@ -14684,9 +14791,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "For an advertised segment, the segment's `granted` value overrides the parent purpose's `granted` for that segment (more-specific values win)",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L384",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L384-L385",
      "covered_by": []
     },
     {
@@ -14708,9 +14815,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "This extension defines four well-known purpose identifiers under the `dev.ucp.consent.*` namespace: analytics, marketing, preferences, sale_or_sharing",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L120",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L122-L125",
      "covered_by": []
     },
     {
@@ -14720,9 +14827,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "spec-author",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "This extension defines two well-known marketing segment identifiers: `dev.ucp.consent.marketing.email` and `dev.ucp.consent.marketing.sms`",
-     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L132",
+     "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L134-L135",
      "covered_by": []
     },
     {
@@ -15008,7 +15115,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Submitting discounts.codes replaces any previously submitted codes (replacement semantics)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L134",
      "covered_by": []
@@ -15020,7 +15127,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Sending an empty array codes:[] removes all discount codes",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L135",
      "covered_by": [
@@ -15036,7 +15143,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount codes are matched case-insensitively by the business",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L136",
      "covered_by": []
@@ -15049,7 +15156,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "discounts.applied contains all active discounts (code-based + automatic); multiple valid codes are all applied",
+     "requirement": "discounts.applied contains all active discounts (code-based + automatic)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L140",
      "covered_by": [
       "merchant_checks.py"
@@ -15064,7 +15171,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Rejected codes are communicated via the messages[] array",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L141",
      "covered_by": [
@@ -15081,7 +15188,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts are reflected in totals[] and line_items[].totals[]",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L142",
      "covered_by": []
@@ -15105,7 +15212,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts appear in discounts.applied with automatic:true and no code field",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L189",
      "covered_by": []
@@ -15117,7 +15224,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Automatic discounts cannot be removed by the platform",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L191",
      "covered_by": []
@@ -15177,7 +15284,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "If a discount has allocations pointing to line items it contributes to items_discount; otherwise (no allocations, or shipping/fees allocations) it contributes to discount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L304-L306",
      "covered_by": []
@@ -15189,7 +15296,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invariant: totals[type=items_discount].amount equals sum of line_items[].totals[type=items_discount].amount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L313-L314",
      "covered_by": []
@@ -15201,7 +15308,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount amounts in discounts.applied are positive integers (value of the discount)",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L319-L320",
      "covered_by": [
@@ -15217,7 +15324,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Discount entries in totals[] are negative (strictly < 0); the sign is schema-enforced",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L320-L321",
      "covered_by": [
@@ -15233,7 +15340,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Invariant: sum of allocations[].amount equals applied_discount.amount",
      "source": "ucp:docs/specification/shopping/extensions/discount.md#L125",
      "covered_by": []
@@ -15343,7 +15450,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "When the buyer_consent capability is active, the buyer object within cart and/or checkout carries a consent field (a map of per-purpose consent decisions, not a flat set of booleans)",
      "source": "ucp:docs/specification/shopping/extensions/buyer-consent.md#L84-L85",
      "covered_by": []
@@ -15707,9 +15814,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "ucp.status is the shape discriminator: 'success' carries the expected payload, 'error' carries error information instead.",
-     "source": "ucp:docs/specification/shopping/checkout/index.md#L491",
+     "source": "ucp:docs/specification/shopping/checkout/index.md#L491-L493",
      "covered_by": []
     },
     {
@@ -15770,7 +15877,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].title is the required primary label that distinguishes the option from its siblings",
      "source": "ucp:docs/specification/shopping/extensions/fulfillment.md#L396",
      "covered_by": []
@@ -15818,7 +15925,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "options[].totals is the required cost breakdown (an array of `total` objects), replacing the old prose name `total` (a nullable scalar)",
      "source": "ucp:docs/specification/shopping/extensions/fulfillment.md#L398",
      "covered_by": []
@@ -16006,7 +16113,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Identity linking uses OAuth 2.0 for authorization (the 'v1 auth mechanism' framing was dropped; direct OAuth 2.0 against the business domain via Discovery is always available, with the Accelerated IdP Flow as an additional OAuth-based fast path).",
      "source": "ucp:docs/specification/common/identity-linking/index.md#L34-L36",
      "covered_by": []
@@ -16960,6 +17067,18 @@
      "covered_by": []
     },
     {
+     "id": "IDL-086",
+     "area": "identity-linking",
+     "keyword": "MUST NOT",
+     "testability": "testable",
+     "status": "gap",
+     "role": "platform",
+     "normative_basis": "sentence",
+     "requirement": "At the token endpoint, platforms MUST NOT treat `error_description` as machine-readable.",
+     "source": "ucp:docs/specification/common/identity-linking/index.md#L631-L633",
+     "covered_by": []
+    },
+    {
      "id": "LOC-001",
      "area": "location",
      "keyword": "MUST",
@@ -17026,7 +17145,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A Location ID selects only the physical entity; it does not determine the interaction mode, guarantee availability, or bind operational terms \u2014 downstream capabilities authoritatively negotiate and revalidate all terms during transaction processing",
      "source": "ucp:docs/specification/common/location/index.md#L69-L71",
      "covered_by": []
@@ -17050,9 +17169,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The exact `00:00`\u2013`23:59` pair represents the entire local civil date (including DST transitions) as a reserved exception to the closing-boundary rule; every pair with equal `opens` and `closes` is otherwise invalid, including `00:00`\u2013`00:00`",
-     "source": "ucp:docs/specification/common/location/index.md#L115",
+     "source": "ucp:docs/specification/common/location/index.md#L117-L118",
      "covered_by": []
     },
     {
@@ -17062,9 +17181,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Intersecting non-identical exception ranges are invalid, including when one range contains another; timed entries with identical bounds can coexist as split shifts, but a full closure stands alone for its bounds",
-     "source": "ucp:docs/specification/common/location/index.md#L138",
+     "source": "ucp:docs/specification/common/location/index.md#L137-L138",
      "covered_by": []
     },
     {
@@ -17230,9 +17349,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "pseudocode",
      "requirement": "For any candidate Location, every explicit structured constraint is conjunctive: distance AND serves AND every supplied filters.* predicate",
-     "source": "ucp:docs/specification/common/location/search.md#L63",
+     "source": "ucp:docs/specification/common/location/search.md#L64-L66",
      "covered_by": []
     },
     {
@@ -18111,7 +18230,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A resolved-but-unfetchable profile (timeout/non-2xx) maps to profile_unreachable, HTTP 424.",
      "source": "ucp:docs/specification/overview/index.md#L1860",
      "covered_by": []
@@ -18123,7 +18242,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A fetched profile that is not valid JSON or violates schema maps to profile_malformed, HTTP 422.",
      "source": "ucp:docs/specification/overview/index.md#L1861",
      "covered_by": []
@@ -18135,7 +18254,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A request whose platform profile URL is malformed, MISSING, or unresolvable is rejected with invalid_profile_url (REST 400 / MCP -32001)",
      "source": "ucp:docs/specification/overview/index.md#L1859",
      "covered_by": []
@@ -18240,9 +18359,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
-     "source": "ucp:docs/specification/shopping/order/index.md#L125",
+     "source": "ucp:docs/specification/shopping/order/index.md#L125-L126",
      "covered_by": []
     },
     {
@@ -19857,7 +19976,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Businesses MUST validate handler_id before processing (ensure handler is in the advertised set)",
      "source": "ucp:docs/specification/overview/index.md#L2903",
      "covered_by": []
@@ -20939,7 +21058,7 @@
      "role": "business",
      "normative_basis": null,
      "requirement": "`ucp.request_constraints` MUST be used only in authoritative operation responses; it has no effect in discovery profiles or operation requests",
-     "source": "ucp:docs/specification/overview/index.md#L187",
+     "source": "ucp:docs/specification/overview/index.md#L187-L188",
      "covered_by": []
     },
     {
@@ -20949,9 +21068,9 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A submitted request is valid under Request Constraints only if it satisfies the resolved request schema AND every object selected by Request Constraints satisfies the corresponding Constraint Expression; Request Constraints can only narrow the resolved schema, never make an otherwise-rejected request valid",
-     "source": "ucp:docs/specification/overview/index.md#L192",
+     "source": "ucp:docs/specification/overview/index.md#L194-L196",
      "covered_by": []
     },
     {
@@ -20973,9 +21092,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "The Constraint Expression grammar does not admit a `ucp` member/key",
-     "source": "ucp:docs/specification/overview/index.md#L220",
+     "source": "ucp:docs/specification/overview/index.md#L220-L221",
      "covered_by": []
     },
     {
@@ -20985,9 +21104,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Within a Constraint Expression, sibling members (`required`, `properties`, `anyOf`) at the same Object Constraint position all apply together; `anyOf` does not narrow, override, or replace its siblings, and each `anyOf` branch is evaluated against the same selected object and cannot itself carry `path`",
-     "source": "ucp:docs/specification/overview/index.md#L234",
+     "source": "ucp:docs/specification/overview/index.md#L234-L236",
      "covered_by": []
     },
     {
@@ -21105,9 +21224,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Each authoritative resource response supplies the Request Constraints set for the next request to that resource; the following authoritative response's set replaces the prior set, and omitting request_constraints clears the set",
-     "source": "ucp:docs/specification/overview/index.md#L338",
+     "source": "ucp:docs/specification/overview/index.md#L338-L341",
      "covered_by": []
     },
     {
@@ -21117,9 +21236,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Invalid request_constraints values in a new set MUST NOT fall back to preserving stale values from a prior response, and sets MUST NOT be merged by path across responses",
-     "source": "ucp:docs/specification/overview/index.md#L341",
+     "source": "ucp:docs/specification/overview/index.md#L341-L342",
      "covered_by": []
     },
     {
@@ -21131,7 +21250,7 @@
      "role": "business",
      "normative_basis": null,
      "requirement": "A response containing an authoritative resource MUST supply its Request Constraints set even when it reports an application error; a response without an authoritative resource supplies no set",
-     "source": "ucp:docs/specification/overview/index.md#L348",
+     "source": "ucp:docs/specification/overview/index.md#L348-L350",
      "covered_by": []
     },
     {
@@ -21141,9 +21260,9 @@
      "testability": "manual",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Request Constraints add no new outcome or error code; passing schema + Request Constraints validation establishes only schema validity, and the containing operation's existing outcome/error contract (including messages) continues to govern submitted-request and runtime outcomes",
-     "source": "ucp:docs/specification/overview/index.md#L362",
+     "source": "ucp:docs/specification/overview/index.md#L362-L363",
      "covered_by": []
     },
     {
@@ -21153,7 +21272,7 @@
      "testability": "testable",
      "status": "check",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On a duplicate Idempotency-Key request whose payload does NOT match the original, the business MUST reject with 409 Conflict (REST) / -32000 (MCP) and MUST NOT execute the request",
      "source": "ucp:docs/specification/signatures.md#L834",
      "covered_by": [
@@ -21381,7 +21500,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "The algorithm is derived from the key's kty/crv fields in the JWK; alg is NOT included in Signature-Input parameters.",
      "source": "ucp:docs/specification/signatures.md#L124-L125",
      "covered_by": []
@@ -21409,7 +21528,7 @@
      "testability": "testable",
      "status": "check",
      "role": "both",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Public keys are published in the signer's UCP profile; the publishing contract and the verifier's key-list lookup rule (which key list to read per resolution mechanism) are specified in Profile Structure and Key Discovery (overview/index.md), rather than a single self-contained signing_keys[] statement.",
      "source": "ucp:docs/specification/signatures.md#L213-L217",
      "covered_by": [
@@ -21461,7 +21580,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Content-Digest header is required when a request/response has a body.",
      "source": "ucp:docs/specification/signatures.md#L404,L407",
      "covered_by": []
@@ -21473,7 +21592,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "Signature-Input and Signature headers are required on requests and responses.",
      "source": "ucp:docs/specification/signatures.md#L402-L403",
      "covered_by": []
@@ -21485,7 +21604,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include @method, @authority, and @path (all Required).",
      "source": "ucp:docs/specification/signatures.md#L430-L432",
      "covered_by": []
@@ -21497,7 +21616,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST request signed components MUST include content-digest and content-type when the request has a body.",
      "source": "ucp:docs/specification/signatures.md#L437-L438,L448",
      "covered_by": []
@@ -21509,7 +21628,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "idempotency-key MUST be a signed component for POST, PUT, DELETE, PATCH requests.",
      "source": "ucp:docs/specification/signatures.md#L436,L446",
      "covered_by": []
@@ -21521,7 +21640,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "@query MUST be a signed component if the request has query parameters.",
      "source": "ucp:docs/specification/signatures.md#L433,L440",
      "covered_by": []
@@ -21533,7 +21652,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "ucp-agent MUST be a signed component if the UCP-Agent header is present.",
      "source": "ucp:docs/specification/signatures.md#L434,L442",
      "covered_by": []
@@ -21557,7 +21676,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components use @status instead of @method (Required).",
      "source": "ucp:docs/specification/signatures.md#L539,L545",
      "covered_by": []
@@ -21569,7 +21688,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "table",
      "requirement": "REST response signed components MUST include content-digest and content-type if the response has a body.",
      "source": "ucp:docs/specification/signatures.md#L546-L547,L549",
      "covered_by": []
@@ -21581,7 +21700,7 @@
      "testability": "manual",
      "status": "gap",
      "role": "platform",
-     "normative_basis": null,
+     "normative_basis": "definition",
      "requirement": "Idempotency-Key must have minimum 128 bits of entropy (e.g., UUID v4, 22+ char alphanumeric).",
      "source": "ucp:docs/specification/signatures.md#L830",
      "covered_by": []
@@ -21593,7 +21712,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "Server storage of idempotency keys must be a minimum of 24 hours, recommended 48 hours.",
      "source": "ucp:docs/specification/signatures.md#L832",
      "covered_by": []
@@ -21605,7 +21724,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On idempotency storage failure, fail closed (reject request with 503).",
      "source": "ucp:docs/specification/signatures.md#L835",
      "covered_by": []
@@ -21617,7 +21736,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "On duplicate idempotency key with a matching payload, return the cached response and do not re-execute.",
      "source": "ucp:docs/specification/signatures.md#L833",
      "covered_by": []
@@ -21641,7 +21760,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_missing maps to HTTP 401 (required signature header/field not present).",
      "source": "ucp:docs/specification/signatures.md#L922",
      "covered_by": []
@@ -21653,7 +21772,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "signature_invalid maps to HTTP 401 (signature verification failed).",
      "source": "ucp:docs/specification/signatures.md#L923",
      "covered_by": []
@@ -21665,7 +21784,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "key_not_found maps to HTTP 401 (key ID not found in signer's published key set).",
      "source": "ucp:docs/specification/signatures.md#L924",
      "covered_by": []
@@ -21677,7 +21796,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "digest_mismatch maps to HTTP 400 (body digest doesn't match Content-Digest header).",
      "source": "ucp:docs/specification/signatures.md#L925",
      "covered_by": []
@@ -21689,7 +21808,7 @@
      "testability": "needs-receiver",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "algorithm_unsupported maps to HTTP 400 (signature algorithm not supported).",
      "source": "ucp:docs/specification/signatures.md#L926",
      "covered_by": []
@@ -21989,7 +22108,7 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A zero available balance on an open-amount instrument is a valid $0 contribution, not a failure",
      "source": "ucp:docs/specification/payment/extensions/split-payments.md#L158",
      "covered_by": []
@@ -22241,9 +22360,9 @@
      "testability": "testable",
      "status": "gap",
      "role": "business",
-     "normative_basis": null,
+     "normative_basis": "inferred",
      "requirement": "A later Checkout response based on server-side provider state remains authoritative regardless of any 3DS surface notification",
-     "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230",
+     "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230-L231",
      "covered_by": []
     },
     {
