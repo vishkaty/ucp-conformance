@@ -106,7 +106,16 @@ def run_version(ver, apply=False):
                 continue
             stats["rows"] += 1
             a = adj.get((ver, r["id"]))
-            if r.get("normative_basis") and not (a and a["basis"] != r["normative_basis"]):
+            # A row is in step only when BOTH its basis and its justification match the
+            # adjudication. Until 2026-12-18 this tested the basis alone, so a justification
+            # REVISED in the record never reached the register: 5 of 213 adjudicated rows had
+            # drifted and no gate saw it (verify_register.adjudication_drift_errors now does).
+            # Suffix, not equality: the `[<batch>] ` prefix names whichever batch last wrote
+            # the row and is deliberately not a history.
+            in_step = (not a) or (a["basis"] == r.get("normative_basis")
+                                  and (r.get("normative_basis_justification") or "")
+                                  .endswith(a["justification"]))
+            if r.get("normative_basis") and in_step:
                 stats["already"] += 1
                 continue
             if a:
