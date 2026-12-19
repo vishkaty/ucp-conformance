@@ -1,0 +1,54 @@
+# The private ops/ tree must never be carried by this PUBLIC repository.
+#
+# WHY A WORKFLOW OF ITS OWN. conformance.yml decides whether to run anything by
+# matching the changed files against a watched list, and that list does not include
+# ops/; its push paths filter does not list ops/** either. So a pull request whose
+# only changes are under ops/ short circuits with no gate executed, and the push of
+# that merge does not start the workflow at all. The leak path with the worst
+# consequence, a merge performed on GitHub, is exactly the one that would slip
+# through. This workflow therefore carries NO paths filter and no scope step: it runs
+# on every push and every pull request, takes seconds, and needs no change to the
+# watched list.
+#
+# fetch-depth: 0 is load bearing, not a default. The gate's third listing walks every
+# commit reachable from any ref, and a default checkout is depth 1 with one branch and
+# no tags, which would make that listing report 0 for history it never looked at. The
+# 2026-12-18 incident was a leak on a pushed TAG with the index and HEAD clean
+# throughout, so the ref walk is the half that matters and a shallow checkout would
+# make this workflow decorative. The gate prints its ref count and says so when the
+# clone is shallow, so a vacuous run is visible rather than silently green.
+name: private-tree
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-tree-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  private-tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # The gate itself. No dependencies beyond git and the standard library, which is
+      # why it can live in a workflow this small.
+      - name: private-tree gate
+        run: python3 conformance/ci/private_tree_gate.py
+
+      # The gate's own kill tests, so a gate that cannot fail cannot pass here either.
+      - name: private-tree selftest
+        run: python3 conformance/ci/private_tree_gate.py --selftest

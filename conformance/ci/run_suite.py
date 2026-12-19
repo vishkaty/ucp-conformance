@@ -656,6 +656,22 @@ def gates(server, require_server=False):
         ("attribution-hook", _py(ROOT / "conformance" / "ci" / "attribution_hook_gate.py"), None, (2,)),
         ("attribution-selftest", _py(ROOT / "conformance" / "ci" / "attribution_hook_gate.py", "--selftest"),
          None, ()),
+        # PRIVATE TREE: this public repo must not carry ops/, the separate private repo
+        # mounted here holding the register, the decision records and the filing notes.
+        # Hooks refuse to commit it and to push it, but a pre-commit hook does not run on
+        # a merge, cherry-pick, rebase, fast-forward, --amend, --no-verify or a GitHub
+        # merge, and each of those 7 was shown on 2026-12-18 to land an ops path with that
+        # hook active. This gate reads 3 listings: the index, HEAD, and every commit
+        # reachable from any ref. The third is the one that matters, and it exists because
+        # of the 2026-12-18 tag leak, where the index and HEAD were clean the whole time
+        # and the leak lived only on a pushed TAG. It has no skip code, so when the suite
+        # runs it, it runs; whether CI runs it at all is decided by the workflow scope
+        # step, which is why .github/workflows/private-tree.yml carries no paths filter.
+        # The selftest reproduces the tag leak and excises each predicate against the leak
+        # only that predicate can see, so both are provably load bearing.
+        ("private-tree", _py(ROOT / "conformance" / "ci" / "private_tree_gate.py"), None, ()),
+        ("private-tree-selftest", _py(ROOT / "conformance" / "ci" / "private_tree_gate.py", "--selftest"),
+         None, ()),
         # the branch-level attribution net (D4-15): ops/tools/filing_lint.py greps the unpushed
         # range of every local branch of every repo in ops/tools/repos.json (own repos since
         # 2026-09-10, upstream-bound forks at any date) and lints ops/filings/. Hermetic
