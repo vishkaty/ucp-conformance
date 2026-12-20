@@ -6,7 +6,7 @@
     "main_commit": "836b0228d19a4a64af8930c6b70c0e581c09b20b",
     "main_note": "python-sdk main at 2026-09-11 (2026-09-04T14:38:23Z), 6 commits past the tag: #89 (JWK conditionals + unit.json scale pin), #91 (maxProperties family), #93 (discriminator array item retyping), #94 (capability role schemas from dotted defs), #95 docs, #96 (dependentRequired). No PyPI cut yet — packet (b) of D4-14 asks.",
     "pypi_latest_observed": "20260825.0.0",
-    "pypi_latest_observed_note": "PyPI latest read from the ucp-sdk JSON API on 2026-12-08: 20260825.0.0, uploaded 2026-12-04T10:00:15Z, superseding 0.5.0 of 2026-08-27. This field is what validate_dual_oracle judges `expires_on.pypi_ucp_sdk_gt` against. It must NOT be the tag venv version: the venv is built as ucp-sdk==pypi_pin and the gate hard-fails on any drift, so a threshold equal to pypi_pin could never be exceeded and the acknowledgements could never expire. That is why the 2026-12-04 release passed unnoticed. Refresh this when the moving clock below fires."
+    "pypi_latest_observed_note": "PyPI latest read from the ucp-sdk JSON API on 2026-12-08: 20260825.0.0, uploaded 2026-12-04T10:00:15Z, superseding 0.5.0 of 2026-08-27. This field is what validate_dual_oracle judges `expires_on.pypi_ucp_sdk_gt` against. It must NOT be the tag venv version: the venv is built as ucp-sdk==pypi_pin and the gate hard-fails on any drift, so a threshold equal to pypi_pin could never be exceeded and the acknowledgements could never expire. That is why the 2026-12-04 release passed unnoticed. Refresh this when the moving clock below fires. RE-READ 2026-12-20 (moving clock fired): PyPI latest is still 20260825.0.0, uploaded 2026-12-04T10:00:15Z, 11 releases, so this field is unchanged and the threshold has not been exceeded. All seven entries were re-derived at that cut on the same day rather than re-dated on the strength of the version string alone."
   },
   "drops": [
     {
@@ -20,7 +20,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-20",
+      "review_by": "2027-01-13",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -29,10 +29,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -46,7 +46,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-21",
+      "review_by": "2027-01-14",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -55,10 +55,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -72,7 +72,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-22",
+      "review_by": "2027-01-15",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -81,10 +81,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -98,7 +98,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-23",
+      "review_by": "2027-01-16",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -107,10 +107,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -124,7 +124,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-24",
+      "review_by": "2027-01-17",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -133,10 +133,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -150,7 +150,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-25",
+      "review_by": "2027-01-18",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -159,10 +159,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     },
     {
@@ -177,7 +177,7 @@
       "versions": [
         "2026-08-25"
       ],
-      "review_by": "2026-12-26",
+      "review_by": "2027-01-19",
       "spec_pin": "cd78fb38",
       "clock_tier": "moving",
       "tag_accepts": true,
@@ -186,10 +186,10 @@
         "pypi_ucp_sdk_gt": "20260825.0.0"
       },
       "rederived": {
-        "on": "2026-12-08",
-        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04)",
-        "result": "still accepted at the new cut",
-        "method": "the payload was validated through the published models in an isolated venv installed from PyPI; the 0.5.0 control run reproduced the documented 7 of 7 baseline first, and all 5 corpus controls still accept at both cuts"
+        "on": "2026-12-20",
+        "cut": "PyPI ucp-sdk 20260825.0.0 (2026-12-04), unchanged since the previous derivation",
+        "result": "still accepted at the unchanged cut",
+        "method": "re-read PyPI on 2026-12-20 through the curl transport sources_age.py uses (urllib raises CERTIFICATE_VERIFY_FAILED on this framework Python): latest is still 20260825.0.0 of 2026-12-04T10:00:15Z across 11 releases, so the cut has not moved since the 2026-12-08 derivation and expires_on.pypi_ucp_sdk_gt has still not fired; sources_age.py --check agrees independently, exit 0. All 7 drop payloads and all 5 corpus controls were then validated at BOTH cuts side by side, the pinned 0.5.0 tag venv and an isolated venv built at 20260825.0.0 outside conformance/.sdk-venvs, through pydantic TypeAdapter so that a model class and a type alias are judged the same way an implementer judges them. All 12 items behave identically at the two cuts: every drop still accepted, every control still accepted, so tag_accepts holds for all 7 and no entry is due for retirement. python-sdk#103 (merged 2026-11-18, remove postprocess_models.py and emit pure OOTB Pydantic DTOs) collapsed the 228-module per-schema tree into one flat ucp_sdk.models.schemas._generated module, so every model path was translated by name. ON THE FULFILLMENT TARGET, recorded because the verdict depends on it: at 0.5.0 exactly 1 class across 228 modules carries a destinations field, at this cut 5 of 287 do, and FulfillmentMethod is now a TypeAliasType union of PickupMethod, ShippingMethod and FulfillmentMethodBase carrying NO discriminator. Validated against the variants alone, both fulfillment drops are REJECTED at this cut; validated against the union, which is the name correspondent of the pinned class and what an implementer actually gets, both are accepted, because the permissive base sits in the union as a fallback member and swallows what the variants reject. The entries therefore stand. A field-set comparison alone does NOT identify the target here: 4 classes at this cut carry the exact 6-field set of the pinned class."
       }
     }
   ]
