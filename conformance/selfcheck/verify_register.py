@@ -240,6 +240,69 @@ def basis_errors(rows, ver, queued_ids, signed_ids):
     return errs
 
 
+# D2-11a: the register copy of an adjudicated basis must AGREE with the adjudication of
+# record. `requirements/normative_basis_adjudications.json` is the record; the register row
+# carries a `[<batch>] ` prefixed copy that assign_normative_basis.py writes (its L117).
+# That tool skips any row whose basis already matches (its L109), so a justification REVISED
+# in the record never reaches the register and a justification AMENDED on the register never
+# reaches the record — and until this gate existed both directions were invisible. Measured
+# on 2026-12-18 against 213 adjudications: 208 agreed and 5 had drifted, in two shapes.
+# Record ahead of register: CHK-017 and RC-023 at 2026-08-25, revised in place. Register
+# ahead of record: TDS-001 and SPL-004 at 2026-08-25, each carrying a `[2026-09-30 F5-G4]`
+# anchor-correction block that the record never received — so an `--apply` run would have
+# DELETED a published correction. The text is compared by suffix, not equality, because the
+# prefix names whichever batch was current when the row was last written and is not history.
+ADJUDICATIONS = REQ_DIR / "normative_basis_adjudications.json"
+ADJ_PREFIX = re.compile(r"^\[[^\]]+\] ")
+
+
+def _adjudications():
+    """{(version, id): {basis, justification}} from the adjudication record."""
+    if not ADJUDICATIONS.exists():
+        return {}
+    doc = json.loads(ADJUDICATIONS.read_text(encoding="utf-8"))
+    return {(a["version"], a["id"]): a for a in doc.get("adjudications", [])}
+
+
+def adjudication_drift_errors(rows, ver, adj):
+    """A register row that an adjudication rules must carry that adjudication's `basis`
+    and its justification text verbatim, behind a `[<batch>] ` prefix. Drift in either
+    direction is a failure: the record and the published register disagree about why a
+    MUST is a MUST, and a human sign-off re-reads the record while a consumer reads the
+    register."""
+    errs = []
+    for r in _mandatory_at(rows, ver):
+        a = adj.get((ver, r.get("id")))
+        if not a:
+            continue
+        rid, rj = r.get("id"), r.get("normative_basis_justification")
+        if r.get("normative_basis") != a["basis"]:
+            errs.append(f"{rid}: register basis {r.get('normative_basis')!r} but the adjudication "
+                        f"of record rules {a['basis']!r} (run requirements/tools/"
+                        f"assign_normative_basis.py --apply)")
+            continue
+        if rj is None:
+            errs.append(f"{rid}: adjudicated `{a['basis']}` but the register row carries no "
+                        f"`normative_basis_justification` (run requirements/tools/"
+                        f"assign_normative_basis.py --apply)")
+            continue
+        if not ADJ_PREFIX.match(rj):
+            errs.append(f"{rid}: `normative_basis_justification` does not open with a "
+                        f"`[<batch>] ` prefix, so the batch that ruled it is unnamed")
+            continue
+        if not rj.endswith(a["justification"]):
+            body, rec = ADJ_PREFIX.sub("", rj, count=1), a["justification"]
+            # Report the first differing offset as well as the lengths: a same-length
+            # reword reports a bare +0, which says they differ and nothing about where.
+            at = next((i for i, (x, y) in enumerate(zip(body, rec)) if x != y), min(len(body), len(rec)))
+            errs.append(f"{rid}: the register justification and the adjudication of record "
+                        f"DISAGREE ({len(body)} chars on the register, {len(rec)} in the record, "
+                        f"{len(body) - len(rec):+d}; first differ at offset {at}). Decide which "
+                        f"text is authoritative before running --apply: it overwrites the register "
+                        f"from the record and would discard a register-only amendment")
+    return errs
+
+
 # B6 (W1 review V4): the normative_basis review queue is an EXEMPTION register — it is the
 # only thing that makes a null `normative_basis` acceptable to this gate — so it carries the
 # standard expiry clock (PLAN-v3 §7 step 8; decision 23 / D2-19 two-tier rule). Its truth
@@ -584,7 +647,8 @@ def main(argv):
             if bqf.exists() else []
         if qclock:
             bqueue = set()
-        berrs = qclock + basis_errors(vrows, ver, bqueue, _signed_basis_ids(ver))
+        berrs = qclock + basis_errors(vrows, ver, bqueue, _signed_basis_ids(ver)) \
+            + adjudication_drift_errors(vrows, ver, _adjudications())
         for e in berrs:
             print(f"  FAIL  BASIS {ver}: {e}")
         role_fails += len(berrs)
@@ -630,11 +694,72 @@ def selftest():
 
     bad += _selftest_roles()
     bad += _selftest_normative_basis()
+    bad += _selftest_adjudication_drift()
     bad += _selftest_basis_signoff_declaration()
     bad += _selftest_review_basis_span()
 
     print(f"\nverify_register selftest: {'PASS' if not bad else f'FAIL ({bad} case(s))'}")
     return 1 if bad else 0
+
+
+def _selftest_adjudication_drift():
+    """D2-11a: the register copy of an adjudicated basis must agree with the adjudication
+    of record, in BOTH directions. Hermetic. The four arms are the four ways the copy can
+    disagree; the two pass cases are an agreeing row and a row no adjudication rules.
+    Found by test on 2026-12-18, when 5 of 213 adjudicated rows had drifted with every
+    gate green: 2 because the record was revised in place and the register never got it,
+    2 because a 2026-09-30 anchor correction was appended to the register and the record
+    never got it, and 1 from that session's own rehome."""
+    bad = 0
+    V = "2026-08-25"
+    def case(name, ok, detail=""):
+        print(f"  {'✓' if ok else '✗'} drift: {name}" + ("" if ok else f"  <-- {detail}"))
+        return 0 if ok else 1
+    TXT = "Ruled `inferred` on the binding row; the sibling claim is held."
+    adj = {(V, "ZZZ-201"): {"basis": "inferred", "justification": TXT},
+           (V, "ZZZ-202"): {"basis": "inferred", "justification": TXT},
+           (V, "ZZZ-203"): {"basis": "inferred", "justification": TXT},
+           (V, "ZZZ-204"): {"basis": "inferred", "justification": TXT},
+           (V, "ZZZ-205"): {"basis": "inferred", "justification": TXT},
+           (V, "ZZZ-206"): {"basis": "definition", "justification": TXT}}
+    rows = [
+        # agrees behind a [batch] prefix -> passes
+        {"id": "ZZZ-201", "keyword": "MUST", "versions": [V], "normative_basis": "inferred",
+         "normative_basis_justification": f"[batch-a] {TXT}"},
+        # same length, one word reworded -> text-drift arm
+        {"id": "ZZZ-202", "keyword": "MUST", "versions": [V], "normative_basis": "inferred",
+         "normative_basis_justification": f"[batch-a] {TXT.replace('the sibling', 'its sibling')}"},
+        # register carries an appended amendment the record never got -> text-drift arm
+        {"id": "ZZZ-203", "keyword": "MUST", "versions": [V], "normative_basis": "inferred",
+         "normative_basis_justification": f"[batch-a] {TXT} [2026-09-30] Anchor corrected."},
+        # no [batch] prefix -> prefix arm
+        {"id": "ZZZ-204", "keyword": "MUST", "versions": [V], "normative_basis": "inferred",
+         "normative_basis_justification": TXT},
+        # no justification at all -> absent arm
+        {"id": "ZZZ-205", "keyword": "MUST", "versions": [V], "normative_basis": "inferred"},
+        # register basis disagrees with the record -> basis-mismatch arm
+        {"id": "ZZZ-206", "keyword": "MUST", "versions": [V], "normative_basis": "inferred",
+         "normative_basis_justification": f"[batch-a] {TXT}"},
+        # no adjudication rules it -> not this gate's business
+        {"id": "ZZZ-207", "keyword": "MUST", "versions": [V], "normative_basis": "sentence"},
+    ]
+    try:
+        errs = adjudication_drift_errors(rows, V, adj)
+    except NameError as e:
+        errs = f"NameError: {e}"
+    fails = {i for i in (f"ZZZ-20{n}" for n in range(1, 8)) if isinstance(errs, list) and any(i in e for e in errs)}
+    ok = fails == {"ZZZ-202", "ZZZ-203", "ZZZ-204", "ZZZ-205", "ZZZ-206"}
+    bad += case("reword / register-only amendment / no prefix / absent / basis mismatch FAIL; "
+                "agreeing row and unadjudicated row pass", ok, f"flagged {sorted(fails)} — {repr(errs)[:200]}")
+    # the reword is same-length, so the char delta is +0 and the offset is what locates it
+    reword = next((e for e in errs if "ZZZ-202" in e), "") if isinstance(errs, list) else ""
+    bad += case("a same-length reword reports the first differing offset, not a bare +0",
+                "first differ at offset" in reword and "+0" in reword, repr(reword)[:200])
+    # and the record of this very repo must agree with its own register
+    live = _adjudications()
+    bad += case("the shipped adjudication record is non-empty and keyed (version, id)",
+                bool(live) and all(isinstance(k, tuple) and len(k) == 2 for k in live), f"{len(live)} entries")
+    return bad
 
 
 def _selftest_normative_basis():

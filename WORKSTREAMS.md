@@ -73,8 +73,11 @@ point this file gains a row per lane again.
 | 2026-12-11 | stable docs pass 90 days | `docs-steward` | S4 |
 | 2026-12-12 | the two acknowledged tag moves expire | `sources-age` | S9 |
 | 2026-12-15 | decision 1c checkpoint on `replay_mode.json` | `expiry-clocks` | S11 |
-| 2026-12-20 to 12-26 | the 7 `known_sdk_drops` clocks, staggered; re-derived to 20260825.0.0 on 2026-12-08 and the expiry rule made able to fire (decision 62), so the next PyPI cut past that version reds this | `dual-oracle` | S3 |
+| 2026-12-22 | **THE NEXT RED, and it is owner-only.** `normative-basis-adjudication-2026-12-07` carries `sample.human_review.status: pending` with `due: 2026-12-21`, and `verify_review_signoffs.py:87` tests `date.fromisoformat(due) < today`, so it reds from 12-22. Only the owner can discharge it | `review-signoff` | S2 |
+| 2026-12-27 | 2 `register_completeness_waivers` scope_exclusions rows (`review_by` 2026-12-26); the next `expiry-clocks` red specifically, NOT the next red overall. Measured 2026-12-20 over that one gate: `validate_expiry_clocks.py --today 2026-12-26` exits 0, `--today 2026-12-27` exits 1 on scope_exclusions[12] and [15] | `expiry-clocks` | S3 |
 | 2026-12-31 | decision 1c `report_until`, tied to ucp#782 | `seqfuzz` | S1, S11 |
+| 2026-12-31 | 17 entries expired cumulatively (150 by 2027-01-12), across registers | `expiry-clocks` | S3 |
+| 2027-01-13 to 01-19 | the 7 `known_sdk_drops` clocks, staggered one per day; re-derived at the UNCHANGED 20260825.0.0 cut on 2026-12-20 (4ddc98c), all 7 drops and 5 controls identical at both cuts, so 0 retired. `expires_on` still fires separately on the next PyPI cut past that version, which is the `dual-oracle` hand | `expiry-clocks` | S3 |
 
 ## Standing rules that apply to every row
 
