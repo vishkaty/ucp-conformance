@@ -10,11 +10,21 @@ verified against; that key is the point of this page.
 > implementation of the moving chain layer (see
 > `conformance/testbed/README.md` for the full doctrine).
 
-## Version key — set 2026-07 (current)
+## Version key: set 2026-07 (the only set; a successor is DUE)
+
+> **The chain draft this set keys to has been replaced.** Measured 2026-12-20
+> against the IETF datatracker API: `draft-gco-oauth-delegate-sd-jwt` is in state
+> `Replaced` and was superseded on 2026-10-30 by
+> `draft-ietf-oauth-delegate-sd-jwt-00`, adopted into the OAuth working group.
+> Under the change policy below that means a **new keyed set is due**, and this
+> set is not it. Set 2026-07 remains a correct permanent record of what its pins
+> produced on the wire; it is simply no longer keyed to a live revision, so read
+> it as history rather than as current interop. Nothing here has been re-pointed
+> at the new revision, because mutating a keyed set is what the policy forbids.
 
 | Layer | Pinned revision |
 | --- | --- |
-| Delegate SD-JWT chain draft | `draft-gco-oauth-delegate-sd-jwt-00` |
+| Delegate SD-JWT chain draft | `draft-gco-oauth-delegate-sd-jwt-00` (**Replaced**, see above) |
 | AP2 reference implementation | `google-agentic-commerce/AP2` @ `e1ea56d` |
 | UCP spec | `2026-04-08` @ `a25a4a24` (the suite pin since the 2026-09-11 re-pin, decision 3; the vectors were generated at `a2d8bf0b`, and the single commit between the two pins touches only the loyalty and discount documents, no AP2 or payment file, so the vector set is keyed to the pin it was verified against) |
 | Frozen standards under the chain | RFC 9901 (SD-JWT), RFC 8785 (JCS), RFC 7515 (JWS) |

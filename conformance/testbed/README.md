@@ -7,7 +7,10 @@ with or endorsed by the AP2/UCP maintainers. Not a certification.**
 This lane is deliberately kept **separate from the locked merchant conformance
 suite** (the 193-check register) and does **not** contribute to that denominator.
 AP2 mandates are a delegate-SD-JWT chain defined by a **moving IETF draft**
-(`draft-gco-oauth-delegate-sd-jwt-00`), so this lane follows the interop discipline
+(`draft-gco-oauth-delegate-sd-jwt-00`, the revision the current keyed set was
+generated against; measured 2026-12-20 it is **Replaced** and superseded by
+`draft-ietf-oauth-delegate-sd-jwt-00` in the OAuth working group, so a new keyed
+set is due), so this lane follows the interop discipline
 of W3C Web Platform Tests and the QUIC interop matrix rather than issuing conformance
 verdicts on a spec that isn't frozen.
 
