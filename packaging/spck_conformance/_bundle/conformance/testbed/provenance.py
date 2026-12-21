@@ -12,7 +12,16 @@ INTEROP OBSERVATION against a pinned reference, never a verdict on anyone's impl
 """
 
 # The moving normative source for the delegate-chain semantics.
+# This names the revision the CURRENT keyed set was generated and verified
+# against, so it is provenance and is NOT re-pointed when the draft moves: a keyed
+# set is a permanent record of what its pins produced (docs/ap2-vectors.md change
+# policy). Measured 2026-12-20 against the IETF datatracker API: this revision is
+# in state "Replaced" and was superseded on 2026-10-30 by DRAFT_SUPERSEDED_BY
+# below, adopted into the OAuth working group. A NEW keyed set against that
+# revision is therefore due; until it exists this constant stays as it is.
 DRAFT = "draft-gco-oauth-delegate-sd-jwt-00"
+DRAFT_STATE = "Replaced"
+DRAFT_SUPERSEDED_BY = "draft-ietf-oauth-delegate-sd-jwt-00"
 
 # The reference implementation we pin as the oracle for the moving layer.
 # It is a FIXTURE, not a subject under test — its own behavior is never rendered
