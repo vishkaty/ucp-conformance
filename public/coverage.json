@@ -14162,7 +14162,7 @@
      "status": "check",
      "role": "business",
      "normative_basis": null,
-     "requirement": "Complete Checkout response is the checkout object; when completion finishes synchronously status is completed and order is populated with id and permalink_url, when accepted for async processing status is complete_in_progress and order is absent",
+     "requirement": "Complete Checkout response is the checkout object; when completion finishes synchronously status is completed and the order field is present, providing identifiers such as id and permalink_url",
      "source": "ucp:docs/specification/shopping/checkout/index.md#L1094-L1099",
      "covered_by": [
       "merchant_checks.py"
@@ -21057,7 +21057,7 @@
      "status": "gap",
      "role": "business",
      "normative_basis": null,
-     "requirement": "`ucp.request_constraints` MUST be used only in authoritative operation responses; it has no effect in discovery profiles or operation requests",
+     "requirement": "`ucp.request_constraints` is used only in authoritative operation responses and has no effect in discovery profiles or operation requests",
      "source": "ucp:docs/specification/overview/index.md#L187-L188",
      "covered_by": []
     },
@@ -21249,7 +21249,7 @@
      "status": "gap",
      "role": "business",
      "normative_basis": null,
-     "requirement": "A response containing an authoritative resource MUST supply its Request Constraints set even when it reports an application error; a response without an authoritative resource supplies no set",
+     "requirement": "A response without an authoritative resource supplies no Request Constraints set for a following request; a response containing an authoritative resource supplies the set even when it reports an application error",
      "source": "ucp:docs/specification/overview/index.md#L348-L350",
      "covered_by": []
     },

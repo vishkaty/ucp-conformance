@@ -45,16 +45,17 @@ REVIEWED_EQUIVALENT = {
                 "a delta) validates that invariant identically at each version, and is "
                 "reference-gated clean-pass + kill-safe on all three goldens. Verified "
                 "2026-07-03 (spec-truth sweep)."),
-    "CHK-025": ("Same rule, one added branch: 04-08 'Complete Checkout response is the "
-                "checkout object with the order field populated'; 08-25 keeps that "
-                "synchronous outcome (status completed + order populated with id and "
-                "permalink_url) and ADDS the accepted-for-async outcome (status "
-                "complete_in_progress, order absent). The predicate (p_completed -> "
-                "wire_shapes.completion_ok) takes exactly that branch only when "
-                "shapes_for(ctx.version)._async_completion is set, i.e. at 2026-08-25, and "
-                "stays strict-synchronous at 04-08; kills 'set:status=\"incomplete\"' and "
-                "'drop:order' at both versions. Re-read against checkout/index.md#L1094-L1099 "
-                "@ cd78fb38 2026-09-11 (D1-15)."),
+    # CHK-025 was allowlisted here until 2026-12-22, on the ground that 2026-08-25
+    # "keeps that synchronous outcome and ADDS the accepted-for-async outcome". That
+    # entry is now BOTH dead and wrong, so it is removed rather than left as the smell
+    # the stale-entry note below warns about. The 2026-08-25 requirement no longer
+    # carries the async branch: it was narrowed to its quote (L1094-L1099 covers the
+    # synchronous case only, and the complete_in_progress branch is already row
+    # CHK-064), which CONVERGED it with the 2026-04-08 text, so the similarity is now
+    # above THRESHOLD and no allowlist entry is needed. The predicate description in
+    # the old entry was also stale: it named `shapes_for(ctx.version)._async_completion`
+    # as the branch gate, which is still accurate, but the entry implied the register
+    # row asserted both branches, and it no longer does.
 }
 
 

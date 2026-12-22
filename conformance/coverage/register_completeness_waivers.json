@@ -85,8 +85,8 @@
         "2026-04-08"
       ],
       "class": "non-normative-doc",
-      "reason": "An explanatory guide to the tokenization flow. The normative tokenization contract is defined in the payment-handler schemas and the tokenization OpenAPI it links to; the guide's prose keywords restate or contextualize those, and are not an independent normative source for server conformance. NOTE (2026-08-30): the #736/#741 payment refactor's successor file, payment/tokenization.md, is DELIBERATELY NOT given an equivalent 2026-08-25 entry here \u2014 it grew from 4 to 21 MUST/MUST-NOT occurrences, adding real Tokenizer binding/verification obligations (e.g. 'A Tokenizer MUST verify a binding by exact equality...') that read as genuinely new, potentially server/role-observable normative surface, not mere restatement. Left to the 2026-08-25 census (report mode) for L2 extraction/adjudication rather than silently re-excluded.",
-      "review_by": "2026-12-27",
+      "reason": "An explanatory guide to the tokenization flow. The normative tokenization contract is defined in the payment-handler schemas and the tokenization OpenAPI it links to; the guide's prose keywords restate or contextualize those, and are not an independent normative source for server conformance. NOTE (2026-08-30): the #736/#741 payment refactor's successor file, payment/tokenization.md, is DELIBERATELY NOT given an equivalent 2026-08-25 entry here \u2014 it grew from 4 to 21 MUST/MUST-NOT occurrences, adding real Tokenizer binding/verification obligations (e.g. 'A Tokenizer MUST verify a binding by exact equality...') that read as genuinely new, potentially server/role-observable normative surface, not mere restatement. Left to the 2026-08-25 census (report mode) for L2 extraction/adjudication rather than silently re-excluded. [RE-DERIVED 2026-12-22, not re-dated] Re-verified at all 3 pins (806a5b74, dcf7eac7, a25a4a24): the file exists at each and carries 4 MUST/SHALL/REQUIRED lines at each. The reason's claim that the keywords restate the schema contract rather than originate it is CONFIRMED on the text: L102 reads `The tokenizer **MUST** verify binding matches on /detokenize. See [Binding Schema](site:schemas/shopping/types/binding.json).`, a cross reference to the schema that defines it. L194 and L195 are rows of the table at L192 headed `| Requirement | Description |`, and a column headed `Requirement` is NOT one headed `Required` per the owner ruling of 2026-12-06 (DECISIONS row 50, SIG-022). L207 binds a handler AUTHOR publishing a specification document (`your specification document **MUST** include`), which is not a server obligation. This file is NOT under an examples/ directory, so it rests on the restatement ground alone, and that ground was measured rather than assumed.",
+      "review_by": "2027-03-22",
       "spec_pin": {
         "2026-01-11": "806a5b74",
         "2026-01-23": "dcf7eac7",
@@ -127,8 +127,8 @@
         "2026-01-23"
       ],
       "class": "non-normative-doc",
-      "reason": "A worked, illustrative example of a processor-tokenizer payment-handler configuration. Non-normative by spec convention; keywords narrate the example, not server obligations.",
-      "review_by": "2026-12-27",
+      "reason": "A worked, illustrative example of a processor-tokenizer payment-handler configuration. Non-normative by spec convention; keywords narrate the example, not server obligations. [RE-DERIVED 2026-12-22, not re-dated] Re-verified at both pins (a25a4a24, dcf7eac7): the file exists at each and carries 6 MUST/SHALL/REQUIRED lines at each, whose table is headed `| Requirement | Description |` (L305 at 2026-04-08, L286 at 2026-01-23) and NOT `Required`, per the owner ruling of 2026-12-06. Same shape and same ground as scope_exclusions[12] and [15], which were re-derived in the same pass.",
+      "review_by": "2027-03-22",
       "spec_pin": {
         "2026-04-08": "a25a4a24",
         "2026-01-23": "dcf7eac7"
@@ -167,8 +167,8 @@
         "2026-01-11"
       ],
       "class": "non-normative-doc",
-      "reason": "A worked, illustrative example of a business-tokenizer payment handler. Non-normative by spec convention; keywords narrate the example scenario, not independent server obligations.",
-      "review_by": "2026-12-26",
+      "reason": "A worked, illustrative example of a business-tokenizer payment handler. Non-normative by spec convention; keywords narrate the example scenario, not independent server obligations. [RE-DERIVED 2026-12-22, not re-dated] Re-verified against the pinned 2026-01-11 tree at 806a5b74: the file still exists at this path; it carries 6 MUST/SHALL/REQUIRED lines (L169, L217, L236 to L239); L236 to L239 are rows of the table under `## Security Considerations` (L232) whose header row at L234 is `| Requirement | Description |`. A column headed `Requirement` is NOT one headed `Required`: the owner declined that reading on 2026-12-06 (DECISIONS row 50, the SIG-022 ruling), because taking it would widen the `table` class across 496 tables. L169 and L217 narrate this scenario's own design. The exclusion holds on the same ground it was written on.",
+      "review_by": "2027-03-22",
       "spec_pin": "806a5b74",
       "clock_tier": "pin-only"
     },
@@ -200,8 +200,8 @@
         "2026-08-25"
       ],
       "class": "non-normative-doc",
-      "reason": "2026-08-25 successor of docs/specification/examples/platform-tokenizer-payment-handler.md (already scope-excluded for 04-08/01-23/01-11 as versions:\"*\", now stale for this path since the file moved under payment/examples/). A worked, illustrative example of a Platform-side tokenizer configuration; its 12 MUST/MUST NOT lines (mostly a per-example compliance table: 'Compliance (Receivers)', 'Secure transmission', 'Issued to participant', etc.) narrate this one scenario's design choices, not independent normative obligations. Non-normative by spec convention, matching the prior versions' treatment.",
-      "review_by": "2026-12-26",
+      "reason": "2026-08-25 successor of docs/specification/examples/platform-tokenizer-payment-handler.md (already scope-excluded for 04-08/01-23/01-11 as versions:\"*\", now stale for this path since the file moved under payment/examples/). A worked, illustrative example of a Platform-side tokenizer configuration; its 12 MUST/MUST NOT lines (mostly a per-example compliance table: 'Compliance (Receivers)', 'Secure transmission', 'Issued to participant', etc.) narrate this one scenario's design choices, not independent normative obligations. Non-normative by spec convention, matching the prior versions' treatment. [RE-DERIVED 2026-12-22, not re-dated] Re-verified against the pinned 2026-08-25 tree at cd78fb38: the file still exists at this path; the count in this reason is exact, 12 MUST/MUST NOT lines (L153, L183, L443, L503 to L511); and the label this reason quotes is verbatim, `**Compliance (Receivers)**` at L504. L503 to L511 are rows of the table under `## Security Considerations` (L499) whose header row at L501 is `| Requirement | Description |`, and a column headed `Requirement` is NOT one headed `Required` per the owner ruling of 2026-12-06 (DECISIONS row 50, SIG-022). One check made during this re-derivation was WRONG and is recorded so it is not repeated: L503 reads `Compliance (credential provider)`, which looked like the reason citing a label that had changed, until a count over the whole file found `Compliance (Receivers)` present once, at L504. The table carries both rows. The exclusion holds.",
+      "review_by": "2027-03-22",
       "spec_pin": "cd78fb38",
       "clock_tier": "pin-only"
     },
