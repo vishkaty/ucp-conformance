@@ -415,6 +415,164 @@ def _ovr002_case():
     return ok
 
 
+def _call_pred_fallback_case():
+    """_call_pred must still call a predicate whose signature cannot be introspected.
+
+    It reads the parameter count to decide between p(resp) and p(resp, ctx), and catches
+    TypeError/ValueError because not every callable has an introspectable signature (a C
+    builtin, a wrapped or partial object). A stdlib line-coverage trace on 2026-12-22
+    showed that `except` arm unexecuted by any case here, so the fallback could have been
+    broken without a single gate noticing. One callable that raises on introspection
+    proves the arm is live and that the single-argument default is taken."""
+    from engine import Resp, CLEAN
+    import json as _json
+
+    class _NoSignature:
+        """inspect.signature consults __signature__ first, so this raises on inspection."""
+        def __call__(self, resp):
+            return CLEAN
+
+        @property
+        def __signature__(self):
+            raise ValueError("signature unavailable")
+
+    r = Resp(200, {"Content-Type": "application/json"}, _json.dumps({"ok": 1}).encode())
+    try:
+        got = merchant_checks._call_pred(_NoSignature(), r, None)
+        ok = got == CLEAN
+        detail = f"returned {got!r}"
+    except Exception as e:                                   # noqa: BLE001 - the point
+        ok, detail = False, f"{type(e).__name__}: {e}"
+    print(f"  {'✓' if ok else '✗'} call_pred: an un-introspectable predicate is still called "
+          f"with one argument ({detail})")
+    return ok
+
+
+def _chk021_binding_case():
+    """CHK-021 must stop inheriting CHK-025's verdict (normative-basis-adjudication-
+    2026-12-07, FLAG CHECK on CHK-021; docs/LIMITATIONS.md row 30).
+
+    `checkout.complete_order` cites TWO register ids and `kills` splits kill CREDIT
+    between them, but the runner appended ONE status for every id, so a 200 whose status
+    is `incomplete` or `requires_escalation` redded CHK-021 as well as CHK-025.
+    shopping/checkout/index.md L1100-L1107 PERMITS both outcomes and L435-L437 MANDATES
+    `incomplete` when an Action prevents acceptance, so a Business doing exactly what the
+    spec requires was graded as violating the BINDING -- "Complete Checkout places the
+    order via POST /checkout-sessions/{id}/complete" -- which that response satisfies: it
+    was served at that verb and path and answered with a checkout object.
+
+    The adjudication offered two remedies. Relaxing the SHARED predicate was tried twice
+    on 2026-12-22 and withdrawn both times, because the two ids want DIFFERENT verdicts on
+    one response (see the withdrawal note in validate_wire_shapes.py). This is the other
+    remedy, per-id verdicts, which is "one check per id" in substance without churning the
+    check id that killset_lock, reach_report, review_signoffs and expected_skips all key on.
+
+    CHK-025 is deliberately NOT relaxed here: its own requirement carries an async branch
+    outside its quote and is HELD for a requirement rewrite, so its strictness is a
+    separate matter. This case pins only that CHK-021 no longer inherits it."""
+    import json as _json
+    from engine import Resp, CLEAN, DEVIATION, mutate
+    chk = next((c for c in merchant_checks.all_checks() if c.id == "checkout.complete_order"), None)
+    if chk is None:
+        print("  ✗ chk021: check checkout.complete_order not found"); return False
+
+    class _Ctx:
+        version = "2026-08-25"
+        def __getattr__(self, _n):  # the mutation expander reads optional ctx attrs
+            return None
+    ctx = _Ctx()
+
+    def R(body):
+        return Resp(200, {"Content-Type": "application/json"}, _json.dumps(body).encode())
+
+    order = {"id": "ord_1", "permalink_url": "https://m.example/o/1"}
+    completed = R({"id": "co_1", "status": "completed", "order": order})
+    # the response index.md L435-L437 MANDATES when an Action blocks completion; `actions`
+    # is an OBJECT keyed by reverse-domain Action type (common/types/actions.json), which
+    # is the shape the second withdrawn attempt got wrong
+    blocked = R({"id": "co_1", "status": "incomplete",
+                 "actions": {"dev.ucp.common.payment.three_ds_challenge": [{"id": "a1"}]},
+                 "messages": [{"type": "error", "code": "action_required", "content": "3DS",
+                               "severity": "recoverable",
+                               "path": "$.actions['dev.ucp.common.payment.three_ds_challenge'][0]"}]})
+    ok = True
+
+    rids = ["CHK-021", "CHK-025"]
+    def verdicts(resp):
+        shared = merchant_checks._pred(chk, resp, ctx)
+        muts = [merchant_checks._expand_mut(m, ctx) for m in chk.mutations]
+        surv = [m for m in muts if merchant_checks._pred(chk, mutate(resp, m), ctx) != DEVIATION]
+        raw = [r for r, m in zip(chk.mutations, muts) if m in surv]
+        safe = (shared == CLEAN and not surv)
+        st = shared if safe else (shared if shared == DEVIATION else merchant_checks.INCONCLUSIVE)
+        return merchant_checks.per_id_verdicts(chk, resp, ctx, rids, st, safe, raw)
+
+    v = verdicts(completed)
+    both_clean = v["CHK-021"][0] == CLEAN and v["CHK-025"][0] == CLEAN
+    ok &= both_clean
+    print(f"  {'✓' if both_clean else '✗'} chk021: a conformant COMPLETION is clean for both ids "
+          f"(got CHK-021={v['CHK-021'][0]}, CHK-025={v['CHK-025'][0]})")
+
+    v = verdicts(blocked)
+    not_inherited = v["CHK-021"][0] != DEVIATION
+    ok &= not_inherited
+    print(f"  {'✓' if not_inherited else '✗'} chk021: the spec-MANDATED blocked response does NOT "
+          f"red CHK-021 (the binding was served) — got {v['CHK-021'][0]}")
+    still_025 = v["CHK-025"][0] == DEVIATION
+    ok &= still_025
+    print(f"  {'✓' if still_025 else '✗'} chk021: CHK-025 is NOT relaxed by this change "
+          f"(its requirement rewrite is held) — got {v['CHK-025'][0]}")
+
+    # per-id kill credit must survive the split: each id's own declared mutants kill IT.
+    for rid, expect in (("CHK-021", ["status:500", "drop:status"]),
+                        ("CHK-025", ['set:status="incomplete"', "drop:order"])):
+        declared = (chk.kills or {}).get(rid, [])
+        same = sorted(declared) == sorted(expect)
+        killed = []
+        for m in declared:
+            mv = verdicts(mutate(completed, merchant_checks._expand_mut(m, ctx)))
+            killed.append(mv[rid][0] == DEVIATION)
+        allk = all(killed) and same
+        ok &= allk
+        print(f"  {'✓' if allk else '✗'} chk021: {rid} is still killed by its own {len(declared)} "
+              f"declared mutants (declared matches={same}, killed={killed})")
+
+    # THE RUNNER ITSELF must use per_id_verdicts, not just the helper. Removing the call
+    # in run_merchant_checks redded ZERO assertions until this case existed: every
+    # assertion above drives the helper directly, so none of them could see the
+    # production path. A test that cannot fail when the wiring is excised is decoration.
+    # Hermetic, the _kill_safe_report_case pattern: synthetic profile, canned response.
+    import sys as _sys, pathlib as _pathlib
+    _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "checks"))
+    import merchant as _mrep
+    prof = {"ucp": {"version": "2026-04-08",
+                    "capabilities": {"dev.ucp.shopping.order": [
+                        {"version": "2026-04-08", "spec": "s", "schema": "x"}]},
+                    "services": {"dev.ucp.shopping": [
+                        {"version": "2026-04-08", "transport": "rest",
+                         "endpoint": "https://m.example/ucp"}]}}}
+    rctx = _mrep.MerchantCtx("https://m.example", prof, {})
+    probe = R({"id": "co_1", "status": "incomplete"})        # binding served, not completed
+    split = merchant_checks.MCheck(
+        "selfcheck.per_id_split", ["ZZC-001", "ZZC-002"], "MUST",
+        lambda c: probe, merchant_checks.p_completed,
+        ["status:500", "drop:status"], capability="dev.ucp.shopping.order",
+        transport="rest", versions=("2026-04-08",),
+        kills={"ZZC-001": ["status:500"], "ZZC-002": ["drop:status"]},
+        id_predicates={"ZZC-001": merchant_checks.p_complete_binding})
+    rres, _rdet = merchant_checks.run_merchant_checks(rctx, checks=[split])
+    by = {r.req_id: r.status for r in rres}
+    differ = len(by) == 2 and by.get("ZZC-001") != by.get("ZZC-002")
+    ok &= differ
+    print(f"  {'✓' if differ else '✗'} chk021: run_merchant_checks gives the two ids DIFFERENT "
+          f"verdicts, so the runner really calls per_id_verdicts (got {by})")
+    bound_clean = by.get("ZZC-001") == CLEAN
+    ok &= bound_clean
+    print(f"  {'✓' if bound_clean else '✗'} chk021: through the runner, the id with its own "
+          f"predicate is clean on a served-but-not-completed response (got {by.get('ZZC-001')!r})")
+    return ok
+
+
 DSC004_CODE_MUTANT = 'set:discounts={"applied":[{"code":"SAVE10"}]}'
 
 
@@ -482,6 +640,25 @@ def _dsc004_automatic_case():
     malformed = pred(_resp({"not": "a list"})) == DEVIATION
     ok &= malformed
     print(f"  {'✓' if malformed else '✗'} dsc004: applied that is not a list -> DEVIATION")
+
+    # The two guard branches, added 2026-12-22 after a stdlib line-coverage trace showed
+    # them unexecuted by any case here. They are what distinguishes "cleared" from an
+    # error or corrupt response, so a check that never exercises them could pass on a
+    # 500 or on a body with no checkout object at all.
+    err = Resp(500, {"Content-Type": "application/json"}, b'{"error":"boom"}')
+    guard_status = pred(err) == DEVIATION
+    ok &= guard_status
+    print(f"  {'✓' if guard_status else '✗'} dsc004: a non-200 response -> DEVIATION")
+    notjson = Resp(200, {"Content-Type": "text/plain"}, b'not json at all')
+    guard_body = pred(notjson) == DEVIATION
+    ok &= guard_body
+    print(f"  {'✓' if guard_body else '✗'} dsc004: a 200 whose body is not a JSON object -> DEVIATION")
+    nokeys = Resp(200, {"Content-Type": "application/json"},
+                  _json.dumps({"discounts": {"codes": [], "applied": []}}).encode())
+    guard_keys = pred(nokeys) == DEVIATION
+    ok &= guard_keys
+    print(f"  {'✓' if guard_keys else '✗'} dsc004: a 200 with no id/status is not a checkout "
+          f"object -> DEVIATION (empty `applied` must not pass on its own)")
 
     # Adversarial review 2026-12-22: "no code field" alone is a BYPASS. A server can keep
     # the code discount and simply strip or blank `code`. discount.md L189 says an
@@ -1138,6 +1315,10 @@ def selftest():
     # normative-basis-adjudication-2026-12-07 FLAG CHECK on DSC-004: p_disc_cleared
     # redded a conformant Business carrying an automatic discount, and contradicted
     # DSC-013's p_automatic_survives on the same probe. Hermetic predicate cases.
+    # normative-basis-adjudication-2026-12-07 FLAG CHECK on CHK-021: the binding id
+    # inherited CHK-025's deviation on a response the spec MANDATES. Per-id verdicts.
+    ok &= _call_pred_fallback_case()
+    ok &= _chk021_binding_case()
     ok &= _dsc004_automatic_case()
     ok &= _expected_skips_cases()
     ok &= _kill_safe_report_case()
