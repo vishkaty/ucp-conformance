@@ -151,6 +151,19 @@ def selftest():
     for v in OLD:
         check(f"completion_ok[{v}] complete_in_progress is NOT ok (no async branch before 08-25)",
               ws.shapes_for(v).completion_ok(async_ok) is False)
+    # NOTE (2026-12-22): a blocked-outcome relaxation of completion_ok was built here
+    # and WITHDRAWN the same day. CHK-021/CHK-025 do want different verdicts on one
+    # response, so relaxing the SHARED predicate cannot be right: it either reds a
+    # conformant blocked response (CHK-021) or credits a server that never places an
+    # order (CHK-025). The remedy named by normative-basis-adjudication-2026-12-07 is
+    # to split checkout.complete_order into one check per id, and it is HELD with the
+    # CHK-025 ruling; docs/LIMITATIONS.md row 30 already carries the defect and says
+    # it is "design rather than a typo, so none is changed here". Two attempts on
+    # 2026-12-22 were each refuted by adversarial review: the first credited a server
+    # answering `incomplete` for ever, and the second required `actions` to be a LIST
+    # when common/types/actions.json types it as an OBJECT keyed by reverse-domain
+    # Action type, so it redded every schema-valid response. Do not retry this as a
+    # predicate patch; it needs the split and an owner decision.
     check("test_completion_ok_branches", all(f"completion_ok" not in x for x in fails))
 
     # --- test_headers_signer_hook --------------------------------------------------

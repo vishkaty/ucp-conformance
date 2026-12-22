@@ -278,6 +278,18 @@ def disc_empty_clears_resp(ctx):
     return fetch(ctx.shopping_endpoint, f"/checkout-sessions/{cid}", "PUT", body([]), _hdr())
 
 def p_disc_cleared(r):
+    """DSC-004/DSC-002: `codes: []` removes all discount CODES.
+
+    The graded clause is `**Clear codes**: Send empty array "codes": [] to remove all
+    discount codes` (shopping/extensions/discount.md L135) — codes, not discounts. An
+    AUTOMATIC discount is not a code and the spec says the platform cannot remove it:
+    discount.md L189 (`Appear in `discounts.applied` with `automatic: true` and no
+    `code` field`), L191 (`Cannot be removed by the platform`) and L140
+    (`discounts.applied` contains all active discounts (code-based + automatic)).
+    So the graded condition is that no entry carrying a `code` remains, NOT that
+    `applied` is empty — requiring empty redded a conformant Business and contradicted
+    DSC-013's p_automatic_survives on this same probe
+    (normative-basis-adjudication-2026-12-07, FLAG CHECK)."""
     # require a valid checkout body (distinguishes "cleared" from a corrupt/error response)
     if r.status != 200 or not isinstance(r.json, dict):
         return DEVIATION
@@ -285,7 +297,20 @@ def p_disc_cleared(r):
         return DEVIATION
     d = _discounts(r)
     ap = d.get("applied") if isinstance(d, dict) else None
-    return CLEAN if not ap else DEVIATION           # cleared -> nothing applied
+    if ap is None or ap == []:
+        return CLEAN                                # nothing applied at all
+    if not isinstance(ap, list):
+        return DEVIATION                            # malformed: applied is not a list
+    # A survivor must PROVE it is automatic, not merely fail to prove it is coded.
+    # Testing only for a `code` member is a bypass: a server can keep the code discount
+    # and strip or blank `code` (adversarial review 2026-12-22). discount.md L189 says an
+    # automatic entry carries `automatic: true` AND no `code` field, and
+    # source/schemas/shopping/discount.json types `automatic` as a boolean with
+    # `default: false` at every pin, so an entry that does not SAY automatic:true is not
+    # automatic and had to have come from a code.
+    def _survivor_ok(e):
+        return isinstance(e, dict) and e.get("automatic") is True and not e.get("code")
+    return CLEAN if all(_survivor_ok(e) for e in ap) else DEVIATION
 
 def cancel_resp(ctx):
     """Create then cancel -> status MUST be 'canceled'."""

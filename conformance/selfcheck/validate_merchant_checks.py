@@ -415,6 +415,114 @@ def _ovr002_case():
     return ok
 
 
+DSC004_CODE_MUTANT = 'set:discounts={"applied":[{"code":"SAVE10"}]}'
+
+
+def _dsc004_automatic_case():
+    """DSC-004 / DSC-002 — `discount.empty_clears` must NOT red a conformant Business
+    that carries an AUTOMATIC discount.
+
+    normative-basis-adjudication-2026-12-07, FLAG CHECK on DSC-004: the graded quote is
+    `**Clear codes**: Send empty array "codes": [] to remove all discount codes`
+    (shopping/extensions/discount.md L135) — discount CODES, not discounts. The predicate
+    `p_disc_cleared` deviated whenever `discounts.applied` held ANY entry afterwards, and
+    2026-08-25 states the opposite for automatic discounts:
+      discount.md L189  `Appear in `discounts.applied` with `automatic: true` and no `code` field`
+      discount.md L191  `Cannot be removed by the platform`
+      discount.md L140  `discounts.applied` contains all active discounts (code-based + automatic)
+    So a Business with an automatic discount on the probe basket was graded as violating
+    a requirement the spec does not state.
+
+    It was also a CONTRADICTION inside this suite: `discount.automatic_not_removable`
+    (merchant_checks_04_08_receiver.p_automatic_survives, DSC-013) requires the automatic
+    entry to SURVIVE the very `codes: []` update after which p_disc_cleared required
+    `applied` to be empty. No server could satisfy both. The last assertion below pins
+    that the two predicates now agree on one body.
+
+    The graded clause the text supports: no entry carrying a `code` remains."""
+    import json as _json
+    from engine import Resp, CLEAN, DEVIATION, mutate
+    chk = next((c for c in merchant_checks.all_checks() if c.id == "discount.empty_clears"), None)
+    if chk is None:
+        print("  ✗ dsc004: check discount.empty_clears not found"); return False
+    pred = chk.predicate
+
+    def _resp(applied):
+        body = {"id": "co_1", "status": "ready_for_complete",
+                "discounts": {"codes": [], "applied": applied}}
+        return Resp(200, {"Content-Type": "application/json"}, _json.dumps(body).encode())
+
+    auto_only = _resp([{"automatic": True, "description": "Spring promo", "amount": -500}])
+    ok = True
+
+    clean = pred(auto_only) == CLEAN
+    ok &= clean
+    print(f"  {'✓' if clean else '✗'} dsc004: automatic entry survives codes:[] -> CLEAN "
+          f"(discount.md L189/L191 state it cannot be removed)")
+
+    empty = pred(_resp([])) == CLEAN
+    ok &= empty
+    print(f"  {'✓' if empty else '✗'} dsc004: no applied entries at all -> CLEAN")
+
+    # The overstatement must still be caught: a surviving CODE-bearing entry deviates.
+    coded = pred(_resp([{"code": "SAVE10", "amount": -500}])) == DEVIATION
+    ok &= coded
+    print(f"  {'✓' if coded else '✗'} dsc004: a surviving code-bearing entry -> DEVIATION")
+
+    mixed = pred(_resp([{"automatic": True, "amount": -100},
+                        {"code": "SAVE10", "amount": -500}])) == DEVIATION
+    ok &= mixed
+    print(f"  {'✓' if mixed else '✗'} dsc004: automatic entry plus a surviving code -> DEVIATION")
+
+    # A code-bearing entry that also claims automatic:true is still code-bearing.
+    both = pred(_resp([{"code": "SAVE10", "automatic": True}])) == DEVIATION
+    ok &= both
+    print(f"  {'✓' if both else '✗'} dsc004: entry carrying BOTH code and automatic -> DEVIATION")
+
+    malformed = pred(_resp({"not": "a list"})) == DEVIATION
+    ok &= malformed
+    print(f"  {'✓' if malformed else '✗'} dsc004: applied that is not a list -> DEVIATION")
+
+    # Adversarial review 2026-12-22: "no code field" alone is a BYPASS. A server can keep
+    # the code discount and simply strip or blank `code`. discount.md L189 says an
+    # automatic entry carries `automatic: true` AND no `code` field, and
+    # source/schemas/shopping/discount.json types `automatic` as a boolean with
+    # `default: false` at BOTH pins, so an entry that does not SAY automatic:true is not
+    # automatic. A survivor must therefore prove it is automatic, not merely fail to
+    # prove it is coded. These four bodies all passed the first version of this fix.
+    bypasses = {
+        "code field simply removed": [{"title": "SAVE10", "amount": 500}],
+        "code blanked to empty string": [{"code": "", "title": "SAVE10", "amount": 500}],
+        "code set to null": [{"code": None, "amount": 500}],
+        "automatic explicitly false": [{"automatic": False, "title": "10% off", "amount": 500}],
+    }
+    for label, applied in bypasses.items():
+        caught = pred(_resp(applied)) == DEVIATION
+        ok &= caught
+        print(f"  {'✓' if caught else '✗'} dsc004: BYPASS {label} -> DEVIATION")
+    still_ok = pred(_resp([{"automatic": True, "title": "Spring promo", "amount": -500}])) == CLEAN
+    ok &= still_ok
+    print(f"  {'✓' if still_ok else '✗'} dsc004: a genuine automatic:true entry is still CLEAN")
+
+    # The declared mutant stays killable (kill-rate is the project's contract).
+    declared = DSC004_CODE_MUTANT.split("=")[0] + "=" in \
+        " ".join(m.split("$DVALID")[0] + "=" if "$DVALID" in m else m for m in chk.mutations)
+    killed = pred(mutate(auto_only, DSC004_CODE_MUTANT)) == DEVIATION
+    ok &= killed
+    print(f"  {'✓' if killed else '✗'} dsc004: declared applied-a-code mutant still killed "
+          f"(declared on the check={declared})")
+
+    # The DSC-013 contradiction: both predicates must accept the SAME body.
+    sys.path.insert(0, str(HERE.parents[0] / "checks"))
+    import merchant_checks_04_08_receiver as _recv
+    survives = _recv.p_automatic_survives(auto_only, None) == CLEAN
+    agree = survives and clean
+    ok &= agree
+    print(f"  {'✓' if agree else '✗'} dsc004: p_automatic_survives (DSC-013) and p_disc_cleared "
+          f"(DSC-004) now agree on one body (survives={survives}, cleared={clean})")
+    return ok
+
+
 def _expected_skips_cases():
     """D1-10 (C2): the pinned skip population. `--expected-skips FILE` makes every skip on a
     golden a REVIEWED fact: an unexplained skip (not pinned), a stale pin (a pinned id that
@@ -1027,6 +1135,10 @@ def selftest():
     # Hermetic: a conformant synthetic profile as the golden Resp, engine.mutate for the
     # defects, the check's own predicate + declared mutation list.
     ok &= _ovr002_case()
+    # normative-basis-adjudication-2026-12-07 FLAG CHECK on DSC-004: p_disc_cleared
+    # redded a conformant Business carrying an automatic discount, and contradicted
+    # DSC-013's p_automatic_survives on the same probe. Hermetic predicate cases.
+    ok &= _dsc004_automatic_case()
     ok &= _expected_skips_cases()
     ok &= _kill_safe_report_case()
     ok &= _graded_ids_in_report_case()

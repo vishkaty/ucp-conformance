@@ -50,7 +50,20 @@ CAPS6 = ("dev.ucp.shopping.buyer_consent", "dev.ucp.shopping.cart", "dev.ucp.sho
          "dev.ucp.shopping.discount", "dev.ucp.shopping.fulfillment", "dev.ucp.shopping.order")
 CAPS_0123 = ("dev.ucp.shopping.checkout", "dev.ucp.shopping.fulfillment",
              "dev.ucp.shopping.discount", "dev.ucp.shopping.order")
-PIN_0825_6CAPS = 256        # pinned 2026-09-10 (D1-03 first run: 248); re-pinned at the W0
+PIN_0825_6CAPS = 254        # 256 -> 254 on 2026-12-22 (normative-basis-adjudication-2026-12-07
+                            # FLAG, recorded on both rows): CNST-018 and CNST-019 were relabelled
+                            # testability `testable` -> `manual`. Measured, not inferred: those two
+                            # rows are the ENTIRE delta (restoring `testable` on exactly them returns
+                            # 256). They are `role: spec-author` rows stating what the extension
+                            # DEFINES, and the pin does not require a Business to offer any of the
+                            # identifiers or forbid others, so a check asserting one would be a false
+                            # deviation; counting them as testable MUSTs a merchant can be graded
+                            # against was the error. This is a SHRINK, so it is the case the rule
+                            # below guards: it moves because two rows left the testable class for a
+                            # stated register reason, as PIN_0408 moved 125 -> 124 on a merge, NOT to
+                            # quiet this gate. Downgrading their MUST keyword stays open and stays
+                            # the owner's; that would be a separate move.
+                            # pinned 2026-09-10 (D1-03 first run: 248); re-pinned at the W0
                             # integration, and again 2026-11-19 (255 -> 256) when CHK-081 rowed
                             # the one server observable MUST in shopping/checkout/embedded.md,
                             # which the whole-file scope exclusion had hidden. A pin that moves

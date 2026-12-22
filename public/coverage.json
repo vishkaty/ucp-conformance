@@ -12459,28 +12459,28 @@
    "accounted_pct": 14,
    "roles": {
     "summary": {
-     "merchant": 528,
-     "agent": 306,
+     "merchant": 527,
+     "agent": 307,
      "both": 71,
      "other": 19
     },
     "merchant": {
-     "musts": 528,
+     "musts": 527,
      "check": 106,
      "exempt": 0,
-     "gap": 422,
+     "gap": 421,
      "gap_by_testability": {
       "manual": 52,
       "needs-oauth": 12,
       "needs-receiver": 98,
-      "testable": 260
+      "testable": 259
      }
     },
     "agent": {
-     "musts": 306,
+     "musts": 307,
      "check": 0,
      "exempt": 3,
-     "gap": 303
+     "gap": 304
     },
     "other": {
      "musts": 19,
@@ -12488,9 +12488,9 @@
      "exempt": 0,
      "gap": 19,
      "gap_by_testability": {
-      "manual": 12,
+      "manual": 14,
       "needs-receiver": 1,
-      "testable": 6
+      "testable": 4
      },
      "by_role": {
       "spec-author": 19
@@ -12592,10 +12592,10 @@
     "algorithm": 24
    },
    "gap_by_testability": {
-    "manual": 131,
+    "manual": 133,
     "needs-oauth": 15,
     "needs-receiver": 165,
-    "testable": 365
+    "testable": 363
    },
    "areas": [
     {
@@ -12611,9 +12611,9 @@
      "area": "buyer-consent-v2",
      "check": 2,
      "gap": 14,
-     "gap_manual": 2,
+     "gap_manual": 4,
      "gap_needs-receiver": 1,
-     "gap_testable": 11,
+     "gap_testable": 9,
      "musts": 16
     },
     {
@@ -14812,7 +14812,7 @@
      "id": "CNST-018",
      "area": "buyer-consent-v2",
      "keyword": "MUST",
-     "testability": "testable",
+     "testability": "manual",
      "status": "gap",
      "role": "spec-author",
      "normative_basis": "inferred",
@@ -14824,7 +14824,7 @@
      "id": "CNST-019",
      "area": "buyer-consent-v2",
      "keyword": "MUST",
-     "testability": "testable",
+     "testability": "manual",
      "status": "gap",
      "role": "spec-author",
      "normative_basis": "inferred",
@@ -18360,7 +18360,7 @@
      "status": "gap",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
+     "requirement": "Adjustment quantities and amounts are signed: negative for reductions (returns, refunds), positive for additions (exchanges)",
      "source": "ucp:docs/specification/shopping/order/index.md#L125-L126",
      "covered_by": []
     },
@@ -21093,7 +21093,7 @@
      "status": "gap",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "The Constraint Expression grammar does not admit a `ucp` member/key",
+     "requirement": "A `request_constraints` value and its nested constraint objects do not admit a `ucp` member",
      "source": "ucp:docs/specification/overview/index.md#L220-L221",
      "covered_by": []
     },
@@ -21501,8 +21501,8 @@
      "status": "gap",
      "role": "both",
      "normative_basis": "definition",
-     "requirement": "The algorithm is derived from the key's kty/crv fields in the JWK; alg is NOT included in Signature-Input parameters.",
-     "source": "ucp:docs/specification/signatures.md#L124-L125",
+     "requirement": "`alg` is NOT included in `Signature-Input` parameters",
+     "source": "ucp:docs/specification/signatures.md#L125",
      "covered_by": []
     },
     {
@@ -22253,7 +22253,7 @@
      "status": "gap",
      "role": "business",
      "normative_basis": "inferred",
-     "requirement": "A Business SHOULD accept Complete Checkout, begin the payment attempt, and return `complete_in_progress` with the challenge Action; if it cannot accept completion before the challenge, it MUST return `incomplete` with a recoverable error Message whose `path` selects the challenge occurrence",
+     "requirement": "If a Business cannot accept completion before the 3DS challenge it follows the core Checkout rule and returns `incomplete` with a recoverable error Message whose `path` selects the challenge occurrence",
      "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L49-L52",
      "covered_by": []
     },
@@ -22359,7 +22359,7 @@
      "keyword": "MUST",
      "testability": "testable",
      "status": "gap",
-     "role": "business",
+     "role": "platform",
      "normative_basis": "inferred",
      "requirement": "A later Checkout response based on server-side provider state remains authoritative regardless of any 3DS surface notification",
      "source": "ucp:docs/specification/payment/extensions/actions/three-ds-challenge.md#L230-L231",

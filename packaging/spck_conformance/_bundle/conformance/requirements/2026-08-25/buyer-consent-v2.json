@@ -333,11 +333,11 @@
    "transport": [
     "any"
    ],
-   "testability": "testable",
+   "testability": "manual",
    "official_oracle": false,
    "browser_capable": true,
    "schema_enforced": false,
-   "notes": "Replaces the 04-08 flat boolean set (analytics/preferences/marketing/sale_of_data) with reverse-DNS purpose identifiers; `sale_of_data` is renamed `dev.ucp.consent.sale_or_sharing`.",
+   "notes": "Replaces the 04-08 flat boolean set (analytics/preferences/marketing/sale_of_data) with reverse-DNS purpose identifiers; `sale_of_data` is renamed `dev.ucp.consent.sale_or_sharing`. [2026-12-22, normative-basis-adjudication-2026-12-07 FLAG] Testability corrected from `testable` to `manual`, the value 40 of the other 47 `spec-author` rows carry ACROSS ALL FOUR PINS, and 16 of the other 22 carry at 2026-08-25 alone. The adjudication found that this row obliges nothing a Business can be observed doing: the pin does not require a Business to offer any of these identifiers (four purpose identifiers) and does not forbid others. `buyer_consent.json` binds the keys only by `propertyNames: reverse_domain_name.json`, the schema description says `UCP currently defines`, and the advertise example in the same document carries a further identifier of its own. So a check asserting any of them would be a false deviation on a conformant Business, and `testable` invited exactly that check to be built. The pair is ruled alike, as the adjudication asked. The keyword MUST is NOT downgraded here: that route stays open and stays the owner's.",
    "role": "spec-author",
    "role_provenance": "review:role-adjudication-2026-09-11",
    "normative_basis": "inferred",
@@ -355,11 +355,11 @@
    "transport": [
     "any"
    ],
-   "testability": "testable",
+   "testability": "manual",
    "official_oracle": false,
    "browser_capable": true,
    "schema_enforced": false,
-   "notes": "Wholly new channel-segment concept; no 04-08 equivalent (04-08 consent had a single flat `marketing` boolean with no channel granularity).",
+   "notes": "Wholly new channel-segment concept; no 04-08 equivalent (04-08 consent had a single flat `marketing` boolean with no channel granularity). [2026-12-22, normative-basis-adjudication-2026-12-07 FLAG] Testability corrected from `testable` to `manual`, the value 40 of the other 47 `spec-author` rows carry ACROSS ALL FOUR PINS, and 16 of the other 22 carry at 2026-08-25 alone. The adjudication found that this row obliges nothing a Business can be observed doing: the pin does not require a Business to offer any of these identifiers (two segment identifiers) and does not forbid others. `buyer_consent.json` binds the keys only by `propertyNames: reverse_domain_name.json`, the schema description says `UCP currently defines`, and the advertise example in the same document carries a further identifier of its own. So a check asserting any of them would be a false deviation on a conformant Business, and `testable` invited exactly that check to be built. The pair is ruled alike, as the adjudication asked. The keyword MUST is NOT downgraded here: that route stays open and stays the owner's.",
    "role": "spec-author",
    "role_provenance": "review:role-adjudication-2026-09-11",
    "normative_basis": "inferred",
