@@ -61,7 +61,13 @@ def check(name, cond):
 
 def frozen_tier(ok):
     print("frozen tier (our codec — always runs):")
-    for gf in sorted(GOLD.glob("*.json")):
+    golden = sorted(GOLD.glob("*.json"))
+    # FLOOR: the header says this tier always runs, and without one it silently did
+    # not. Measured 2026-12-21: with the goldens removed it printed its heading with
+    # nothing beneath it, 18 assertions gone, and the gate still exited 0.
+    if not golden:
+        ok &= check("  golden corpus is present (tier claims it always runs)", False)
+    for gf in golden:
         wire = json.loads(gf.read_text())["wire"]
         accepted, reason = frozen.frozen_verify(wire)
         ok &= check(f"  golden {gf.stem}: frozen_verify OK", accepted)

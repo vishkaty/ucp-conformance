@@ -43,7 +43,15 @@ def check(name, cond):
 
 def _our_checks(ok):
     """Tier 1: our independent codec on the committed goldens."""
-    for gf in sorted(GOLD.glob("*.json")):
+    golden = sorted(GOLD.glob("*.json"))
+    # FLOOR: an empty corpus asserts nothing and would print PASS. The goldens are
+    # committed, so their absence is always a defect, never a legitimate skip.
+    # Measured 2026-12-21: with both goldens removed this gate made 0 assertions,
+    # down from 13, and still exited 0.
+    if not golden:
+        ok &= check(f"golden corpus is present under {GOLD.relative_to(HERE.parents[1])}",
+                    False)
+    for gf in golden:
         g = json.loads(gf.read_text())
         hops = sdjwt.parse_chain(g["wire"])
         ok &= check(f"{gf.stem}: parses as a 2-hop delegate chain",

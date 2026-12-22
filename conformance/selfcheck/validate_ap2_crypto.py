@@ -38,7 +38,13 @@ def main():
     ok = True
 
     # 1. JCS vs official RFC 8785 vectors (independent correctness).
-    for inp in sorted((VEC / "input").glob("*.json")):
+    vectors = sorted((VEC / "input").glob("*.json"))
+    # FLOOR: this tier is the gate's only anchor to the published standard, and an
+    # absent corpus removes it silently. Measured 2026-12-21: renaming the fixture
+    # directory dropped all 6 vector assertions and the gate still exited 0.
+    if not vectors:
+        ok &= check(f"RFC 8785 vector corpus is present under {VEC}", False)
+    for inp in vectors:
         exp = (VEC / "output" / inp.name).read_bytes().rstrip(b"\n")
         got = crypto.jcs_canonicalize(json.loads(inp.read_text()))
         ok &= check(f"RFC 8785 vector {inp.stem}", got == exp)
