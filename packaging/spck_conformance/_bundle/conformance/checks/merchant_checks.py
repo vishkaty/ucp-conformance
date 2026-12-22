@@ -47,7 +47,7 @@ STATUS_ENUM = {"incomplete", "requires_escalation", "ready_for_complete",
 class MCheck:
     def __init__(self, cid, req_ids, keyword, fetch_fn, predicate, mutations,
                  capability=None, needs=(), cfg_needs=(), transport=None, versions=None,
-                 req_ids_map=None, kills=None):
+                 req_ids_map=None, kills=None, id_predicates=None):
         self.id, self.req_ids, self.keyword = cid, req_ids, keyword
         self.fetch_fn, self.predicate, self.mutations = fetch_fn, predicate, mutations
         self.capability, self.needs = capability, tuple(needs)
@@ -70,6 +70,13 @@ class MCheck:
         # 2026-08-25 (validate_req_kills.py reds a `shared` attribution); a single-id
         # check needs none (every mutation is that id's). Hashed into killset_lock.json.
         self.kills = {k: list(v) for k, v in dict(kills).items()} if kills else None
+        # id_predicates={"CHK-021": p_complete_binding} (2026-12-22): the register ids that
+        # get their OWN verdict instead of the shared one. `kills` above splits kill CREDIT
+        # per id; this splits the VERDICT, which it never did, so an id whose requirement a
+        # response satisfied inherited the other id's deviation. See per_id_verdicts for the
+        # defect this closes (CHK-021 on a spec-MANDATED blocked completion). An id absent
+        # here keeps the shared predicate, so this is inert for every check without one.
+        self.id_predicates = dict(id_predicates) if id_predicates else None
 
 def per_id_kills(rids, mutations, kills, survivors):
     """{rid: {declared, killed}} for one run (D1-12): a single-id check's declared kills
@@ -86,6 +93,44 @@ def per_id_kills(rids, mutations, kills, survivors):
         else:
             declared = []
         out[rid] = {"declared": declared, "killed": [m for m in declared if m not in surv]}
+    return out
+
+
+def per_id_verdicts(chk, golden, ctx, rids, shared_status, shared_kill_safe, raw_survivors):
+    """{rid: (status, kill_safe)} for one run.
+
+    `kills` splits kill CREDIT per register id but it never split the VERDICT: the runner
+    appended ONE status for every id the check cites, so an id whose own requirement the
+    response SATISFIED inherited the other id's deviation. That is the recorded defect on
+    CHK-021 (normative-basis-adjudication-2026-12-07, FLAG CHECK; docs/LIMITATIONS.md
+    row 30): `checkout.complete_order` cites CHK-021 (the binding, Complete Checkout is
+    served at this verb and path) and CHK-025 (the completion response shape), and a 200
+    answering `incomplete` -- which shopping/checkout/index.md L435-L437 MANDATES when an
+    Action prevents acceptance -- redded the binding too.
+
+    A check declares `id_predicates={rid: fn}` for any id that needs its own verdict.
+    That id is graded with `fn`, against the golden and against the mutants `kills`
+    attributes to IT, so kill credit and verdict come from the same place. An id absent
+    from `id_predicates` keeps the shared verdict exactly as before, so this is inert for
+    every check that does not declare one.
+
+    This is the adjudication's second remedy, one verdict per id, chosen over relaxing the
+    shared predicate: that was tried twice on 2026-12-22 and withdrawn both times, because
+    two ids wanting different verdicts on one response cannot both be served by one
+    predicate. It keeps the check id, which killset_lock.json, reach_report.json,
+    review_signoffs.json and the expected_skips registers all key on."""
+    pid = per_id_kills(rids, chk.mutations, chk.kills, raw_survivors)
+    out = {}
+    for rid in rids:
+        fn = (getattr(chk, "id_predicates", None) or {}).get(rid)
+        if fn is None:
+            out[rid] = (shared_status, shared_kill_safe)
+            continue
+        clean = _call_pred(fn, golden, ctx)
+        declared = [_expand_mut(m, ctx) for m in pid[rid]["declared"]]
+        surv = [m for m in declared if _call_pred(fn, mutate(golden, m), ctx) != DEVIATION]
+        safe = (clean == CLEAN and not surv)
+        out[rid] = (clean if (safe or clean == DEVIATION) else INCONCLUSIVE, safe)
     return out
 
 # PLAN-v3 §2.3 skip vocabulary (D1-10): every not-applicable/not-tested status the runner
@@ -278,6 +323,18 @@ def disc_empty_clears_resp(ctx):
     return fetch(ctx.shopping_endpoint, f"/checkout-sessions/{cid}", "PUT", body([]), _hdr())
 
 def p_disc_cleared(r):
+    """DSC-004/DSC-002: `codes: []` removes all discount CODES.
+
+    The graded clause is `**Clear codes**: Send empty array "codes": [] to remove all
+    discount codes` (shopping/extensions/discount.md L135) — codes, not discounts. An
+    AUTOMATIC discount is not a code and the spec says the platform cannot remove it:
+    discount.md L189 (`Appear in `discounts.applied` with `automatic: true` and no
+    `code` field`), L191 (`Cannot be removed by the platform`) and L140
+    (`discounts.applied` contains all active discounts (code-based + automatic)).
+    So the graded condition is that no entry carrying a `code` remains, NOT that
+    `applied` is empty — requiring empty redded a conformant Business and contradicted
+    DSC-013's p_automatic_survives on this same probe
+    (normative-basis-adjudication-2026-12-07, FLAG CHECK)."""
     # require a valid checkout body (distinguishes "cleared" from a corrupt/error response)
     if r.status != 200 or not isinstance(r.json, dict):
         return DEVIATION
@@ -285,7 +342,20 @@ def p_disc_cleared(r):
         return DEVIATION
     d = _discounts(r)
     ap = d.get("applied") if isinstance(d, dict) else None
-    return CLEAN if not ap else DEVIATION           # cleared -> nothing applied
+    if ap is None or ap == []:
+        return CLEAN                                # nothing applied at all
+    if not isinstance(ap, list):
+        return DEVIATION                            # malformed: applied is not a list
+    # A survivor must PROVE it is automatic, not merely fail to prove it is coded.
+    # Testing only for a `code` member is a bypass: a server can keep the code discount
+    # and strip or blank `code` (adversarial review 2026-12-22). discount.md L189 says an
+    # automatic entry carries `automatic: true` AND no `code` field, and
+    # source/schemas/shopping/discount.json types `automatic` as a boolean with
+    # `default: false` at every pin, so an entry that does not SAY automatic:true is not
+    # automatic and had to have come from a code.
+    def _survivor_ok(e):
+        return isinstance(e, dict) and e.get("automatic") is True and not e.get("code")
+    return CLEAN if all(_survivor_ok(e) for e in ap) else DEVIATION
 
 def cancel_resp(ctx):
     """Create then cancel -> status MUST be 'canceled'."""
@@ -949,6 +1019,26 @@ def p_completed(r, ctx=None):
         return CLEAN if r.json.get("status") == "completed" and r.json.get("order") else DEVIATION
     return CLEAN if shapes_for(ctx.version).completion_ok(r.json) else DEVIATION
 
+def p_complete_binding(r, ctx=None):
+    """CHK-021 at 2026-04-08 and 2026-08-25 ONLY (its own verdict via
+    MCheck.id_predicates): the BINDING, that Complete Checkout is SERVED at this verb and
+    path and answers with a checkout object. That is what the row states -- "Complete
+    Checkout places the order via POST /checkout-sessions/{id}/complete" -- and it is
+    satisfied by ANY of the statuses the pin permits, including the `incomplete` that
+    shopping/checkout/index.md L435-L437 MANDATES when an Action prevents acceptance.
+    Grading this id on the COMPLETION shape instead redded a conformant Business; see
+    per_id_verdicts.
+
+    `status` is a required member of the checkout object (source/schemas/shopping/
+    checkout.json L8-L16), so requiring it is not an extra condition. This is exactly what
+    the 2 mutants `kills` attributes to CHK-021 prove: `status:500` (not served) and
+    `drop:status` (no checkout object). It deliberately asserts NOTHING about the
+    completion outcome, which is CHK-025."""
+    if r.status != 200 or not isinstance(r.json, dict):
+        return DEVIATION
+    st = r.json.get("status")
+    return CLEAN if isinstance(st, str) and st else DEVIATION
+
 def p_402(r):
     return CLEAN if r.status == 402 else DEVIATION
 
@@ -1214,7 +1304,12 @@ CHECKS = [
            cfg_needs=("complete_payment",), transport="rest",
            req_ids_map={"2026-04-08": ["CHK-021", "CHK-025"], "2026-08-25": ["CHK-021", "CHK-025"]}, versions=V_0825,
            kills={"CHK-021": ["status:500", "drop:status"],            # the POST places the order
-                  "CHK-025": ['set:status="incomplete"', "drop:order"]}),
+                  "CHK-025": ['set:status="incomplete"', "drop:order"]},
+           # CHK-021 grades the BINDING and gets its own verdict, so it no longer inherits
+           # CHK-025's deviation on a response the pin permits or mandates. CHK-025 is
+           # deliberately absent: its requirement carries an async branch outside its quote
+           # and is HELD for a rewrite, so its strictness is a separate, owner-level matter.
+           id_predicates={"CHK-021": p_complete_binding}),
     MCheck("payment.no_credential_echo", ["PAY-009"], "MUST NOT", complete_resp, p_no_echo,
            ["set:order.leak=$CRED", "set:status=\"incomplete\"", "drop:status"],
            needs=("product",), cfg_needs=("complete_payment",), transport="rest",
@@ -1560,14 +1655,19 @@ def _expand_mut(m, ctx):
         m = m.replace("$DINVALID", json.dumps(_dinvalid(ctx) or "__x__"))
     return m
 
-def _pred(chk, resp, ctx):
-    """Call a predicate as p(resp) or p(resp, ctx) — ctx-aware predicates read config."""
-    fn = chk.predicate
+def _call_pred(fn, resp, ctx):
+    """Call ANY predicate as p(resp) or p(resp, ctx) — ctx-aware predicates read config.
+    Split out of _pred on 2026-12-22 so per_id_verdicts can call an id's own predicate;
+    _pred keeps its signature, so every existing caller is untouched."""
     try:
         n = len(_inspect.signature(fn).parameters)
     except (TypeError, ValueError):
         n = 1
     return fn(resp, ctx) if n >= 2 else fn(resp)
+
+def _pred(chk, resp, ctx):
+    """Call a predicate as p(resp) or p(resp, ctx) — ctx-aware predicates read config."""
+    return _call_pred(chk.predicate, resp, ctx)
 
 def all_checks():
     """The full check set: the version-adaptive core plus version-scoped extensions.
@@ -1648,8 +1748,13 @@ def run_merchant_checks(ctx, checks=None):
         raw_survivors = [raw for raw, m in zip(chk.mutations, muts) if m in survivors]
         kill_safe = (clean == CLEAN and not survivors)
         status = clean if kill_safe else (clean if clean == DEVIATION else INCONCLUSIVE)
+        # D1-12 + 2026-12-22: the VERDICT is per register id, not per check. Without this
+        # an id whose own requirement the response satisfied inherited the other id's
+        # deviation; see per_id_verdicts. Inert unless the check declares id_predicates.
+        verdicts = per_id_verdicts(chk, golden, ctx, rids, status, kill_safe, raw_survivors)
         for rid in rids:
-            results.append(CheckResult(rid, chk.keyword, status, kill_safe))
+            rstatus, rsafe = verdicts[rid]
+            results.append(CheckResult(rid, chk.keyword, rstatus, rsafe))
         # D1: carry the DOWNGRADED status, not the raw predicate result. merchant.py
         # reads detail["status"] for the PASSED bucket, checks_summary and junit_xml,
         # so recording `clean` here reported a check whose mutant SURVIVED as a pass

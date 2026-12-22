@@ -5230,6 +5230,25 @@
    "direction": "One platform. The row leaves the merchant lane and enters the agent lane at 2026-01-23.",
    "scope_note": "Transport on the same row is also corrected from `rest` to `mcp`, which the quote names and which the 2026-01-11 twin already carried. The 2026-01-11 row itself does not change: it is already platform with valid provenance.",
    "not_covered": "Thirteen further rows carry role `business` from the same id-keyed seed (NEG-001, NEG-002, NEG-004, ORD-018, ORD-019, PAY-038, MCP-001 at 2026-01-23 and all but PAY-038 at 2026-01-11). They are NOT addressed here and need their own batch and sample; recorded as an open row in docs/LIMITATIONS.md."
+  },
+  {
+   "batch": "role-adjudication-correction-2026-12-22",
+   "supersedes": "no review batch: TDS-010 at 2026-08-25 carried role `business` with provenance `subject`, which is assign_roles.py's mechanical last-actor-noun default and was never a ruling on the sentence. The grammatical subject of the quote is `A later Checkout response`, which the Business emits, and that alone seeded `business`.",
+   "date": "2026-12-22",
+   "reviewer": "Independent adversarial review (Fable, delegated 2026-12-22, no edit authority) of the ten rulings sampled by normative-basis-adjudication-2026-12-07, which reported the role as unreviewed; re-verified in session by reading the quote and its two sibling list items at cd78fb38, reading the separately keyworded Platform and Business halves, and regenerating the agent denominator lock rather than predicting it.",
+   "authority": "The row's OWN recorded justification raised it: `FLAG: the sentence reads most naturally as a rule about which signal a Platform trusts, and the row is `role: business` with provenance `subject` ... What would settle it: an owner ruling on the role; the basis is `inferred` under either.` The basis adjudication is therefore undisturbed by this correction. The role is ruled from the pinned text rather than by preference, on grounds cited on the row. CORRECTED 2026-12-22: this said `three independent grounds`. Ground (1) is weak, since the sibling at L227 is TDS-009 and is ruled `role: handler`, and ground (3) argues only that the sentence is neither party's separately keyworded duty. Ground (2), observability, is what carries the ruling.",
+   "sample": {
+    "of": 1,
+    "reviewed": 1,
+    "fraction": "100%",
+    "method": "the clause read at its own pin (three-ds-challenge.md L230 to L231 at cd78fb38), together with the two sibling items of the same Security list (L227 to L229), the Platform half that carries its own keyword (L114 to L115) and the Business half stated separately at authentication.md L194 to L197; the consequence regenerated rather than predicted: 2026-08-25 merchant 528 to 527, agent 306 to 307, agent denominator lock +1 ['TDS-010'] at 2026-08-25 and +0 at every other pin, total MUSTs 782 unchanged, and the lane invariant merchant + agent - both + other == musts still holds at 527 + 307 - 71 + 19 == 782 An adversarial review on 2026-12-22 confirmed the counts and the ruling and refuted ground (1) as first written; `platform` stands, `both` is not compelled, and `business` rested on the grammatical subject alone."
+   },
+   "ids": [
+    "2026-08-25 TDS-010"
+   ],
+   "direction": "One platform. The row leaves the merchant lane and enters the agent lane at 2026-08-25. This is the first NARROWING correction; the eight rows of role-adjudication-correction-2026-09-22 all widened. No live check cites TDS-010 and it is not in coverage_lock.json at any pin, so no CHECK coverage moves.",
+   "scope_note": "Only the role and its provenance change. The normative basis stays `inferred`, the keyword stays MUST, the quote, source and requirement text are untouched. The grounds: (1) the quote sits in a three item Security list addressed to the surface side whose immediately preceding item (L229) binds the Platform by name; this ground was stated as `whose other two items both bind the Platform` and that was CORRECTED on 2026-12-22, because the first item (L227 to L228) is TDS-009, ruled `role: handler`, so ground (2) and not ground (1) carries this ruling; (2) only the Platform receives both the surface notification and the later Checkout response, so only the Platform can be observed preferring the wrong one, and a surface notification never reaches the Business; (3) the Platform half already carries its own keyword at L114 to L115 and the Business half is separately stated as a Business MUST at authentication.md L194 to L197, so this sentence is neither of those two duties.",
+   "not_covered": "The other 287 rows carrying provenance `subject` at 2026-08-25 are NOT re-read here. `subject` is a mechanical default everywhere it appears, and this correction is evidence that it can land on the wrong party when the grammatical subject is an artefact rather than an actor. That class is queued, not closed."
   }
  ]
 }

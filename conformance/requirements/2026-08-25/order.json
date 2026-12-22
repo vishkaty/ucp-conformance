@@ -154,7 +154,7 @@
     },
     {
       "id": "ORD-007",
-      "requirement": "Adjustment quantities and amounts are signed \u2014 negative for reductions (returns, refunds), positive for additions (exchanges)",
+      "requirement": "Adjustment quantities and amounts are signed: negative for reductions (returns, refunds), positive for additions (exchanges)",
       "keyword": "MUST",
       "source": "ucp:docs/specification/shopping/order/index.md#L125-L126",
       "quote": "Quantities are signed step counts and amounts are signed\u2014negative for\n  reductions (returns, refunds), positive for additions (exchanges)",
@@ -168,7 +168,7 @@
       "official_oracle": true,
       "browser_capable": true,
       "schema_enforced": false,
-      "notes": "08-25: moved to shopping/order/index.md. Wording lightly expanded from 04-08's 'Quantities and amounts are signed\u2014negative for reductions...' to 'Quantities are signed step counts and amounts are signed\u2014negative for reductions...' (adds the 'step counts' clarification tied to the new quantity_unit/scale contract introduced elsewhere in 08-25). Same normative claim (signed, negative=reduction, positive=addition); treated as carried, not materially reworded. Oracle note (suite spec-2026-01-23, version skew) carried forward unverified against 08-25.",
+      "notes": "08-25: moved to shopping/order/index.md. Wording lightly expanded from 04-08's 'Quantities and amounts are signed\u2014negative for reductions...' to 'Quantities are signed step counts and amounts are signed\u2014negative for reductions...' (adds the 'step counts' clarification tied to the new quantity_unit/scale contract introduced elsewhere in 08-25). Same normative claim (signed, negative=reduction, positive=addition); treated as carried, not materially reworded. Oracle note (suite spec-2026-01-23, version skew) carried forward unverified against 08-25. [2026-12-22, normative-basis-adjudication-2026-12-07 FLAG] A check must NOT be built to the two way split in this requirement, because 2026-08-25 specifies a THIRD case the quote does not mention: `source/schemas/shopping/types/adjustment.json` L54, the `measure` description, reads `A pure price settlement uses `quantity: 0` together with `measure` and a totals delta.`, and `shopping/order/index.md` L380 to L382 states it again inside a MUST paragraph. The requirement text is deliberately NOT widened to carry that case: the quote and source (L125 to L126) say nothing of it, and widening would be the requirement-beyond-quote defect this batch polices. An earlier revision of this note did widen it, and cited the clause at L51, which is `},`; both were corrected on 2026-12-22 after an adversarial review. The live check `order.adjustment_quantities_signed` is NOT exposed: it is scoped to 2026-04-08 (`merchant_checks_04_08_order.py` L219), where `adjustment.json` has 0 occurrences of `measure`, and it grades only the reduction-type adjustment our own hook creates.",
       "lineage": {
         "from": "2026-04-08",
         "disposition": "carried",

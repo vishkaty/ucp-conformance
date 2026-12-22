@@ -21,10 +21,10 @@
   "accounted_pct": 41
  },
  "2026-08-25": {
-  "agent_musts": 306,
+  "agent_musts": 307,
   "check": 0,
   "exempt": 3,
-  "gap": 303,
+  "gap": 304,
   "accounted_pct": 1
  }
 }
