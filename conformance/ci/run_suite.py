@@ -809,6 +809,26 @@ GATE_BUDGETS = {
     "dual-oracle-0825-killtest": {
         "budget_s": 420,
         "typical": "same referee build as dual-oracle-0825 plus the resolver comparison; ~1 s local"},
+    # 2026-12-22: the same shape, on a second gate. oracle-verdict-diff runs BOTH
+    # ucp-schema builds over BOTH corpora, one subprocess per item, so it is
+    # subprocess bound and far slower on an Actions runner than on a developer box.
+    # On PR #58 two runs of the IDENTICAL sha 21d934e started 3 SECONDS apart: run
+    # 51207496960 passed this gate in 107.8 s, run 51207505343 came back rc 124 after
+    # the flat 180 s. 107.8 against 180 is 1.67x headroom, which runner variance alone
+    # closes. Not its first: the forced workflow_dispatch run #259 recorded in
+    # validate_conformance_workflow.py reported this one gate as its single failure.
+    # Two theories were checked and DISCARDED before settling on a budget, so they are
+    # not re-tried: (1) the UTC day rollover, refuted because the two runs are 3 s apart
+    # and validate_expiry_clocks is rc 0 at --today 2026-12-23; (2) contention between
+    # the duplicate push and pull_request runs, refuted because they occupy separate
+    # runners, and cancelling one is unsafe here anyway since branch protection requires
+    # `selftest` in strict mode and a cancelled required check is the PR #9 deadlock.
+    # The local time is NOT evidence for this budget: ~6 s here reuses cached Rust
+    # builds that CI also caches, so the gap is runner speed on subprocess spawn.
+    "oracle-verdict-diff": {
+        "budget_s": 420,
+        "typical": "107.8 s on green CI (run 51207496960); rc 124 at the flat 180 s on the "
+                   "identical sha minutes later (run 51207505343); ~6 s local"},
 }
 
 
