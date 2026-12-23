@@ -153,7 +153,7 @@
   },
   {
    "id": "RC-008",
-   "requirement": "`ucp.request_constraints` MUST be used only in authoritative operation responses; it has no effect in discovery profiles or operation requests",
+   "requirement": "`ucp.request_constraints` is used only in authoritative operation responses and has no effect in discovery profiles or operation requests",
    "keyword": "MUST",
    "source": "ucp:docs/specification/overview/index.md#L187-L188",
    "quote": "`ucp.request_constraints` is used only in authoritative operation responses and has no effect in discovery profiles or operation requests.",
@@ -167,7 +167,7 @@
    "official_oracle": false,
    "browser_capable": true,
    "schema_enforced": false,
-   "notes": "Wholly new section (## Request Constraints, #655 + #744); no analogous mechanism existed in the 04-08 overview.md.",
+   "notes": "Wholly new section (## Request Constraints, #655 + #744); no analogous mechanism existed in the 04-08 overview.md. [REQUIREMENT NARROWED 2026-12-22] The ground 1 hold on this row (normative-basis-adjudication-2026-12-07) was that its basis could only be recorded for a CORRECTED requirement, and the rewrite was an owner decision. The requirement is now narrowed to what its own quote supports, which DISCHARGES that ground. The row is NOT thereby ruled: `normative_basis` is still null and it stays in normative_basis_review_queue.json, because recording a class needs a sign-off batch. Its keyword also still reads MUST while the quote carries no RFC 2119 keyword, which is the vocabulary gap recorded against CNST-018 and CNST-019 in the same pass. The injected `MUST be used` is removed: the quote reads `is used only`, indicative, and the governing Business rule at `overview/index.md` L307 to L308 says a Business **MAY** include the member at all.",
    "role": "business",
    "role_provenance": "direction"
   },
@@ -513,7 +513,7 @@
   },
   {
    "id": "RC-025",
-   "requirement": "A response containing an authoritative resource MUST supply its Request Constraints set even when it reports an application error; a response without an authoritative resource supplies no set",
+   "requirement": "A response without an authoritative resource supplies no Request Constraints set for a following request; a response containing an authoritative resource supplies the set even when it reports an application error",
    "keyword": "MUST",
    "source": "ucp:docs/specification/overview/index.md#L348-L350",
    "quote": "A response without an authoritative resource supplies no Request Constraints set for a following request. A response containing an authoritative resource supplies the set even when it reports an application error.",
@@ -527,7 +527,7 @@
    "official_oracle": false,
    "browser_capable": true,
    "schema_enforced": false,
-   "notes": "Checkable by inspecting an error-carrying authoritative response for a request_constraints value.",
+   "notes": "Checkable by inspecting an error-carrying authoritative response for a request_constraints value. [REQUIREMENT NARROWED 2026-12-22] The ground 1 hold on this row (normative-basis-adjudication-2026-12-07) was that its basis could only be recorded for a CORRECTED requirement, and the rewrite was an owner decision. The requirement is now narrowed to what its own quote supports, which DISCHARGES that ground. The row is NOT thereby ruled: `normative_basis` is still null and it stays in normative_basis_review_queue.json, because recording a class needs a sign-off batch. Its keyword also still reads MUST while the quote carries no RFC 2119 keyword, which is the vocabulary gap recorded against CNST-018 and CNST-019 in the same pass. The `MUST supply` is removed, which is the sharper of the two RC defects: `overview/index.md` L307 to L308 reads `A Business **MAY** include `ucp.request_constraints` in an authoritative response`, so a requirement obliging a Business to supply one contradicts the pin. Both quoted sentences are indicative and describe WHEN a set accompanies a response, not that one must exist.",
    "role": "business",
    "role_provenance": "direction"
   },

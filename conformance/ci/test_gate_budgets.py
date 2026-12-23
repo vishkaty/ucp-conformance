@@ -31,6 +31,26 @@ def test_dual_oracle_0825_has_a_budget_above_the_flat_default_with_typical_recor
     assert "typical" in entry and "82" in entry["typical"], "typical CI time must be recorded"
 
 
+def test_oracle_verdict_diff_has_a_budget_above_the_flat_default_with_typical_recorded():
+    """2026-12-22: the SAME shape dual-oracle-0825 hit, on a second gate.
+
+    `oracle-verdict-diff` runs both ucp-schema builds over both corpora, which is
+    subprocess bound and therefore far slower on an Actions runner than locally. On
+    PR #58 two runs of the IDENTICAL sha 21d934e started 3 seconds apart: run
+    51207496960 passed the gate in 107.8 s and run 51207505343 came back rc 124 after
+    the flat 180 s. 107.8 s against 180 s is 1.67x headroom, which runner variance
+    alone can close, so the timeout was a budget decision waiting to happen rather
+    than a verdict on the tree. It is not the first: the forced workflow_dispatch run
+    #259 recorded in validate_conformance_workflow.py also reported this one gate as
+    its single failure.
+    """
+    budget = run_suite.gate_budget("oracle-verdict-diff")
+    assert budget >= 420, f"budget {budget}s is not above the 107.8 s observed CI time with headroom"
+    assert budget > run_suite.DEFAULT_GATE_TIMEOUT
+    entry = run_suite.GATE_BUDGETS["oracle-verdict-diff"]
+    assert "typical" in entry and "107.8" in entry["typical"], "typical CI time must be recorded"
+
+
 def test_unlisted_gate_keeps_the_flat_default():
     assert run_suite.gate_budget("verdict") == run_suite.DEFAULT_GATE_TIMEOUT == 180
 
